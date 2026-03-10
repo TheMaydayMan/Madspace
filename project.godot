@@ -13,7 +13,6 @@ config_version=5
 config/name="Euclids Vault"
 run/main_scene="uid://cq7tsstaxlb12"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
 
 [display]
 

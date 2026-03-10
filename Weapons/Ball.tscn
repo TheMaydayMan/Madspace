@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1241nh6jcaeh"]
 
-[ext_resource type="Script" uid="uid://cm08kup6rm1gq" path="res://TravellerRigidBody3D.gd" id="1_3tj6u"]
-[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Slicable.gdshader" id="1_gk6bx"]
+[ext_resource type="Script" uid="uid://cm08kup6rm1gq" path="res://Portals/TravellerRigidBody3D.gd" id="1_3tj6u"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_gk6bx"]
 [ext_resource type="Texture2D" uid="uid://c5guk3ov2clvp" path="res://Prototype Textures/Red/texture_09.png" id="2_lww6v"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lww6v"]

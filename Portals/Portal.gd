@@ -51,7 +51,7 @@ func _ready() -> void:
 	add_child(screen)
 	
 	var mat = ShaderMaterial.new()
-	mat.shader = preload("res://Portal.gdshader")
+	mat.shader = preload("res://Portals/Portal.gdshader")
 	mat.set_shader_parameter("albedo_texture", subviewport.get_texture())
 	screen.material_override = mat
 	

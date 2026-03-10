@@ -33,12 +33,6 @@ var horiz_speed: float:
 var _jump_applied: Vector3 = Vector3.ZERO
 var _coyote_timer: float = 0.0
 
-# Mesh slicing
-@export var slicable_meshes: Array[MeshInstance3D]
-var slice_active = false
-var slice_point = Vector3.ZERO
-var slice_normal = Vector3.ZERO
-
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
 	

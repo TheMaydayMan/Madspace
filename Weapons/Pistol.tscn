@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://o034q7bd356u"]
+
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_0lmhk"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Gun.gd" id="1_1e1q2"]
+[ext_resource type="PackedScene" uid="uid://d1241nh6jcaeh" path="res://Weapons/Ball.tscn" id="2_n8kc8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
+render_priority = 0
+shader = ExtResource("1_0lmhk")
+shader_parameter/albedo = Color(0.49803922, 0.49803922, 0.49803922, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q5t1a"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c68q"]
+render_priority = 0
+shader = ExtResource("1_0lmhk")
+shader_parameter/albedo = Color(0.49803922, 0.49803922, 0.49803922, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1e1q2"]
+material = SubResource("ShaderMaterial_1c68q")
+size = Vector3(0.1, 0.1, 0.3)
+
+[node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("muzzle")]
+material_override = SubResource("ShaderMaterial_ff4wt")
+mesh = SubResource("BoxMesh_q5t1a")
+script = ExtResource("1_1e1q2")
+projectile = ExtResource("2_n8kc8")
+muzzle = NodePath("Barrel/Muzzle")
+
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
+mesh = SubResource("BoxMesh_1e1q2")
+
+[node name="Muzzle" type="Node3D" parent="Barrel" unique_id=1853916876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
