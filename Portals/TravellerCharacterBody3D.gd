@@ -21,6 +21,9 @@ var control_multiplier: float = 1.0
 @export var air_control: float = 0.3
 @export var coyote_time: float = 0.1
 
+@export var max_health: float = 100.0
+@onready var health = max_health
+
 # Exposed
 var horiz_velocity: Vector3:
 	get: return (velocity - up_direction * velocity.dot(up_direction))
@@ -86,5 +89,11 @@ func jump(jump_velocity: float) -> bool:
 		return true
 	return false
 
-func apply_impulse(impulse: Vector3) -> void:
-	velocity += impulse
+func damage(amount: float, knockback: Vector3) -> void:
+	health = clamp(health - amount, 0, max_health)
+	velocity += knockback
+	if health <= 0:
+		die()
+
+func die() -> void:
+	queue_free()

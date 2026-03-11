@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_0lmhk"]
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Gun.gd" id="1_1e1q2"]
-[ext_resource type="PackedScene" uid="uid://d1241nh6jcaeh" path="res://Weapons/Ball.tscn" id="2_n8kc8"]
+[ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Bullet.tscn" id="3_0lmhk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0
@@ -45,7 +45,8 @@ size = Vector3(0.1, 0.1, 0.3)
 material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
 script = ExtResource("1_1e1q2")
-projectile = ExtResource("2_n8kc8")
+projectile = ExtResource("3_0lmhk")
+projectile_speed = 20.0
 muzzle = NodePath("Barrel/Muzzle")
 
 [node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]

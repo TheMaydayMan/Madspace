@@ -112,4 +112,7 @@ func _physics_process(delta):
 				velocity += direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost)
 	
 	super(delta)
-	
+
+func die() -> void:
+	camera.reparent(get_parent())
+	queue_free()

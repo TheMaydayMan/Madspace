@@ -9,6 +9,6 @@ func fire() -> void:
 	var p = projectile.instantiate()
 	get_tree().current_scene.add_child(p)
 	p.global_transform = muzzle.global_transform
-	p.global_position = muzzle.global_position
-	p.linear_velocity = -muzzle.global_transform.basis.z * projectile_speed
-	p.gravity_vector = -muzzle.global_transform.basis.y
+	p.velocity = -muzzle.global_transform.basis.z * projectile_speed
+	p.gravity_vector = -get_parent().character.global_transform.basis.y
+	print(p.gravity_vector)
