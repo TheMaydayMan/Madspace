@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://t8boxk4cvlah"]
+
+[ext_resource type="Script" uid="uid://bdkk3xd0y665f" path="res://Portals/TravellerCharacterBody3D.gd" id="1_eo5lk"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="2_rjuf7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bg8d"]
+render_priority = 0
+shader = ExtResource("2_rjuf7")
+shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f5py1"]
+material = SubResource("ShaderMaterial_8bg8d")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_asirl"]
+
+[node name="Dummy" type="CharacterBody3D" unique_id=1799984284]
+script = ExtResource("1_eo5lk")
+overspeed_friction = 12.0
+metadata/_custom_type_script = "uid://bdkk3xd0y665f"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_f5py1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=838733901]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_asirl")

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dtslkqv1ilyb5"]
+
+[ext_resource type="Texture2D" uid="uid://dhh7r340nj4sk" path="res://Prototype Textures/Red/texture_01.png" id="1_67plu"]
+[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Boring.tres" id="1_wet2n"]
+[ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_67plu"]
+[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Portal.gd" id="4_x8lrk"]
+[ext_resource type="PackedScene" uid="uid://t8boxk4cvlah" path="res://Dummy.tscn" id="5_0bipc"]
+
+[sub_resource type="Environment" id="Environment_pfke7"]
+background_mode = 2
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfke7"]
+albedo_texture = ExtResource("1_67plu")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iukyc"]
+size = Vector3(3, 3, 0.2)
+
+[node name="Node3D" type="Node3D" unique_id=428602060]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1104204796]
+environment = SubResource("Environment_pfke7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1315547025]
+material_override = SubResource("StandardMaterial3D_pfke7")
+use_collision = true
+size = Vector3(5, 1, 5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=955252741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
+material_override = ExtResource("1_wet2n")
+use_collision = true
+size = Vector3(5, 2, 5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=374545756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
+material_override = ExtResource("1_wet2n")
+use_collision = true
+flip_faces = true
+size = Vector3(13, 7, 7)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D3" unique_id=1765452957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0169377, 0.60005, 3.6693356)
+material_override = ExtResource("1_wet2n")
+operation = 2
+use_collision = true
+size = Vector3(3.4177246, 5.8067627, 2.2724)
+
+[node name="Jonathan Gunn" parent="." unique_id=1561418126 instance=ExtResource("2_67plu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94866514, 0.70512545, 0.94142294)
+
+[node name="Portal1" type="Area3D" parent="." unique_id=468992147 node_paths=PackedStringArray("linked_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("4_x8lrk")
+linked_portal = NodePath("../Portal2")
+metadata/_custom_type_script = "uid://cit16qjbyo6d6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portal1" unique_id=1259508231]
+shape = SubResource("BoxShape3D_iukyc")
+
+[node name="Portal2" type="Area3D" parent="." unique_id=550939127 node_paths=PackedStringArray("linked_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, -2)
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("4_x8lrk")
+linked_portal = NodePath("../Portal1")
+metadata/_custom_type_script = "uid://cit16qjbyo6d6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portal2" unique_id=1345204067]
+shape = SubResource("BoxShape3D_iukyc")
+
+[node name="Bridge Constructor" parent="." unique_id=1799984284 instance=ExtResource("5_0bipc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.444882, 1.5, -0.88847005)
