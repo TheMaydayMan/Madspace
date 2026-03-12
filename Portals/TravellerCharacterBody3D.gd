@@ -14,7 +14,7 @@ var overspeed: float = 10.0
 var control_multiplier: float = 1.0
 
 # Configuration
-@export var gravity_scale: float = 2.0
+@export var gravity_scale: float = 2.0 ## How many times faster this character falls than a default rigidbody.
 @export var acceleration: float = 10.0 ## Times speed, how much velocity is added per second when accelerating.
 @export var friction: float = 12.0 ## Times speed, how much velocity is subtracted per second when stopping.
 @export var boost_falloff: float = 30.0 ## How much the boost velocity falls off per second.
@@ -22,7 +22,7 @@ var control_multiplier: float = 1.0
 @export var air_control: float = 0.3 ## The factor to multiply all falloffs/frictions/accelerations by when airborne.
 @export var coyote_time: float = 0.1 ## How long after falling off a ledge that jumping is valid.
 
-@export var max_health: float = 100.0
+@export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
 
 # Exposed
@@ -79,12 +79,9 @@ func _physics_process(delta: float) -> void:
 		horiz_vel = horiz_vel.move_toward(Vector3.ZERO, fric * delta * move_speed)
 	
 	# Decay boosts
-	var prev_boost = _tracked_boost
 	_tracked_boost = _tracked_boost.move_toward(Vector3.ZERO, boost_falloff * ac * delta)
-
-	var prev_knockback = _tracked_knockback
 	_tracked_knockback = _tracked_knockback.move_toward(Vector3.ZERO, knockback_falloff * ac * delta)
-
+	
 	# Recompose with decayed boosts
 	velocity = horiz_vel + vert_vel + _tracked_boost + _tracked_knockback
 	

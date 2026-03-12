@@ -25,7 +25,6 @@ material = SubResource("ShaderMaterial_8bg8d")
 
 [node name="Dummy" type="CharacterBody3D" unique_id=1799984284]
 script = ExtResource("1_eo5lk")
-overspeed_friction = 12.0
 metadata/_custom_type_script = "uid://bdkk3xd0y665f"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]

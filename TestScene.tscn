@@ -578,7 +578,6 @@ material = ExtResource("4_sr5jl")
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("15_as4v2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.381258, 0.5, -0.0022752285)
-slide_jump_forward_boost = 15.0
 knockback_falloff = 15.0
 
 [node name="Portal1A" type="Area3D" parent="." unique_id=16685450 node_paths=PackedStringArray("linked_portal")]

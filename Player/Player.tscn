@@ -125,6 +125,30 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CrouchRaycast:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CrouchRaycast:target_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.5, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_e80uo"]
 resource_name = "crouch"
@@ -188,6 +212,30 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 1.5, 0), Vector3(0, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CrouchRaycast:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2, 0), Vector3(0, 1.5, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CrouchRaycast:target_position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.5, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_cxr5p"]
@@ -253,6 +301,30 @@ tracks/4/keys = {
 "update": 0,
 "values": [2.0, 1.0]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CrouchRaycast:target_position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CrouchRaycast:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2, 0), Vector3(0, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cxr5p"]
 _data = {
@@ -261,25 +333,15 @@ _data = {
 &"slide": SubResource("Animation_cxr5p")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("head", "camera", "hand", "animation_player")]
+[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("head", "camera", "hand", "animation_player", "crouch_raycast")]
 collision_layer = 2
 collision_mask = 11
 script = ExtResource("1_kpjcp")
-sprint_control = 1.2
-crouch_speed = 3.0
-crouch_control = 2.0
-crouch_animation_speed = 8.0
-slide_jump_forward_boost = 8.0
-slide_animation_speed = 8.0
-jump_velocity = 8.0
-sprint_fov = 110.0
-sprint_tilt = 0.01745329251994329
-slide_fov = 120.0
-slide_tilt = 0.05235987755982989
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
 hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
+crouch_raycast = NodePath("CrouchRaycast")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")
@@ -291,6 +353,11 @@ mesh = SubResource("CapsuleMesh_jcj7a")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1907088794]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_1titk")
+
+[node name="CrouchRaycast" type="RayCast3D" parent="." unique_id=2089874431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+target_position = Vector3(0, -0.5, 0)
+collision_mask = 7
 
 [node name="Head" type="Node3D" parent="." unique_id=616033158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

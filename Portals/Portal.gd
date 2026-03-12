@@ -5,9 +5,9 @@ var subviewport: SubViewport
 var subcamera: Camera3D
 var screen: MeshInstance3D
 
-@export var player_camera: Camera3D
-@export var linked_portal: Portal
+@export var linked_portal: Portal ## The portal linked to this one. Must be set on both portals both ways.
 
+var player_camera
 var collider: CollisionShape3D
 
 var is_portal_visible = false
@@ -15,10 +15,9 @@ var red_texture
 
 func _ready() -> void:
 	# Assertions
-	if player_camera == null:
-		player_camera = get_viewport().get_camera_3d()
+	player_camera = get_viewport().get_camera_3d()
 	
-	assert(player_camera != null, "Portal %s needs a reference to the player camera" % name)
+	assert(player_camera != null, "Portal %s could not find a player_camera" % name)
 	assert(linked_portal != null, "Portal %s needs a linked_portal" % name)
 	
 	collider = get_children().filter(func(c): return c is CollisionShape3D).front()
