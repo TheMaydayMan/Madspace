@@ -14,12 +14,13 @@ var overspeed: float = 10.0
 var control_multiplier: float = 1.0
 
 # Configuration
-@export var gravity_scale: float = 1.0
-@export var acceleration: float = 10.0
-@export var friction: float = 12.0
-@export var overspeed_friction: float = 1.0
-@export var air_control: float = 0.3
-@export var coyote_time: float = 0.1
+@export var gravity_scale: float = 2.0
+@export var acceleration: float = 10.0 ## Times speed, how much velocity is added per second when accelerating.
+@export var friction: float = 12.0 ## Times speed, how much velocity is subtracted per second when stopping.
+@export var boost_falloff: float = 30.0 ## How much the boost velocity falls off per second.
+@export var knockback_falloff: float = 20.0 ## How much the knockback velocity falls off per second.
+@export var air_control: float = 0.3 ## The factor to multiply all falloffs/frictions/accelerations by when airborne.
+@export var coyote_time: float = 0.1 ## How long after falling off a ledge that jumping is valid.
 
 @export var max_health: float = 100.0
 @onready var health = max_health
@@ -35,13 +36,18 @@ var horiz_speed: float:
 
 var _jump_applied: Vector3 = Vector3.ZERO
 var _coyote_timer: float = 0.0
+var _tracked_boost: Vector3 = Vector3.ZERO
+var _tracked_knockback: Vector3 = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
 	
-	# Decompose velocity
-	var vert_vel = up_direction * velocity.dot(up_direction)
-	var horiz_vel = velocity - vert_vel
+	# Strip boosts
+	var base_velocity = velocity - _tracked_boost - _tracked_knockback
+	
+	# Decompose clean velocity
+	var vert_vel = up_direction * base_velocity.dot(up_direction)
+	var horiz_vel = base_velocity - vert_vel
 	
 	
 	if is_on_floor():
@@ -61,39 +67,50 @@ func _physics_process(delta: float) -> void:
 	
 	
 	## Movement
-	var accel = acceleration if is_on_floor() else acceleration * air_control
-	var fric  = friction     if is_on_floor() else friction     * air_control
-	accel *= control_multiplier
-	fric *= control_multiplier
+	var ac = 1.0 if is_on_floor() else air_control
+	var accel = acceleration * ac * control_multiplier
+	var fric  = friction * ac * control_multiplier
 	var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
 	
-	if horiz_vel.length() > overspeed:
-		# Above max speed - only apply gentle friction
-		fric = overspeed_friction if is_on_floor() else overspeed_friction * air_control
-		horiz_vel = horiz_vel.move_toward(direction * move_speed, fric * delta * move_speed)
+	# Normal movement on clean velocity
+	if direction:
+		horiz_vel = horiz_vel.move_toward(direction * move_speed, accel * delta * move_speed)
 	else:
-		# Normal movement
-		if direction:
-			horiz_vel = horiz_vel.move_toward(direction * move_speed, accel * delta * move_speed)
-		else:
-			horiz_vel = horiz_vel.move_toward(Vector3.ZERO, fric * delta * move_speed)
+		horiz_vel = horiz_vel.move_toward(Vector3.ZERO, fric * delta * move_speed)
 	
+	# Decay boosts
+	var prev_boost = _tracked_boost
+	_tracked_boost = _tracked_boost.move_toward(Vector3.ZERO, boost_falloff * ac * delta)
+
+	var prev_knockback = _tracked_knockback
+	_tracked_knockback = _tracked_knockback.move_toward(Vector3.ZERO, knockback_falloff * ac * delta)
+
+	# Recompose with decayed boosts
+	velocity = horiz_vel + vert_vel + _tracked_boost + _tracked_knockback
 	
-	# Recompose velocity
-	velocity = horiz_vel + vert_vel
 	move_and_slide()
 
 func jump(jump_velocity: float) -> bool:
 	if is_on_floor() or _coyote_timer > 0.0:
 		_jump_applied = up_direction * jump_velocity
+		_coyote_timer = 0.0
 		return true
 	return false
 
-func damage(amount: float, knockback: Vector3) -> void:
+func damage(amount: float, kb: Vector3) -> void:
 	health = clamp(health - amount, 0, max_health)
-	velocity += knockback
+	knockback(kb)
 	if health <= 0:
 		die()
+
+func boost(amt: Vector3) -> void:
+	velocity += amt
+	_tracked_boost += amt
+
+func knockback(amt: Vector3) -> void:
+	velocity += amt
+	_tracked_knockback += amt
+	pass
 
 func die() -> void:
 	queue_free()

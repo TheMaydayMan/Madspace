@@ -280,8 +280,6 @@ head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
 hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
-gravity_scale = 2.5
-overspeed_friction = 5.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")

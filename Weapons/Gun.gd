@@ -11,4 +11,3 @@ func fire() -> void:
 	p.global_transform = muzzle.global_transform
 	p.velocity = -muzzle.global_transform.basis.z * projectile_speed
 	p.gravity_vector = -get_parent().character.global_transform.basis.y
-	print(p.gravity_vector)

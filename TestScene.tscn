@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://briioihkxilxm" path="res://addons/proto_shape/proto_ramp/proto_ramp.gd" id="12_i67pj"]
 [ext_resource type="Texture2D" uid="uid://c5guk3ov2clvp" path="res://Prototype Textures/Red/texture_09.png" id="13_qpw16"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="15_as4v2"]
+[ext_resource type="PackedScene" uid="uid://t8boxk4cvlah" path="res://Dummy.tscn" id="17_i67pj"]
 
 [sub_resource type="Environment" id="Environment_qpw16"]
 background_mode = 2
@@ -85,32 +86,28 @@ albedo_texture = ExtResource("13_qpw16")
 uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sreuk"]
-size = Vector3(3.5, 4, 0)
+size = Vector3(3.5, 4, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq6uv"]
 albedo_texture = ExtResource("2_go42g")
 uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tq6uv"]
-size = Vector3(2, 3, 0)
+size = Vector3(2, 3, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sr5jl"]
-size = Vector3(4, 4, 0)
+size = Vector3(4, 4, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i67pj"]
-size = Vector3(4, 4, 0)
+size = Vector3(4, 4, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qpw16"]
-size = Vector3(3, 3.75, 0)
+size = Vector3(3, 3.75, 0.25)
 
 [node name="TestScene" type="Node3D" unique_id=679803160]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=918585527]
 environment = SubResource("Environment_qpw16")
-
-[node name="Player" parent="." unique_id=1561418126 instance=ExtResource("15_as4v2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.933207, 0.5000005, 2.4990592)
-overspeed_friction = 1.0
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1515557344]
 
@@ -579,6 +576,11 @@ use_collision = true
 size = Vector3(3, 1, 12)
 material = ExtResource("4_sr5jl")
 
+[node name="Player" parent="." unique_id=1561418126 instance=ExtResource("15_as4v2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.381258, 0.5, -0.0022752285)
+slide_jump_forward_boost = 15.0
+knockback_falloff = 15.0
+
 [node name="Portal1A" type="Area3D" parent="." unique_id=16685450 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.25, 0)
 collision_layer = 8
@@ -790,3 +792,12 @@ linked_portal = NodePath("../Portal6A")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Portal6B" unique_id=1339654274]
 shape = SubResource("BoxShape3D_qpw16")
+
+[node name="Dummy" parent="." unique_id=1799984284 instance=ExtResource("17_i67pj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.939304, 0.5, -11.084503)
+
+[node name="Dummy2" parent="." unique_id=1772795579 instance=ExtResource("17_i67pj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.320438, 0.5, -8.936295)
+
+[node name="Dummy3" parent="." unique_id=1431960448 instance=ExtResource("17_i67pj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.02944, 0.5, -13.848778)

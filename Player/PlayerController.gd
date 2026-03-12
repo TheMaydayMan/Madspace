@@ -33,6 +33,7 @@ extends TravellerCharacterBody3D
 enum {walking, crouching, sliding}
 
 var movement_state = walking
+var sprinting = true
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -60,7 +61,7 @@ func rotate_camera(amount: Vector2) -> void:
 
 func _physics_process(delta):
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var sprinting = Input.is_action_pressed("sprint") and move_input.y < -0.7
+	if Input.is_action_just_pressed("sprint"): sprinting = not sprinting
 	
 	if Input.is_action_just_pressed("jump"):
 		jump(jump_velocity)
@@ -103,13 +104,14 @@ func _physics_process(delta):
 		var target_fov = clamp(remap(horiz_speed, 0, sprint_speed, base_fov, slide_fov), base_fov, slide_fov)
 		camera.fov = lerp(camera.fov, target_fov, camera_effect_lerp_factor * delta)
 		
-		if Input.is_action_just_released("crouch") or Input.is_action_just_pressed("jump") or not sprinting:
+		if Input.is_action_just_released("crouch") or Input.is_action_just_pressed("jump") or \
+				not sprinting or move_input.y > -0.7:
 			movement_state = walking
 			animation_player.play("slide", -1, -slide_animation_speed, true)
 			
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
-				velocity += direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost)
+				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
 	
 	super(delta)
 
