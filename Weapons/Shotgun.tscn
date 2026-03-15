@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vg4pah06c38k"]
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_kldmy"]
-[ext_resource type="Script" uid="uid://66irtipnqnbu" path="res://Weapons/Shotgun.gd" id="2_jhuvs"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Gun.gd" id="2_jcdme"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Bullet.tscn" id="3_h10u4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
@@ -44,11 +44,14 @@ size = Vector3(0.1, 0.1, 0.3)
 [node name="Shotgun" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("muzzle")]
 material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
-script = ExtResource("2_jhuvs")
-quantity = 10
-projectile = ExtResource("3_h10u4")
-projectile_speed = 50.0
+script = ExtResource("2_jcdme")
 muzzle = NodePath("Muzzle")
+projectile = ExtResource("3_h10u4")
+damage = 2.5
+knockback = 1.0
+projectile_speed = 50.0
+projectile_quantity = 10
+projectile_spread = 10.0
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1853916876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.25)

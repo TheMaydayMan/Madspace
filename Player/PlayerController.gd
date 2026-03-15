@@ -30,8 +30,6 @@ extends TravellerCharacterBody3D
 @export var animation_player: AnimationPlayer ## The player's AnimationPlayer. Must define "crouch" and "slide" animations.
 @export var crouch_raycast: RayCast3D ## The raycast that blocks uncrouching when hitting anything.
 
-@export var guns: Array[Gun] ## The player's guns, in order.
-
 @onready var gravity_strength = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 enum {walking, crouching, sliding}
@@ -52,8 +50,8 @@ func _unhandled_input(event):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			hand.fire_held_gun(camera)
-		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP)  and event.pressed:
-			hand.held_gun = guns[(guns.find(hand.held_gun) + 1) % guns.size()]
+		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed:
+			hand.switch_guns()
 	
 	# Escape the mouse
 	if event.is_action_pressed("ui_cancel"):

@@ -335,7 +335,7 @@ _data = {
 &"slide": SubResource("Animation_cxr5p")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("head", "camera", "hand", "animation_player", "crouch_raycast", "guns")]
+[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("head", "camera", "hand", "animation_player", "crouch_raycast")]
 collision_layer = 2
 collision_mask = 141
 script = ExtResource("1_kpjcp")
@@ -344,7 +344,6 @@ camera = NodePath("Head/Camera3D")
 hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
 crouch_raycast = NodePath("CrouchRaycast")
-guns = [NodePath("Head/Hand/Pistol"), NodePath("Head/Hand/Shotgun")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")
@@ -395,16 +394,17 @@ mouse_filter = 2
 texture = ExtResource("3_8g4oa")
 expand_mode = 1
 
-[node name="Hand" type="Node3D" parent="Head" unique_id=912634961 node_paths=PackedStringArray("character", "held_gun")]
+[node name="Hand" type="Node3D" parent="Head" unique_id=912634961 node_paths=PackedStringArray("character")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.5, -0.25, -0.375)
 script = ExtResource("4_cxr5p")
 character = NodePath("../..")
-held_gun = NodePath("Pistol")
 
 [node name="Pistol" parent="Head/Hand" unique_id=312869308 instance=ExtResource("4_e80uo")]
 
 [node name="Shotgun" parent="Head/Hand" unique_id=789181257 instance=ExtResource("6_6ysni")]
 visible = false
+damage = 10.0
+knockback = 5.0
 
 [node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1489550856]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.2)

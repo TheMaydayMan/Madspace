@@ -1,20 +1,21 @@
 extends TravellerArea3D
 class_name Bullet
 
-@export var damage: float
-@export var knockback: float
 @export var collider: CollisionShape3D
 
+var damage: float
+var knockback: float
+
 var knockback_direction: Vector3
+var attacker: TravellerCharacterBody3D
 
 func _ready() -> void:
-	get_tree().create_timer(5).timeout.connect(queue_free)
+	get_tree().create_timer(1).timeout.connect(queue_free)
 
 func bullet_hit(node: Node) -> void:
 	if node is TravellerCharacterBody3D:
 		node.damage(damage, (knockback_direction.normalized() if knockback_direction else velocity.normalized()) * knockback)
-	if node != self:
-		queue_free()
+	queue_free()
 
 var last_position
 var initialized = false
@@ -26,20 +27,20 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	super(delta)
-
+	
 	var space = get_world_3d().direct_space_state
 	var params = PhysicsShapeQueryParameters3D.new()
 	params.shape = collider.shape
 	params.transform = Transform3D(Basis.IDENTITY, last_position)
 	params.motion = global_position - last_position
 	params.collision_mask = collision_mask
-	params.exclude = [self]
-
-	var fractions = space.cast_motion(params)
-	# [safe_fraction, unsafe_fraction] — safe == 1.0 means no hit
+	params.exclude = [self, attacker]
+	
+	var fractions = space.cast_motion(params) # [Farthest position with no overlap, closest position with overlap]
 	if fractions[0] < 1.0:
-		params.transform = Transform3D(Basis.IDENTITY, last_position + params.motion * fractions[1])
+		params.transform = Transform3D(Basis.IDENTITY, last_position + params.motion * fractions[1]) # Go to 
 		params.motion = Vector3.ZERO
+		global_transform = params.transform
 		for hit in space.intersect_shape(params):
 			bullet_hit(hit.collider)
 
