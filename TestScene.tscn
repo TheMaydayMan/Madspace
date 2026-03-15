@@ -582,8 +582,8 @@ knockback_falloff = 15.0
 
 [node name="Portal1A" type="Area3D" parent="." unique_id=16685450 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.25, 0)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal1B")
 
@@ -610,8 +610,8 @@ material = SubResource("StandardMaterial3D_tq6uv")
 
 [node name="Portal1B" type="Area3D" parent="." unique_id=2106211867 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.25, 12)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal1A")
 
@@ -638,8 +638,8 @@ material = SubResource("StandardMaterial3D_tq6uv")
 
 [node name="Portal2A" type="Area3D" parent="." unique_id=1655101519 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2, 1)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal2B")
 
@@ -648,8 +648,8 @@ shape = SubResource("BoxShape3D_tq6uv")
 
 [node name="Portal2B" type="Area3D" parent="." unique_id=1944566266 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2, 4)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal2A")
 
@@ -658,8 +658,8 @@ shape = SubResource("BoxShape3D_tq6uv")
 
 [node name="Portal3A" type="Area3D" parent="." unique_id=1828632384 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2, 11)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal3B")
 
@@ -668,8 +668,8 @@ shape = SubResource("BoxShape3D_tq6uv")
 
 [node name="Portal3B" type="Area3D" parent="." unique_id=900023919 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2, 8)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal3A")
 
@@ -678,8 +678,8 @@ shape = SubResource("BoxShape3D_tq6uv")
 
 [node name="Portal4A" type="Area3D" parent="." unique_id=162038332 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 23, 2.5, -14.5)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal4B")
 
@@ -688,8 +688,8 @@ shape = SubResource("BoxShape3D_sr5jl")
 
 [node name="Portal4B" type="Area3D" parent="." unique_id=4232491 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, -2.5, -11)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal4A")
 
@@ -698,8 +698,8 @@ shape = SubResource("BoxShape3D_i67pj")
 
 [node name="Portal4A2" type="Area3D" parent="." unique_id=1891221651 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 23, -2.5, -14.5)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal4B2")
 
@@ -708,8 +708,8 @@ shape = SubResource("BoxShape3D_sr5jl")
 
 [node name="Portal4B2" type="Area3D" parent="." unique_id=1822041117 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 2.5, -11)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal4A2")
 
@@ -718,8 +718,8 @@ shape = SubResource("BoxShape3D_i67pj")
 
 [node name="Portal5A" type="Area3D" parent="." unique_id=1110703895 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 2.25, -12)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal5B")
 
@@ -746,8 +746,8 @@ material = SubResource("StandardMaterial3D_tq6uv")
 
 [node name="Portal5B" type="Area3D" parent="." unique_id=1609771045 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.258819, 3, 2.25, -12)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal5A")
 
@@ -774,8 +774,8 @@ material = SubResource("StandardMaterial3D_tq6uv")
 
 [node name="Portal6A" type="Area3D" parent="." unique_id=908588242 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5, 2.375, 24)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal6B")
 
@@ -784,8 +784,8 @@ shape = SubResource("BoxShape3D_qpw16")
 
 [node name="Portal6B" type="Area3D" parent="." unique_id=1129122962 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(0.9999999, 0, 0, 0, -1, 8.742277e-08, 0, -8.742278e-08, -0.9999999, 7.5, 6.625, 24)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_go42g")
 linked_portal = NodePath("../Portal6A")
 

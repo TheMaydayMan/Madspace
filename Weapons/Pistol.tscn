@@ -46,7 +46,7 @@ material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
 script = ExtResource("1_1e1q2")
 projectile = ExtResource("3_0lmhk")
-projectile_speed = 20.0
+projectile_speed = 100.0
 muzzle = NodePath("Barrel/Muzzle")
 
 [node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]

@@ -26,10 +26,13 @@ height = 0.1
 [sub_resource type="SphereShape3D" id="SphereShape3D_ppksn"]
 radius = 0.05
 
-[node name="Bullet" type="Area3D" unique_id=245959328]
+[node name="Bullet" type="Area3D" unique_id=245959328 node_paths=PackedStringArray("collider")]
+collision_layer = 8
+collision_mask = 143
 script = ExtResource("1_77pk5")
 damage = 10.0
 knockback = 5.0
+collider = NodePath("CollisionShape3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1768686835]
 mesh = SubResource("SphereMesh_u7l6d")

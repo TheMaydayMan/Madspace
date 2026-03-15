@@ -55,8 +55,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94866514, 0.70512545, 0.941
 
 [node name="Portal1" type="Area3D" parent="." unique_id=468992147 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_x8lrk")
 linked_portal = NodePath("../Portal2")
 metadata/_custom_type_script = "uid://cit16qjbyo6d6"
@@ -66,8 +66,8 @@ shape = SubResource("BoxShape3D_iukyc")
 
 [node name="Portal2" type="Area3D" parent="." unique_id=550939127 node_paths=PackedStringArray("linked_portal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, -2)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 128
+collision_mask = 15
 script = ExtResource("4_x8lrk")
 linked_portal = NodePath("../Portal1")
 metadata/_custom_type_script = "uid://cit16qjbyo6d6"
