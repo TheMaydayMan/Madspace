@@ -41,14 +41,85 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 material = SubResource("ShaderMaterial_1c68q")
 size = Vector3(0.1, 0.1, 0.3)
 
-[node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("muzzle")]
+[sub_resource type="Animation" id="Animation_0lmhk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Barrel:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ff4wt"]
+resource_name = "cooldown"
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1c68q"]
+resource_name = "reloading"
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Barrel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.2617994, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3tal1"]
+_data = {
+&"RESET": SubResource("Animation_0lmhk"),
+&"cooldown": SubResource("Animation_ff4wt"),
+&"reloading": SubResource("Animation_1c68q")
+}
+
+[node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("muzzle", "animation_player")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
 script = ExtResource("1_1e1q2")
 muzzle = NodePath("Barrel/Muzzle")
 projectile = ExtResource("3_0lmhk")
+animation_player = NodePath("AnimationPlayer")
 knockback = 2.5
 projectile_speed = 100.0
+cooldown_time = 0.1
+max_ammo = 12
+reload_time = 0.5
 
 [node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
@@ -56,3 +127,6 @@ mesh = SubResource("BoxMesh_1e1q2")
 
 [node name="Muzzle" type="Node3D" parent="Barrel" unique_id=1853916876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1270418514]
+libraries/ = SubResource("AnimationLibrary_3tal1")

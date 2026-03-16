@@ -403,8 +403,6 @@ character = NodePath("../..")
 
 [node name="Shotgun" parent="Head/Hand" unique_id=789181257 instance=ExtResource("6_6ysni")]
 visible = false
-damage = 10.0
-knockback = 5.0
 
 [node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1489550856]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.2)

@@ -14,6 +14,10 @@ config/name="Euclids Vault"
 run/main_scene="uid://cq7tsstaxlb12"
 config/features=PackedStringArray("4.6", "Mobile")
 
+[autoload]
+
+G="*uid://cqs84e71wtq1u"
+
 [display]
 
 window/size/viewport_width=1600

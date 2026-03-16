@@ -3,6 +3,7 @@ class_name Gun
 
 @export var muzzle: Node3D
 @export var projectile: PackedScene
+@export var animation_player: AnimationPlayer
 
 @export var damage: float = 10.0
 @export var knockback: float = 5.0
@@ -11,26 +12,72 @@ class_name Gun
 @export var projectile_quantity: int = 1
 @export var projectile_spread: float = 0.0
 
+@export var cooldown_time: float = 0.0
+@export var max_ammo: int = 0
+@export var reload_time: float = 0.0
+
 @onready var hand: Hand = get_parent()
+
+enum {idle, firing, cooldown, reloading, melee}
+var state = idle
+var cooldown_timer = 0.0
+var reload_timer = 0.0
+@onready var ammo_remaining = max_ammo
 
 var velocity = Vector3.ZERO
 var last_pos = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
+	# Handle velocity tracking
 	velocity = (global_position - last_pos) / delta
 	last_pos = global_position
 
+func _process(delta: float) -> void:
+	# Handle timers
+	cooldown_timer -= delta
+	reload_timer -= delta
+	
+	# Transition out of cooldowns
+	if cooldown_timer < 0.0 and state == cooldown:
+		state = idle
+		if ammo_remaining == 0:
+			state = reloading
+			reload_timer = reload_time
+	elif reload_timer < 0.0 and state == reloading:
+		ammo_remaining = max_ammo
+		state = idle
+	
+	# Do animations
+	var anim_name = "RESET"
+	var anim_speed = 1.0
+	if state == cooldown:
+		anim_name = "cooldown"
+		anim_speed = 1.0 / cooldown_time
+	elif state == reloading:
+		anim_name = "reloading"
+		anim_speed = 1.0 / reload_time
+	animation_player.play(anim_name, -1, anim_speed)
+
 func fire(towards: Vector3) -> void:
+	# Transition into firing
+	if state != idle: return
+	state = firing
+	ammo_remaining -= 1
+	
+	# Perform shot
 	var shot_vector = (towards - muzzle.global_position).normalized()
 	
 	for i in range(projectile_quantity):
 		var dir = get_spread_vector(shot_vector, projectile_spread)
 		spawn_bullet(dir * projectile_speed + velocity, damage, knockback)
+	
+	# Transition into cooldown
+	state = cooldown
+	cooldown_timer = cooldown_time
 
 
 func spawn_bullet(vel, dmg, kb) -> void:
-	var p: Bullet = projectile.instantiate()
-	get_tree().current_scene.add_child(p)
+	var p: DamageArea = projectile.instantiate()
 	
 	p.global_transform = muzzle.global_transform
 	p.velocity = vel
@@ -40,6 +87,8 @@ func spawn_bullet(vel, dmg, kb) -> void:
 	p.damage = dmg
 	p.knockback = kb
 	p.knockback_direction = -muzzle.global_basis.z
+	
+	get_tree().current_scene.add_child(p)
 
 func get_spread_vector(forward: Vector3, max_angle_deg: float) -> Vector3:
 	var arbitrary = Vector3.UP if abs(forward.dot(Vector3.FORWARD)) > 0.99 else Vector3.FORWARD
