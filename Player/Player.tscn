@@ -71,7 +71,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.9899999999999998]
+"values": [1.99]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -171,7 +171,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.9899999999999998, 1.4899999999999998]
+"values": [1.99, 1.4899999999999998]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -307,7 +307,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.9899999999999998, 0.99]
+"values": [1.99, 0.99]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -341,7 +341,7 @@ _data = {
 &"slide": SubResource("Animation_cxr5p")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("camera", "hand", "animation_player", "crouch_raycast", "head")]
+[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("camera", "hand", "animation_player", "crouch_raycast", "head", "main_shape")]
 collision_layer = 2
 collision_mask = 141
 floor_constant_speed = true
@@ -354,6 +354,7 @@ hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
 crouch_raycast = NodePath("CrouchRaycast")
 head = NodePath("Head")
+main_shape = NodePath("CollisionShape3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")

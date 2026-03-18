@@ -29,6 +29,8 @@ var pitch: float = 0.0
 @export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
 
+@export var main_shape: CollisionShape3D
+
 # Exposed
 var horiz_velocity: Vector3:
 	get: return (velocity - up_direction * velocity.dot(up_direction))
@@ -50,9 +52,17 @@ var _coyote_timer: float = 0.0
 var _tracked_boost: Vector3 = Vector3.ZERO
 var _tracked_knockback: Vector3 = Vector3.ZERO
 
+var _shape_sweep: ShapeSweep
+
 func _ready() -> void:
 	yaw = rotation.y
 	if head: pitch = head.rotation.x
+	
+	_shape_sweep = ShapeSweep.new()
+	_shape_sweep.shape = main_shape.shape
+	_shape_sweep.collision_mask = collision_mask
+	_shape_sweep.exclude.append(get_rid())
+	main_shape.add_child(_shape_sweep)
 
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
@@ -105,6 +115,36 @@ func _physics_process(delta: float) -> void:
 	velocity = horiz_vel + vert_vel + _tracked_boost + _tracked_knockback
 	
 	move_and_slide()
+	
+	portal_duties()
+
+# Tell portals sweep collision events
+var portals_inside = [] # For tracking exits
+func portal_duties() -> void:
+	var last_position = _shape_sweep.last_position
+	_shape_sweep.update_sweep()
+	
+	for c in _shape_sweep.collisions:
+		if c is not Portal: continue
+		if c in portals_inside: continue
+		
+		c.add_traveller(self, last_position)
+		portals_inside.append(c)
+	
+	var to_remove = []
+	for p in portals_inside:
+		var still_in = false
+		for c in _shape_sweep.collisions:
+			if p == c:
+				still_in = true
+				break
+		if not still_in:
+			to_remove.append(p)
+	
+	for r in to_remove:
+		r.remove_traveller(self)
+		portals_inside.remove_at(portals_inside.find(r))
+
 
 func jump(jump_velocity: float) -> bool:
 	if is_on_floor() or _coyote_timer > 0.0:
@@ -126,7 +166,6 @@ func boost(amt: Vector3) -> void:
 func knockback(amt: Vector3) -> void:
 	velocity += amt
 	_tracked_knockback += amt
-	pass
 
 func die() -> void:
 	queue_free()

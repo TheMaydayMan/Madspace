@@ -63,9 +63,8 @@ func _ready() -> void:
 	img.fill(Color.RED)
 	red_texture = ImageTexture.create_from_image(img)
 	
-	# Connect area functions
-	body_entered.connect(add_traveller)
-	body_exited.connect(remove_traveller)
+	# Always run last
+	process_physics_priority = 100
 
 func _process(_delta: float) -> void:
 	if is_mesh_visible_to_camera(player_camera, screen):
@@ -83,10 +82,6 @@ func _process(_delta: float) -> void:
 		is_portal_visible = false
 		subviewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		screen.material_override.set_shader_parameter("albedo_texture", red_texture)
-	
-	for traveller in traveller_meshes.keys():
-		for mesh in traveller_meshes[traveller]:
-			update_slicing(mesh)
 
 func protect_screen_from_clipping() -> float:
 	var half_height = player_camera.near * tan(deg_to_rad(player_camera.fov * 0.5))
@@ -117,18 +112,6 @@ func calculate_near_plane() -> float:
 	
 	return maxf(0.01, min_dist)
 
-func update_slicing(mesh: MeshInstance3D, inverted: int = 1, linked: bool = false) -> void:
-	var p = linked_portal if linked else self
-	var offset_from_portal = mesh.global_position - p.global_position
-	var portal_side = sign(offset_from_portal.dot(p.global_transform.basis.z))
-	mesh.set_instance_shader_parameter("slice_active", true)
-	mesh.set_instance_shader_parameter("slice_point", p.global_transform.origin)
-	mesh.set_instance_shader_parameter("slice_normal", p.global_transform.basis.z * portal_side * inverted)
-	
-	if mesh in mirror_meshes and not linked:
-		mirror_meshes[mesh].global_transform = to_exit_transform(mesh.global_transform)
-		update_slicing(mirror_meshes[mesh], -1, true)
-
 func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 	var aabb = mesh.get_aabb()
 	var corners: Array[Vector3] = []
@@ -149,50 +132,27 @@ func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 	return true
 
 
-var traveller_offsets = {}
-var traveller_meshes = {}
-var mirror_meshes = {}
+## Add and remove traveller collision events are the responsibility of travellers to call. This file also calls them for instant transitions.
+## A potential issue is that the shapecast's origin is the collision shape's but we track center based on the normal parent node.
+## Also, manipulating portals_inside from here is weird and probably bad. Overally dryness of code is weird.
 
-func add_traveller(traveller: Node3D):
-	if traveller not in traveller_offsets:
-		traveller_offsets[traveller] = traveller.global_position - global_position
-		
-		if traveller not in traveller_meshes.keys():
-			traveller_meshes[traveller] = []
-		for c in traveller.get_children():
-			if c is MeshInstance3D and c not in traveller_meshes[traveller]:
-				traveller_meshes[traveller].append(c)
-				mirror_meshes[c] = c.duplicate()
-				add_child(mirror_meshes[c])
-		
-		for mesh in traveller_meshes[traveller]:
-			update_slicing(mesh)
+var traveller_last_offsets = {}
+
+func add_traveller(traveller: Node3D, last_position: Vector3 = traveller.global_position):
+	if traveller not in traveller_last_offsets:
+		traveller_last_offsets[traveller] = last_position - global_position
 
 func remove_traveller(traveller: Node3D):
-	if traveller in traveller_offsets:
-		traveller_offsets.erase(traveller)
-		
-		if traveller in traveller_meshes:
-			for mesh in traveller_meshes[traveller]:
-				if is_instance_valid(mesh):
-					mesh.set_instance_shader_parameter("slice_active", false)
-				
-				if mesh in mirror_meshes and is_instance_valid(mirror_meshes[mesh]):
-					mirror_meshes[mesh].queue_free()
-				mirror_meshes.erase(mesh)
-			
-			traveller_meshes.erase(traveller)
-
+	if traveller in traveller_last_offsets:
+		traveller_last_offsets.erase(traveller)
 
 func _physics_process(_delta: float) -> void:
 	var to_teleport = []
 	
-	for traveller in traveller_offsets:
+	for traveller in traveller_last_offsets:
 		var offset_from_portal = traveller.global_position - global_position
 		var portal_side = sign(offset_from_portal.dot(global_transform.basis.z))
-		var last_portal_side = sign(traveller_offsets[traveller].dot(global_transform.basis.z))
-		
-		traveller_offsets[traveller] = offset_from_portal
+		var last_portal_side = sign(traveller_last_offsets[traveller].dot(global_transform.basis.z))
 		
 		if portal_side != last_portal_side:
 			to_teleport.append(traveller)
@@ -202,21 +162,33 @@ func _physics_process(_delta: float) -> void:
 		traveller.global_position = m.origin
 		traveller.rotation = m.basis.get_euler()
 		
-		if traveller is CharacterBody3D:
+		# Update inside-portal tracking
+		traveller.portals_inside.erase(self)
+		if linked_portal not in traveller.portals_inside:
+			traveller.portals_inside.append(linked_portal)
+		
+		if traveller is TravellerCharacterBody3D:
 			traveller.velocity = to_exit_direction(traveller.velocity)
-		elif traveller is RigidBody3D:
+			traveller._shape_sweep.last_position = traveller._shape_sweep.global_position
+		elif traveller is TravellerRigidBody3D:
 			traveller.linear_velocity = to_exit_direction(traveller.linear_velocity)
 			traveller.angular_velocity = to_exit_direction(traveller.angular_velocity)
-			if traveller is TravellerRigidBody3D:
-				traveller.gravity_vector = to_exit_direction(traveller.gravity_vector)
+			traveller.gravity_vector = to_exit_direction(traveller.gravity_vector)
 		
-		# Transfer to linked portal's watchlist so it doesn't immediately teleport back
+		# Transfer to linked portal's watchlist immediately
 		remove_traveller(traveller)
 		linked_portal.add_traveller(traveller)
+	
+	for traveller in traveller_last_offsets:
+		var offset_from_portal = traveller.global_position - global_position
+		traveller_last_offsets[traveller] = offset_from_portal
 
 
 func to_exit_transform(t: Transform3D) -> Transform3D:
 	return linked_portal.global_transform * global_transform.inverse() * t
+
+func to_exit_position(p: Vector3) -> Vector3:
+	return (linked_portal.global_transform * global_transform.inverse()) * p
 
 func to_exit_direction(v: Vector3) -> Vector3:
 	return (linked_portal.global_transform * global_transform.inverse()).basis * v
@@ -224,7 +196,7 @@ func to_exit_direction(v: Vector3) -> Vector3:
 func get_traveller_root(node: Node) -> Node:
 	var n = node
 	while n != null:
-		if n in traveller_offsets:
+		if n in traveller_last_offsets:
 			return n
 		n = n.get_parent()
 	return null
