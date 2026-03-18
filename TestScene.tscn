@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dl2q7xpibjird" path="res://Prototype Textures/Green/texture_01.png" id="3_sreuk"]
 [ext_resource type="Texture2D" uid="uid://bhso1mfqbnt1n" path="res://Prototype Textures/Purple/texture_01.png" id="4_12c36"]
 [ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Portal.gd" id="4_go42g"]
-[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Boring.tres" id="4_sr5jl"]
+[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="4_sr5jl"]
 [ext_resource type="Texture2D" uid="uid://yxiwhnqvcm5j" path="res://Prototype Textures/Orange/texture_01.png" id="5_5uqhi"]
 [ext_resource type="Texture2D" uid="uid://b54em3lunfvc3" path="res://Prototype Textures/Red/texture_05.png" id="6_rxm5d"]
 [ext_resource type="Texture2D" uid="uid://b386muut1u3ka" path="res://Prototype Textures/Orange/texture_05.png" id="7_7tcvf"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://c5guk3ov2clvp" path="res://Prototype Textures/Red/texture_09.png" id="13_qpw16"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="15_as4v2"]
 [ext_resource type="PackedScene" uid="uid://t8boxk4cvlah" path="res://Dummy.tscn" id="17_i67pj"]
+[ext_resource type="PackedScene" uid="uid://btvesjlmk230p" path="res://Gunny.tscn" id="18_qpw16"]
 
 [sub_resource type="Environment" id="Environment_qpw16"]
 background_mode = 2
@@ -112,6 +113,7 @@ environment = SubResource("Environment_qpw16")
 [node name="Node3D" type="Node3D" parent="." unique_id=1515557344]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Node3D" unique_id=5275933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1273575e-05, 0, -0.0039310455)
 use_collision = true
 size = Vector3(20, 1, 10)
 material = SubResource("StandardMaterial3D_sreuk")
@@ -134,8 +136,9 @@ size = Vector3(1, 1, 3)
 material = SubResource("StandardMaterial3D_12c36")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Node3D/CSGBox3D" unique_id=1217332871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, -3.5)
 use_collision = true
+size = Vector3(1, 2, 1)
 material = SubResource("StandardMaterial3D_12c36")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Node3D/CSGBox3D" unique_id=1327737319]
@@ -455,15 +458,34 @@ size = Vector3(20, 1, 10)
 material = SubResource("StandardMaterial3D_sreuk")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1701328040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, -2.5)
+use_collision = true
+size = Vector3(3, 1, 3)
+material = SubResource("StandardMaterial3D_exllb")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1684584469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+operation = 2
 use_collision = true
 size = Vector3(3, 1, 2)
+material = SubResource("StandardMaterial3D_sreuk")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=592096331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 2.5)
+use_collision = true
+size = Vector3(3, 1, 3)
 material = SubResource("StandardMaterial3D_exllb")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=950062951]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8, -2.5)
 use_collision = true
-size = Vector3(3, 1, 2)
+size = Vector3(3, 1, 3)
+material = SubResource("StandardMaterial3D_i67pj")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1105027159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8, 2.5)
+use_collision = true
+size = Vector3(3, 1, 3)
 material = SubResource("StandardMaterial3D_i67pj")
 
 [node name="CSGBox3D22" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1599541458]
@@ -482,6 +504,13 @@ material = SubResource("StandardMaterial3D_sreuk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9, 0)
 use_collision = true
 size = Vector3(5, 1, 10)
+material = SubResource("StandardMaterial3D_sreuk")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1132236884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9, 0)
+operation = 2
+use_collision = true
+size = Vector3(3, 1, 2)
 material = SubResource("StandardMaterial3D_sreuk")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="Node3D/CSGBox3D19" unique_id=1417035955]
@@ -577,7 +606,7 @@ size = Vector3(3, 1, 12)
 material = ExtResource("4_sr5jl")
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("15_as4v2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.381258, 0.5, -0.0022752285)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.381258, 0.5, -0.0022752285)
 knockback_falloff = 15.0
 
 [node name="Portal1A" type="Area3D" parent="." unique_id=16685450 node_paths=PackedStringArray("linked_portal")]
@@ -793,10 +822,13 @@ linked_portal = NodePath("../Portal6A")
 shape = SubResource("BoxShape3D_qpw16")
 
 [node name="Dummy" parent="." unique_id=1799984284 instance=ExtResource("17_i67pj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.939304, 0.5, -11.084503)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.939304, 0.5, 1.9154968)
 
 [node name="Dummy2" parent="." unique_id=1772795579 instance=ExtResource("17_i67pj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.320438, 0.5, -8.936295)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.320438, 0.5, 4.0637054)
 
 [node name="Dummy3" parent="." unique_id=1431960448 instance=ExtResource("17_i67pj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.02944, 0.5, -13.848778)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.02944, 0.5, -0.8487778)
+
+[node name="Dummy4" parent="." unique_id=426534128 instance=ExtResource("18_qpw16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.261833, 0.5000005, 7.996681)

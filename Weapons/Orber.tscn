@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://3klohhbbf6ya"]
+
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_m0vy4"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Gun.gd" id="2_1nnwp"]
+[ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Orb.tscn" id="3_m0vy4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
+render_priority = 0
+shader = ExtResource("1_m0vy4")
+shader_parameter/albedo = Color(0, 0.49803922, 0.49803922, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_m0vy4"]
+inner_radius = 0.1
+outer_radius = 0.2
+
+[sub_resource type="Animation" id="Animation_0lmhk"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_ff4wt"]
+resource_name = "cooldown"
+step = 0.0333333
+
+[sub_resource type="Animation" id="Animation_1c68q"]
+resource_name = "reloading"
+step = 0.0333333
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3tal1"]
+_data = {
+&"RESET": SubResource("Animation_0lmhk"),
+&"cooldown": SubResource("Animation_ff4wt"),
+&"reloading": SubResource("Animation_1c68q")
+}
+
+[node name="Orber" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("muzzle", "animation_player")]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.9999999, 0, 0.9999999, -4.3711385e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_ff4wt")
+mesh = SubResource("TorusMesh_m0vy4")
+script = ExtResource("2_1nnwp")
+muzzle = NodePath("Muzzle")
+projectile = ExtResource("3_m0vy4")
+animation_player = NodePath("AnimationPlayer")
+projectile_speed = 10.0
+projectile_lifetime = 5.0
+cooldown_time = 3.0
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1853916876]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.9999999, 0, -0.9999999, -4.3711385e-08, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1270418514]
+libraries/ = SubResource("AnimationLibrary_3tal1")

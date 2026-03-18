@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://btvesjlmk230p"]
+
+[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://BasicEnemy.gd" id="1_3bb22"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="2_vxpwt"]
+[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Weapons/Hand.gd" id="3_8h45m"]
+[ext_resource type="PackedScene" uid="uid://3klohhbbf6ya" path="res://Weapons/Orber.tscn" id="4_8h45m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bg8d"]
+render_priority = 0
+shader = ExtResource("2_vxpwt")
+shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f5py1"]
+material = SubResource("ShaderMaterial_8bg8d")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_asirl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxr5p"]
+render_priority = 0
+shader = ExtResource("2_vxpwt")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxpwt"]
+material = SubResource("ShaderMaterial_cxr5p")
+size = Vector3(0.7, 0.2, 0.7)
+
+[node name="Gunny" type="CharacterBody3D" unique_id=1799984284 node_paths=PackedStringArray("hand", "head")]
+collision_layer = 4
+collision_mask = 143
+floor_max_angle = 1.0471976
+script = ExtResource("1_3bb22")
+hand = NodePath("Head/Hand")
+head = NodePath("Head")
+metadata/_custom_type_script = "uid://bdkk3xd0y665f"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_f5py1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=838733901]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_asirl")
+
+[node name="Head" type="Node3D" parent="." unique_id=2033365018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1137175912]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.2)
+mesh = SubResource("BoxMesh_vxpwt")
+
+[node name="Hand" type="Node3D" parent="Head" unique_id=1540379397 node_paths=PackedStringArray("attacker")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.5, -0.25, -0.375)
+script = ExtResource("3_8h45m")
+attacker = NodePath("../..")
+
+[node name="Orber" parent="Head/Hand" unique_id=312869308 instance=ExtResource("4_8h45m")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1607990751]
+target_desired_distance = 5.0
+avoidance_enabled = true
+height = 2.0
+use_3d_avoidance = true

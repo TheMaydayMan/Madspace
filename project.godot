@@ -11,12 +11,16 @@ config_version=5
 [application]
 
 config/name="Euclids Vault"
-run/main_scene="uid://cq7tsstaxlb12"
+run/main_scene="uid://cgp2exm5a87vj"
 config/features=PackedStringArray("4.6", "Mobile")
 
 [autoload]
 
 G="*uid://cqs84e71wtq1u"
+
+[debug_draw_3d]
+
+settings/addon_root_folder="res://addons/debug_draw_3d"
 
 [display]
 

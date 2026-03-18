@@ -1,5 +1,7 @@
 extends MeshInstance3D
 class_name Gun
+## TODO: Improve state and animation handling
+# Hand knows character, gun knows hand, damage areas are told character for exclusion
 
 @export var muzzle: Node3D
 @export var projectile: PackedScene
@@ -11,6 +13,7 @@ class_name Gun
 @export var projectile_speed: float = 25.0
 @export var projectile_quantity: int = 1
 @export var projectile_spread: float = 0.0
+@export var projectile_lifetime: float = 1.0
 
 @export var cooldown_time: float = 0.0
 @export var max_ammo: int = 0
@@ -57,6 +60,11 @@ func _process(delta: float) -> void:
 		anim_name = "reloading"
 		anim_speed = 1.0 / reload_time
 	animation_player.play(anim_name, -1, anim_speed)
+	
+	# Send info to globals
+	if visible and hand.attacker is PlayerController:
+		G.misc["ammo"] = ammo_remaining
+		G.misc["max_ammo"] = max_ammo
 
 func fire(towards: Vector3) -> void:
 	# Transition into firing
@@ -81,9 +89,10 @@ func spawn_bullet(vel, dmg, kb) -> void:
 	
 	p.global_transform = muzzle.global_transform
 	p.velocity = vel
-	p.gravity_vector = -hand.character.global_transform.basis.y
+	p.gravity_vector = -hand.global_transform.basis.y
+	p.lifetime = projectile_lifetime
 	
-	p.attacker = hand.character
+	p.attacker = hand.attacker
 	p.damage = dmg
 	p.knockback = kb
 	p.knockback_direction = -muzzle.global_basis.z

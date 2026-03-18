@@ -1,4 +1,5 @@
 extends TravellerCharacterBody3D
+class_name PlayerController
 
 @export var walk_speed = 5.0 ## How many units per second to move at top speed when not sprinting.
 @export var sprint_speed = 8.0 ## How many units per second to move at top speed when not sprinting.
@@ -24,7 +25,6 @@ extends TravellerCharacterBody3D
 @export_range(0, 180, 0.1, "radians_as_degrees") var slide_tilt = deg_to_rad(3.0) ## The maximum sideways tilt of the camera while sliding.
 @export var camera_effect_lerp_factor = 8.0 ## The factor multiplied by delta inside all lerp functions to do with the camera.
 
-@export var head: Node3D ## The object to rotate vertically when the mouse moves. The player itself is rotated horizontally.
 @export var camera: Camera3D ## The player's camera node.
 @export var hand: Hand ## The player's hand node.
 @export var animation_player: AnimationPlayer ## The player's AnimationPlayer. Must define "crouch" and "slide" animations.
@@ -38,7 +38,9 @@ var movement_state = walking
 var sprinting = true
 
 func _ready():
+	G.player = self
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	super()
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -49,7 +51,7 @@ func _unhandled_input(event):
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			hand.fire_held_gun(camera)
+			attack()
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed:
 			hand.switch_guns()
 	
@@ -57,10 +59,26 @@ func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
+func attack() -> void:
+	var space_state = get_world_3d().direct_space_state
+	var center_of_viewport = get_viewport().get_visible_rect().size / 2.0
+	
+	var origin = camera.project_ray_origin(center_of_viewport)
+	var end = origin + camera.project_ray_normal(center_of_viewport) * 100
+	var query = PhysicsRayQueryParameters3D.create(origin, end)
+	query.collision_mask = 0b10001111
+	query.collide_with_areas = true
+	
+	var result = space_state.intersect_ray(query)
+	if result:
+		hand.fire_held_gun(result.position)
+	else:
+		hand.fire_held_gun(-camera.global_transform.basis.z * 100 + camera.global_position)
+
 func rotate_camera(amount: Vector2) -> void:
 	# Rotate around the character's actual world-space up vector
-	global_rotate(global_transform.basis.y, -amount.x * sensitivity)
-	head.rotation.x = clamp(head.rotation.x - amount.y * sensitivity, deg_to_rad(-90), deg_to_rad(90))
+	yaw -= amount.x * sensitivity
+	pitch -= amount.y * sensitivity
 
 
 func _physics_process(delta):
@@ -121,6 +139,8 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
 				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
+	
+	G.misc["hp"] = health
 	
 	super(delta)
 

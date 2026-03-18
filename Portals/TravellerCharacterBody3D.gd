@@ -12,6 +12,8 @@ var move_input: Vector2 = Vector2.ZERO
 var move_speed: float = 5.0
 var overspeed: float = 10.0
 var control_multiplier: float = 1.0
+var yaw: float = 0.0
+var pitch: float = 0.0
 
 # Configuration
 @export var gravity_scale: float = 2.0 ## How many times faster this character falls than a default rigidbody.
@@ -21,6 +23,8 @@ var control_multiplier: float = 1.0
 @export var knockback_falloff: float = 20.0 ## How much the knockback velocity falls off per second.
 @export var air_control: float = 0.3 ## The factor to multiply all falloffs/frictions/accelerations by when airborne.
 @export var coyote_time: float = 0.1 ## How long after falling off a ledge that jumping is valid.
+@export var head: Node3D ## The object to rotate vertically for camera and aim movement. The player itself is rotated horizontally.
+@export var pitch_limit: float = 90.0
 
 @export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
@@ -31,6 +35,13 @@ var horiz_velocity: Vector3:
 var horiz_speed: float:
 	get: return (velocity - up_direction * velocity.dot(up_direction)).length()
 
+var world_move_input: Vector3:
+	set(value):
+		var local = transform.basis.inverse() * value
+		move_input = Vector2(local.x, local.z).normalized()
+	get:
+		return transform.basis * Vector3(move_input.x, 0, move_input.y)
+
 # Internal
 @onready var _gravity_strength = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -39,8 +50,16 @@ var _coyote_timer: float = 0.0
 var _tracked_boost: Vector3 = Vector3.ZERO
 var _tracked_knockback: Vector3 = Vector3.ZERO
 
+func _ready() -> void:
+	yaw = rotation.y
+	if head: pitch = head.rotation.x
+
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
+	
+	# Rotate the head
+	global_transform.basis = Basis(global_transform.basis.y, yaw)
+	if head: head.rotation.x = clamp(pitch, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
 	
 	# Strip boosts
 	var base_velocity = velocity - _tracked_boost - _tracked_knockback
@@ -111,3 +130,9 @@ func knockback(amt: Vector3) -> void:
 
 func die() -> void:
 	queue_free()
+
+
+func look_at_target(target: Vector3) -> void:
+	var dir = (target - global_position).normalized()
+	yaw = atan2(-dir.x, -dir.z)
+	pitch = asin(dir.y)
