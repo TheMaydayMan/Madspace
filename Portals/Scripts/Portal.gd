@@ -8,8 +8,9 @@ var screen: MeshInstance3D
 @export var linked_portal: Portal ## The portal linked to this one. Must be set on both portals both ways.
 @export var navigation_region: NavigationRegion3D
 
-var player_camera
+var player_camera: Camera3D
 var collider: CollisionShape3D
+var player: PlayerController
 
 var is_portal_visible = false
 var red_texture
@@ -69,6 +70,9 @@ func _ready() -> void:
 	if navigation_region:
 		cut_navmesh_at_portal(navigation_region, Plane(global_transform.basis.z, global_position))
 		make_link.call_deferred()
+	
+	# Get the player
+	player = get_player_from_camera()
 	
 	# Always run last
 	process_physics_priority = 100
@@ -178,8 +182,18 @@ func make_link() -> void:
 	NavigationServer3D.link_set_start_position(link_rid, link_start_position)
 	NavigationServer3D.link_set_end_position(link_rid, link_end_position)
 
+func get_player_from_camera() -> PlayerController:
+	var node := player_camera as Node
+	while node != null:
+		if node is PlayerController:
+			return node
+		node = node.get_parent()
+	return null
+
 
 func _process(_delta: float) -> void:
+	var real_camera_transformation = player.duties.subnode_nominal_to_real(player_camera)
+	player_camera.global_transform = real_camera_transformation * player_camera.global_transform
 	if is_mesh_visible_to_camera(player_camera, screen):
 		is_portal_visible = true
 		subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -195,6 +209,7 @@ func _process(_delta: float) -> void:
 		is_portal_visible = false
 		subviewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		screen.material_override.set_shader_parameter("albedo_texture", red_texture)
+	player_camera.global_transform = real_camera_transformation.inverse() * player_camera.global_transform
 
 func protect_screen_from_clipping() -> float:
 	var half_height = player_camera.near * tan(deg_to_rad(player_camera.fov * 0.5))
@@ -291,7 +306,7 @@ func _physics_process(_delta: float) -> void:
 		remove_traveller(traveller)
 		linked_portal.add_traveller(traveller)
 		
-		traveller.duties.teleported(linked_portal, get_exit_transformation())
+		traveller.duties.teleported(self, linked_portal, get_exit_transformation())
 	
 	for traveller in traveller_last_offsets:
 		var offset_from_portal = traveller.global_position - global_position
@@ -309,6 +324,11 @@ func to_exit_direction(v: Vector3) -> Vector3:
 
 func get_exit_transformation() -> Transform3D:
 	return linked_portal.global_transform * global_transform.inverse()
+
+func on_opposite_sides(a: Vector3, b: Vector3) -> bool:
+	var portal_side_a = sign((a - global_position).dot(global_transform.basis.z))
+	var portal_side_b = sign((b - global_position).dot(global_transform.basis.z))
+	return portal_side_a != portal_side_b
 
 func get_traveller_root(node: Node) -> Node:
 	var n = node

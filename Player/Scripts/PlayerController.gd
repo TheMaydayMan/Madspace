@@ -67,7 +67,7 @@ func attack() -> void:
 	
 	var result = TravellingRaycast.cast(space_state, origin, end, 0b11111111)
 	if result:
-		hand.fire_held_gun(result.detransformed_position)
+		hand.fire_held_gun(duties.subnode_nominal_to_real(hand.held_gun.muzzle) * result.detransformed_position)
 	else:
 		hand.fire_held_gun(end)
 

@@ -67,7 +67,8 @@ func _physics_process(delta: float) -> void:
 	# Rotate the head
 	rotate_object_local(Vector3.UP, yaw-prev_yaw)
 	prev_yaw = yaw
-	if head: head.rotation.x = clamp(pitch, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
+	pitch = clamp(pitch, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
+	if head: head.rotation.x = pitch
 	
 	# Strip boosts
 	var base_velocity = velocity - _tracked_boost - _tracked_knockback
