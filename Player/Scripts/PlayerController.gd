@@ -62,18 +62,14 @@ func _unhandled_input(event):
 func attack() -> void:
 	var space_state = get_world_3d().direct_space_state
 	var center_of_viewport = get_viewport().get_visible_rect().size / 2.0
-	
 	var origin = camera.project_ray_origin(center_of_viewport)
 	var end = origin + camera.project_ray_normal(center_of_viewport) * 100
-	var query = PhysicsRayQueryParameters3D.create(origin, end)
-	query.collision_mask = 0b10001111
-	query.collide_with_areas = true
 	
-	var result = space_state.intersect_ray(query)
+	var result = TravellingRaycast.cast(space_state, origin, end, 0b11111111)
 	if result:
-		hand.fire_held_gun(result.position)
+		hand.fire_held_gun(result.detransformed_position)
 	else:
-		hand.fire_held_gun(-camera.global_transform.basis.z * 100 + camera.global_position)
+		hand.fire_held_gun(end)
 
 func rotate_camera(amount: Vector2) -> void:
 	# Rotate around the character's actual world-space up vector

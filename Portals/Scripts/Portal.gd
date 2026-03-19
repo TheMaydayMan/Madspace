@@ -50,7 +50,7 @@ func _ready() -> void:
 	add_child(screen)
 	
 	var mat = ShaderMaterial.new()
-	mat.shader = preload("res://Portals/Portal.gdshader")
+	mat.shader = preload("res://Portals/Shaders/Portal.gdshader")
 	mat.set_shader_parameter("albedo_texture", subviewport.get_texture())
 	screen.material_override = mat
 	
@@ -178,7 +178,7 @@ func _physics_process(_delta: float) -> void:
 		remove_traveller(traveller)
 		linked_portal.add_traveller(traveller)
 		
-		traveller.duties.teleported(self, linked_portal)
+		traveller.duties.teleported(linked_portal, get_exit_transformation())
 	
 	for traveller in traveller_last_offsets:
 		var offset_from_portal = traveller.global_position - global_position
@@ -193,6 +193,9 @@ func to_exit_position(p: Vector3) -> Vector3:
 
 func to_exit_direction(v: Vector3) -> Vector3:
 	return (linked_portal.global_transform * global_transform.inverse()).basis * v
+
+func get_exit_transformation() -> Transform3D:
+	return linked_portal.global_transform * global_transform.inverse()
 
 func get_traveller_root(node: Node) -> Node:
 	var n = node

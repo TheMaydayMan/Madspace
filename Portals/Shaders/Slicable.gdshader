@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
-#include "res://Portals/Slice.gdshaderinc"
+#include "res://Portals/Shaders/Slice.gdshaderinc"
 
 uniform vec4 albedo : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;

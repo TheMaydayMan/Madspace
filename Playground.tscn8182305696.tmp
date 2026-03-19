@@ -1,0 +1,336 @@
+[gd_scene format=3 uid="uid://cgp2exm5a87vj"]
+
+[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_d17em"]
+[ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_1cwr0"]
+[ext_resource type="Script" uid="uid://bji4khwdhq0q3" path="res://Portals/Scripts/Travellers/TravellerRigidBody3D.gd" id="2_5ejyp"]
+[ext_resource type="Material" uid="uid://oq1anhdryyr6" path="res://Prototype Textures/Materials/Proto-R1.tres" id="3_1cwr0"]
+[ext_resource type="Texture2D" uid="uid://cg3mv0aaa2d83" path="res://Prototype Textures/Red/texture_10.png" id="3_threo"]
+[ext_resource type="Material" uid="uid://treo76qghcbv" path="res://Prototype Textures/Materials/Proto-G1.tres" id="4_46faf"]
+[ext_resource type="Material" uid="uid://wa4paxxacefk" path="res://Prototype Textures/Materials/Proto-O1.tres" id="6_3321n"]
+[ext_resource type="Script" uid="uid://briioihkxilxm" path="res://addons/proto_shape/proto_ramp/proto_ramp.gd" id="7_5ejyp"]
+[ext_resource type="Material" uid="uid://delx4br6jyuef" path="res://Prototype Textures/Materials/Proto-P1.tres" id="7_q63b2"]
+[ext_resource type="Material" uid="uid://clkucjje4bxd1" path="res://Prototype Textures/Materials/Proto-L6.tres" id="8_q63b2"]
+[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Scripts/Portal.gd" id="10_3321n"]
+
+[sub_resource type="Environment" id="Environment_46faf"]
+background_mode = 2
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_5ejyp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q63b2"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_5ejyp"]
+geometry_collision_mask = 1
+agent_height = 2.0
+agent_max_slope = 60.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2wwn"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_texture = ExtResource("3_threo")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ejyp"]
+size = Vector3(3, 3, 0.25)
+
+[node name="Playground" type="Node3D" unique_id=285700571]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1944437522]
+environment = SubResource("Environment_46faf")
+
+[node name="Player" parent="." unique_id=1561418126 instance=ExtResource("2_1cwr0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 45, 3, 26)
+
+[node name="Ball" type="RigidBody3D" parent="." unique_id=177736937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 7, 30)
+collision_layer = 16
+collision_mask = 143
+script = ExtResource("2_5ejyp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1439993362]
+material_override = ExtResource("3_1cwr0")
+mesh = SubResource("SphereMesh_5ejyp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=151164442]
+shape = SubResource("SphereShape3D_q63b2")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2133645271]
+navigation_mesh = SubResource("NavigationMesh_5ejyp")
+
+[node name="Cube1" type="Node3D" parent="NavigationRegion3D" unique_id=441297835]
+
+[node name="Cube1" type="CSGBox3D" parent="NavigationRegion3D/Cube1" unique_id=575194024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 25, 25)
+use_collision = true
+flip_faces = true
+size = Vector3(50, 50, 50)
+material = ExtResource("1_d17em")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Cube1" unique_id=382750302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, -25, -19)
+use_collision = true
+flip_faces = true
+size = Vector3(17.5, 0.001, 4)
+material = SubResource("StandardMaterial3D_s2wwn")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Cube1" unique_id=1298702986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -25, -19)
+use_collision = true
+flip_faces = true
+size = Vector3(5, 0.001, 4)
+material = SubResource("StandardMaterial3D_s2wwn")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Cube1" unique_id=207782429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -25, -13)
+use_collision = true
+flip_faces = true
+size = Vector3(4, 0.001, 8)
+material = SubResource("StandardMaterial3D_s2wwn")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Cube1" unique_id=914234750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -25, -8.5)
+use_collision = true
+flip_faces = true
+size = Vector3(2, 0.001, 1)
+material = SubResource("StandardMaterial3D_s2wwn")
+
+[node name="Movement" type="Node3D" parent="NavigationRegion3D/Cube1" unique_id=1452749149]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=1739474229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1, 6)
+use_collision = true
+size = Vector3(4, 2, 4)
+material = ExtResource("3_1cwr0")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D" unique_id=2010473032]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -2.0112567)
+text = "Jump Height
+2m"
+font_size = 64
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=1794372736]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 1, 6)
+use_collision = true
+size = Vector3(4, 2, 4)
+material = ExtResource("3_1cwr0")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D5" unique_id=429617459]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -2.0112567)
+text = "Slide Jump
+17.5m"
+font_size = 64
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=210513163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1, 18)
+use_collision = true
+size = Vector3(2, 2, 4)
+material = ExtResource("3_1cwr0")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D2" unique_id=1334994416]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.5461426, -2.0017967)
+text = "Sprint Jump
+8m"
+font_size = 64
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=949089480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1, 18.5)
+use_collision = true
+size = Vector3(2, 2, 3)
+material = ExtResource("3_1cwr0")
+
+[node name="Label3D2" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D3" unique_id=1389372459]
+transform = Transform3D(-1.0000001, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1.0000001, 0, 0.5461426, -1.5209961)
+text = "Coyote Jump
+9m"
+font_size = 64
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=720468947]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 35, 1, 6)
+use_collision = true
+size = Vector3(4, 2, 4)
+material = ExtResource("3_1cwr0")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D4" unique_id=12772207]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.5461426, -2.0017967)
+text = "Walk Jump
+5m"
+font_size = 64
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=1529468006]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 2, 15)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = ExtResource("4_46faf")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D6" unique_id=1409038130]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 1.001)
+text = "Crouch Height
+1.5m"
+font_size = 64
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=2092953793]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17, 1.5, 19)
+use_collision = true
+size = Vector3(2, 1, 6)
+material = ExtResource("4_46faf")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D7" unique_id=1950522288]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1.001, 0, 0)
+text = "Slide Height
+1m"
+font_size = 64
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=773585577]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17, 2.5, 11)
+use_collision = true
+size = Vector3(2, 1, 6)
+material = ExtResource("4_46faf")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D11" unique_id=1474832072]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1.001, 0, 0)
+text = "Stand Height
+2m"
+font_size = 64
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=267208020]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 1.5, 19)
+use_collision = true
+size = Vector3(2, 3, 2)
+material = ExtResource("4_46faf")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=42710985]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 1.5, 11)
+use_collision = true
+size = Vector3(2, 3, 2)
+material = ExtResource("4_46faf")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=731744562]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21, 1.5, 11)
+use_collision = true
+size = Vector3(2, 3, 2)
+material = ExtResource("4_46faf")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=578521710]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.5, 1, 11)
+use_collision = true
+size = Vector3(2, 2, 1)
+material = ExtResource("4_46faf")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/Cube1/Movement/CSGBox3D13" unique_id=935603094]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1.001, 1.5, -1)
+text = "Tunnel Width
+1m"
+font_size = 64
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Movement" unique_id=1776874099]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21, 1.5, 19)
+use_collision = true
+size = Vector3(2, 3, 2)
+material = ExtResource("4_46faf")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/Cube1" unique_id=1606397863]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40, 0.5, 20)
+use_collision = true
+size = Vector3(16, 1, 16)
+material = ExtResource("6_3321n")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="NavigationRegion3D/Cube1" unique_id=1127962513]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 2, 20)
+use_collision = true
+size = Vector3(16, 2, 8)
+material = ExtResource("7_q63b2")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/Cube1" unique_id=2020146420]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44, 2, 26)
+use_collision = true
+size = Vector3(4, 2, 8)
+material = ExtResource("7_q63b2")
+
+[node name="Stairs" type="Node3D" parent="NavigationRegion3D/Cube1" unique_id=126686893]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 42, 1, 16)
+script = ExtResource("7_5ejyp")
+type = 0
+collisions_enabled = true
+width = 8.001
+height = 2.001
+depth = 2.001
+anchor = 0
+anchor_fixed = true
+fill = 1.0
+material = ExtResource("8_q63b2")
+metadata/_custom_type_script = "uid://briioihkxilxm"
+
+[node name="Stairs2" type="Node3D" parent="NavigationRegion3D/Cube1" unique_id=1343361469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 11)
+script = ExtResource("7_5ejyp")
+type = 0
+collisions_enabled = true
+width = 6.001
+height = 1.001
+depth = 1.001
+anchor = 0
+anchor_fixed = true
+fill = 1.0
+material = ExtResource("8_q63b2")
+metadata/_custom_type_script = "uid://briioihkxilxm"
+
+[node name="Portal1A" type="Area3D" parent="NavigationRegion3D/Cube1" unique_id=404872276 node_paths=PackedStringArray("linked_portal")]
+transform = Transform3D(0.9999999, 0, 2.9802322e-08, 2.9802322e-08, -4.371139e-08, -0.9999999, 1.3027009e-15, 1, -4.3711385e-08, 44.5, 8.5, 29.5)
+collision_layer = 128
+collision_mask = 15
+script = ExtResource("10_3321n")
+linked_portal = NodePath("../Portal1B")
+metadata/_custom_type_script = "uid://cit16qjbyo6d6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal1A" unique_id=1689171134]
+shape = SubResource("BoxShape3D_5ejyp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1A" unique_id=1891808721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 0)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("1_d17em")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1A" unique_id=1054762782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 0)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("1_d17em")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1A" unique_id=346819739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+size = Vector3(4, 0.5, 0.5)
+material = ExtResource("1_d17em")
+
+[node name="Portal1B" type="Area3D" parent="NavigationRegion3D/Cube1" unique_id=1269246964 node_paths=PackedStringArray("linked_portal")]
+transform = Transform3D(1, -8.742278e-08, 5.9604645e-08, 5.9604645e-08, -4.3711395e-08, -1, 8.742278e-08, 1, -4.3711385e-08, 44.5, 1.5, 29.5)
+collision_layer = 128
+collision_mask = 15
+script = ExtResource("10_3321n")
+linked_portal = NodePath("../Portal1A")
+metadata/_custom_type_script = "uid://cit16qjbyo6d6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal1B" unique_id=607462912]
+shape = SubResource("BoxShape3D_5ejyp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1B" unique_id=1049778931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 0)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("1_d17em")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1B" unique_id=1028495424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 0)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("1_d17em")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Portal1B" unique_id=84461440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+size = Vector3(4, 0.5, 0.5)
+material = ExtResource("1_d17em")

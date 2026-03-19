@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://t8boxk4cvlah"]
 
-[ext_resource type="Script" uid="uid://bdkk3xd0y665f" path="res://Portals/TravellerCharacterBody3D.gd" id="1_eo5lk"]
-[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="2_rjuf7"]
+[ext_resource type="Script" uid="uid://bdkk3xd0y665f" path="res://Portals/Scripts/Travellers/TravellerCharacterBody3D.gd" id="1_eo5lk"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_rjuf7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8bg8d"]
 render_priority = 0

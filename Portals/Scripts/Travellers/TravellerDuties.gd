@@ -2,6 +2,7 @@ extends Node
 class_name TravellerDuties
 
 var _shape_sweep: ShapeSweep
+var transformations = []
 
 func _ready() -> void:
 	for c in get_parent().get_children():
@@ -36,8 +37,9 @@ func portal_duties() -> void:
 		r.remove_traveller(get_parent())
 		portals_inside.remove_at(portals_inside.find(r))
 
-func teleported(_from: Portal, to: Portal) -> void:
+func teleported(to: Portal, transformation: Transform3D) -> void:
 	portals_inside.erase(self)
 	if to not in portals_inside:
 		portals_inside.append(to)
 	_shape_sweep._last_position = _shape_sweep.global_position
+	transformations.append(transformation)

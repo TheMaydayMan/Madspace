@@ -18,5 +18,9 @@ func _ready() -> void:
 func sweep_hit(node: Node) -> void:
 	if node is Portal or node == attacker: return
 	if node is TravellerCharacterBody3D:
+		if knockback_direction:
+			duties.transformations.reverse()
+			for t in duties.transformations:
+				knockback_direction = t.inverse() * knockback_direction
 		node.damage(damage, (knockback_direction.normalized() if knockback_direction else velocity.normalized()) * knockback)
 	queue_free()

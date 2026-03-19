@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://sxtw8fme7g63"]
+[gd_scene format=3 uid="uid://sxtw8fme7g63"]
 
-[ext_resource type="PackedScene" uid="uid://c3sccy6x0ht5j" path="res://examples_dd3d/DD3DDemo.tscn" id="2"]
-[ext_resource type="Script" uid="uid://dnf8ejsrnlvxb" path="res://examples_dd3d/DD3DDemoCS.cs" id="2_ipqea"]
+[ext_resource type="PackedScene" uid="uid://c3sccy6x0ht5j" path="res://addons/examples_dd3d/DD3DDemo.tscn" id="2"]
+[ext_resource type="Script" path="res://examples_dd3d/DD3DDemoCS.cs" id="2_ipqea"]
 
 [node name="DD3DDemoCS" instance=ExtResource("2")]
 script = ExtResource("2_ipqea")

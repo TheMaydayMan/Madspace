@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_d17em"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_1cwr0"]
+[ext_resource type="Script" uid="uid://bji4khwdhq0q3" path="res://Portals/Scripts/Travellers/TravellerRigidBody3D.gd" id="2_5ejyp"]
 [ext_resource type="Material" uid="uid://oq1anhdryyr6" path="res://Prototype Textures/Materials/Proto-R1.tres" id="3_1cwr0"]
 [ext_resource type="Texture2D" uid="uid://cg3mv0aaa2d83" path="res://Prototype Textures/Red/texture_10.png" id="3_threo"]
 [ext_resource type="Material" uid="uid://treo76qghcbv" path="res://Prototype Textures/Materials/Proto-G1.tres" id="4_46faf"]
@@ -9,7 +10,7 @@
 [ext_resource type="Script" uid="uid://briioihkxilxm" path="res://addons/proto_shape/proto_ramp/proto_ramp.gd" id="7_5ejyp"]
 [ext_resource type="Material" uid="uid://delx4br6jyuef" path="res://Prototype Textures/Materials/Proto-P1.tres" id="7_q63b2"]
 [ext_resource type="Material" uid="uid://clkucjje4bxd1" path="res://Prototype Textures/Materials/Proto-L6.tres" id="8_q63b2"]
-[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Portal.gd" id="10_3321n"]
+[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Scripts/Portal.gd" id="10_3321n"]
 
 [sub_resource type="Environment" id="Environment_46faf"]
 background_mode = 2
@@ -17,6 +18,10 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 tonemap_mode = 2
 glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_5ejyp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q63b2"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_5ejyp"]
 geometry_collision_mask = 1
@@ -37,7 +42,20 @@ size = Vector3(3, 3, 0.25)
 environment = SubResource("Environment_46faf")
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("2_1cwr0")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 45, 0, 9)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 45, 3, 26)
+
+[node name="Ball" type="RigidBody3D" parent="." unique_id=177736937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 7, 30)
+collision_layer = 16
+collision_mask = 143
+script = ExtResource("2_5ejyp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1439993362]
+material_override = ExtResource("3_1cwr0")
+mesh = SubResource("SphereMesh_5ejyp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=151164442]
+shape = SubResource("SphereShape3D_q63b2")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2133645271]
 navigation_mesh = SubResource("NavigationMesh_5ejyp")

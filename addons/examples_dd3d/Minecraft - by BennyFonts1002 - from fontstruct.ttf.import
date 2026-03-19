@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://erdgllynwqkw"
-path="res://.godot/imported/Roboto-Bold.ttf-3674de3d9ad3ee757cd4b4a89f1e126d.fontdata"
+uid="uid://cqbkyhs6g8trq"
+path="res://.godot/imported/Minecraft - by BennyFonts1002 - from fontstruct.ttf-a629adff7a2028fa9d10d1ad06298d5c.fontdata"
 
 [deps]
 
-source_file="res://examples_dd3d/Roboto-Bold.ttf"
-dest_files=["res://.godot/imported/Roboto-Bold.ttf-3674de3d9ad3ee757cd4b4a89f1e126d.fontdata"]
+source_file="res://addons/examples_dd3d/Minecraft - by BennyFonts1002 - from fontstruct.ttf"
+dest_files=["res://.godot/imported/Minecraft - by BennyFonts1002 - from fontstruct.ttf-a629adff7a2028fa9d10d1ad06298d5c.fontdata"]
 
 [params]
 
@@ -23,18 +23,14 @@ allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
 hinting=1
-subpixel_positioning=1
+subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null
 fallbacks=[]
 Compress=null
 compress=true
-preload=[{
-"chars": [],
-"glyphs": [],
-"name": "New Configuration"
-}]
+preload=[]
 language_support={}
 script_support={}
 opentype_features={}

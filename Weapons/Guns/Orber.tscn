@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://3klohhbbf6ya"]
 
-[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="1_m0vy4"]
-[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Gun.gd" id="2_1nnwp"]
-[ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Orb.tscn" id="3_m0vy4"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_m0vy4"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Gun.gd" id="2_1nnwp"]
+[ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="3_m0vy4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0

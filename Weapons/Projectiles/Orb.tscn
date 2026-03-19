@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://re43cxu6lbst"]
 
-[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/DamageArea.gd" id="1_0umej"]
-[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Slicable.gdshader" id="2_ltl4m"]
+[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/Scripts/DamageArea.gd" id="1_0umej"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_ltl4m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v6287"]
 render_priority = 0

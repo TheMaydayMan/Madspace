@@ -14,6 +14,10 @@ config/name="Euclids Vault"
 run/main_scene="uid://cgp2exm5a87vj"
 config/features=PackedStringArray("4.6", "Mobile")
 
+[audio]
+
+buses/default_bus_layout=""
+
 [autoload]
 
 G="*uid://cqs84e71wtq1u"
@@ -77,6 +81,7 @@ crouch={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Enemies"
 3d_physics/layer_4="Projectiles"
+3d_physics/layer_5="Physics"
 3d_physics/layer_8="Portals"
 
 [physics]
