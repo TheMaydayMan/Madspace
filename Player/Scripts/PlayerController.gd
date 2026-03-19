@@ -52,6 +52,8 @@ func _unhandled_input(event):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			attack()
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			hand.melee()
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed:
 			hand.switch_guns()
 	

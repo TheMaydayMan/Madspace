@@ -22,6 +22,9 @@ func _ready() -> void:
 func fire_held_gun(at: Vector3) -> void:
 	held_gun.fire(at)
 
+func melee() -> void:
+	held_gun.melee_attack()
+
 func switch_guns() -> void:
 	gun_index += 1
 	if gun_index == guns.size():

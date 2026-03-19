@@ -82,6 +82,8 @@ crouch={
 3d_physics/layer_3="Enemies"
 3d_physics/layer_4="Projectiles"
 3d_physics/layer_5="Physics"
+3d_physics/layer_6="Melee"
+3d_physics/layer_7="Hazards"
 3d_physics/layer_8="Portals"
 
 [physics]
@@ -92,4 +94,4 @@ crouch={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
-environment/defaults/default_clear_color=Color(0.554088, 0.8760234, 0.9067578, 1)
+environment/defaults/default_clear_color=Color(0.0043674684, 0.12887985, 0.19729319, 1)

@@ -441,8 +441,6 @@ script = ExtResource("4_cxr5p")
 attacker = NodePath("../..")
 
 [node name="Pistol" parent="Head/Hand" unique_id=312869308 instance=ExtResource("4_e80uo")]
-projectile_speed = 20.0
-projectile_lifetime = 5.0
 
 [node name="Shotgun" parent="Head/Hand" unique_id=789181257 instance=ExtResource("6_6ysni")]
 visible = false
