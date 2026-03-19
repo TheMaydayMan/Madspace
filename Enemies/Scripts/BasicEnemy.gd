@@ -6,23 +6,33 @@ extends TravellerCharacterBody3D
 
 func _ready() -> void:
 	super()
-	while true:
-		if G.player: nav_agent.set_target_position(G.player.global_position)
-		await get_tree().create_timer(1).timeout
 
 func _physics_process(delta: float) -> void:
 	if not G.player:
 		super(delta)
 		return
 	
-	hand.fire_held_gun(G.player.head.global_position)
+	nav_agent.set_target_position(G.player.global_position)
 	
-	if not nav_agent.is_target_reached():
-		var dir = global_position.direction_to(nav_agent.get_next_path_position())
-		world_move_input = dir
-	else:
+	nav_agent.get_next_path_position()
+	if nav_agent.is_target_reached():
 		world_move_input = Vector3.ZERO
+	else:
+		var dir = global_position.direction_to(get_nav_target())
+		world_move_input = dir
 	
 	look_at_target(G.player.global_position)
 	
+	hand.fire_held_gun(G.player.head.global_position)
+	
 	super(delta)
+
+# The next path position, which if targeting the end of a link will be the start of that link.
+func get_nav_target() -> Vector3:
+	var result = nav_agent.get_current_navigation_result()
+	var i = nav_agent.get_current_navigation_path_index()
+	
+	if len(result.path) == 0: return global_position
+	if i != 0 and result.path_types[i-1] == 1:
+		return result.path[i-1]
+	return result.path[i]

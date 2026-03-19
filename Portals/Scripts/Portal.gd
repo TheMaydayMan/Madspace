@@ -6,6 +6,7 @@ var subcamera: Camera3D
 var screen: MeshInstance3D
 
 @export var linked_portal: Portal ## The portal linked to this one. Must be set on both portals both ways.
+@export var navigation_region: NavigationRegion3D
 
 var player_camera
 var collider: CollisionShape3D
@@ -19,6 +20,7 @@ func _ready() -> void:
 	
 	assert(player_camera != null, "Portal %s could not find a player_camera" % name)
 	assert(linked_portal != null, "Portal %s needs a linked_portal" % name)
+	if navigation_region == null: push_warning("Portal %s needs a reference to the navigation region to work for pathfinding" % name)
 	
 	collider = get_children().filter(func(c): return c is CollisionShape3D).front()
 	assert(collider != null, "Portal %s needs a CollisionShape3D child" % name)
@@ -63,8 +65,119 @@ func _ready() -> void:
 	img.fill(Color.RED)
 	red_texture = ImageTexture.create_from_image(img)
 	
+	# Edit the navigation region
+	if navigation_region:
+		cut_navmesh_at_portal(navigation_region, Plane(global_transform.basis.z, global_position))
+		make_link.call_deferred()
+	
 	# Always run last
 	process_physics_priority = 100
+
+const SEAM_GAP = 0.01
+const PLANE_EPSILON = 0.0001
+
+func cut_navmesh_at_portal(region: NavigationRegion3D, portal_plane: Plane) -> void:
+	var local_plane = region.global_transform.inverse() * portal_plane
+	var portal_origin = region.to_local(global_position)
+	var portal_right  = region.global_transform.inverse().basis * global_transform.basis.x
+	var portal_up     = region.global_transform.inverse().basis * global_transform.basis.y
+	var half_w = collider.shape.size.x / 2.0
+	var half_h = collider.shape.size.y / 2.0
+
+	var mesh = region.navigation_mesh.duplicate()
+	var verts: PackedVector3Array = mesh.get_vertices()
+	var new_verts: PackedVector3Array = verts.duplicate()
+	var polys: Array = []
+	var nudge = local_plane.normal * (SEAM_GAP * 0.5)  # computed once
+
+	for i in mesh.get_polygon_count():
+		var poly: PackedInt32Array = mesh.get_polygon(i)
+
+		if not _poly_crosses_portal(poly, new_verts, local_plane, portal_origin, portal_right, portal_up, half_w, half_h):
+			polys.append(poly)
+			continue
+
+		var side_pos: Array[int] = []
+		var side_neg: Array[int] = []
+
+		for j in poly.size():
+			var ci = poly[j]
+			var ni = poly[(j + 1) % poly.size()]
+			var cp = new_verts[ci]
+			var np = new_verts[ni]
+			var dc = local_plane.distance_to(cp)
+			var dn = local_plane.distance_to(np)
+
+			# On-plane vertices go to positive side only — never shared across the seam
+			if dc >= 0.0:
+				side_pos.append(ci)
+			else:
+				side_neg.append(ci)
+
+			if (dc > PLANE_EPSILON and dn < -PLANE_EPSILON) or (dc < -PLANE_EPSILON and dn > PLANE_EPSILON):
+				var t = dc / (dc - dn)
+				var hit = cp + t * (np - cp)
+
+				var pos_i = new_verts.size()
+				new_verts.append(hit + nudge)
+				side_pos.append(pos_i)
+
+				var neg_i = new_verts.size()
+				new_verts.append(hit - nudge)
+				side_neg.append(neg_i)
+
+		if side_pos.size() >= 3:
+			var p = PackedInt32Array()
+			p.append_array(side_pos)
+			polys.append(p)
+		if side_neg.size() >= 3:
+			var p = PackedInt32Array()
+			p.append_array(side_neg)
+			polys.append(p)
+
+	var new_mesh = NavigationMesh.new()
+	new_mesh.set_vertices(new_verts)
+	for poly in polys:
+		new_mesh.add_polygon(poly)
+	region.navigation_mesh = new_mesh
+
+func _poly_crosses_portal(poly: PackedInt32Array, verts: PackedVector3Array, local_plane: Plane, portal_origin: Vector3, portal_right: Vector3, portal_up: Vector3, half_w: float, half_h: float) -> bool:
+	for j in poly.size():
+		var a = verts[poly[j]]
+		var b = verts[poly[(j + 1) % poly.size()]]
+		var da = local_plane.distance_to(a)
+		var db = local_plane.distance_to(b)
+		if not ((da > PLANE_EPSILON and db < -PLANE_EPSILON) or (da < -PLANE_EPSILON and db > PLANE_EPSILON)):
+			continue
+		var t = da / (da - db)
+		var hit = a + t * (b - a)
+		var offset = hit - portal_origin
+		if abs(offset.dot(portal_right)) <= half_w and abs(offset.dot(portal_up)) <= half_h:
+			return true
+	return false
+
+func make_link() -> void:
+	var link_rid = NavigationServer3D.link_create()
+	
+	var link_owner_id: int = get_instance_id()
+	var link_enter_cost: float = 0.0
+	var link_travel_cost: float = 0.0
+	var link_navigation_layers: int = 1
+	var link_bidirectional: bool = true
+	var link_start_position: Vector3 = to_global(Vector3(0, -collider.shape.size.y / 2.0, SEAM_GAP * 0.5))
+	var link_end_position: Vector3 = linked_portal.to_global(Vector3(0, -linked_portal.collider.shape.size.y / 2.0, -SEAM_GAP * 0.5))
+	NavigationServer3D.link_set_owner_id(link_rid, link_owner_id)
+	NavigationServer3D.link_set_enter_cost(link_rid, link_enter_cost)
+	NavigationServer3D.link_set_travel_cost(link_rid, link_travel_cost)
+	NavigationServer3D.link_set_navigation_layers(link_rid, link_navigation_layers)
+	NavigationServer3D.link_set_bidirectional(link_rid, link_bidirectional)
+	
+	NavigationServer3D.link_set_enabled(link_rid, true)
+	NavigationServer3D.link_set_map(link_rid, get_world_3d().get_navigation_map())
+	
+	NavigationServer3D.link_set_start_position(link_rid, link_start_position)
+	NavigationServer3D.link_set_end_position(link_rid, link_end_position)
+
 
 func _process(_delta: float) -> void:
 	if is_mesh_visible_to_camera(player_camera, screen):
