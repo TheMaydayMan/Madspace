@@ -4,14 +4,16 @@ class_name ShapeSweep
 signal collision
 var collisions = []
 
-@export var shape: Shape3D
-@export_flags_3d_physics var collision_mask: int
-@export var exclude: Array[RID]
+var shape: Shape3D
+var collision_mask: int
+var exclude: Array[RID]
 
-var last_position
+var _last_position
 
 func _ready() -> void:
-	last_position = global_position
+	shape = get_parent().shape
+	collision_mask = get_parent().get_parent().collision_mask
+	_last_position = global_position
 
 func update_sweep() -> void:
 	collisions.clear()
@@ -23,14 +25,14 @@ func update_sweep() -> void:
 	params.collide_with_areas = true
 
 	# Static overlap at start position first
-	params.transform = Transform3D(global_basis, last_position)
+	params.transform = Transform3D(global_basis, _last_position)
 	params.motion = Vector3.ZERO
 	for hit in space.intersect_shape(params):
 		_register_hit(hit.collider)
 		params.exclude.append(hit.rid)
 
 	# Sweep from last to current, already-overlapping things excluded
-	var origin = last_position
+	var origin = _last_position
 	var target = global_position
 	while true:
 		params.transform = Transform3D(global_basis, origin)
@@ -48,7 +50,7 @@ func update_sweep() -> void:
 			params.exclude.append(hit.rid)
 		origin = origin + (target - origin) * fractions[1]
 
-	last_position = global_position
+	_last_position = global_position
 
 func _register_hit(collider) -> void:
 	if collider not in collisions:

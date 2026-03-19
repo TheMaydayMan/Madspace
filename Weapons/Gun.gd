@@ -90,12 +90,12 @@ func spawn_bullet(vel, dmg, kb) -> void:
 	p.global_transform = muzzle.global_transform
 	p.velocity = vel
 	p.gravity_vector = -hand.global_transform.basis.y
-	p.lifetime = projectile_lifetime
 	
 	p.attacker = hand.attacker
 	p.damage = dmg
 	p.knockback = kb
 	p.knockback_direction = -muzzle.global_basis.z
+	p.lifetime = projectile_lifetime
 	
 	get_tree().current_scene.add_child(p)
 

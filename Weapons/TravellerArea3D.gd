@@ -8,6 +8,16 @@ var gravity_magnitude: float = ProjectSettings.get_setting("physics/3d/default_g
 
 var velocity = Vector3.ZERO
 
+var duties: TravellerDuties
+
+func _ready() -> void:
+	monitoring = false
+	
+	duties = TravellerDuties.new()
+	add_child(duties)
+
 func _physics_process(delta: float) -> void:
 	velocity += gravity_vector * gravity_magnitude * gravity_scale * delta
 	position += velocity * delta
+	
+	duties.portal_duties()

@@ -29,8 +29,6 @@ var pitch: float = 0.0
 @export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
 
-@export var main_shape: CollisionShape3D
-
 # Exposed
 var horiz_velocity: Vector3:
 	get: return (velocity - up_direction * velocity.dot(up_direction))
@@ -52,23 +50,23 @@ var _coyote_timer: float = 0.0
 var _tracked_boost: Vector3 = Vector3.ZERO
 var _tracked_knockback: Vector3 = Vector3.ZERO
 
-var _shape_sweep: ShapeSweep
+var duties: TravellerDuties
 
 func _ready() -> void:
 	yaw = rotation.y
+	prev_yaw = yaw
 	if head: pitch = head.rotation.x
 	
-	_shape_sweep = ShapeSweep.new()
-	_shape_sweep.shape = main_shape.shape
-	_shape_sweep.collision_mask = collision_mask
-	_shape_sweep.exclude.append(get_rid())
-	main_shape.add_child(_shape_sweep)
+	duties = TravellerDuties.new()
+	add_child(duties)
 
+var prev_yaw
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
 	
 	# Rotate the head
-	global_transform.basis = Basis(global_transform.basis.y, yaw)
+	rotate_object_local(Vector3.UP, yaw-prev_yaw)
+	prev_yaw = yaw
 	if head: head.rotation.x = clamp(pitch, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
 	
 	# Strip boosts
@@ -116,34 +114,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	portal_duties()
-
-# Tell portals sweep collision events
-var portals_inside = [] # For tracking exits
-func portal_duties() -> void:
-	var last_position = _shape_sweep.last_position
-	_shape_sweep.update_sweep()
-	
-	for c in _shape_sweep.collisions:
-		if c is not Portal: continue
-		if c in portals_inside: continue
-		
-		c.add_traveller(self, last_position)
-		portals_inside.append(c)
-	
-	var to_remove = []
-	for p in portals_inside:
-		var still_in = false
-		for c in _shape_sweep.collisions:
-			if p == c:
-				still_in = true
-				break
-		if not still_in:
-			to_remove.append(p)
-	
-	for r in to_remove:
-		r.remove_traveller(self)
-		portals_inside.remove_at(portals_inside.find(r))
+	duties.portal_duties()
 
 
 func jump(jump_velocity: float) -> bool:

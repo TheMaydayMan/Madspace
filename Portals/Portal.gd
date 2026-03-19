@@ -133,8 +133,6 @@ func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 
 
 ## Add and remove traveller collision events are the responsibility of travellers to call. This file also calls them for instant transitions.
-## A potential issue is that the shapecast's origin is the collision shape's but we track center based on the normal parent node.
-## Also, manipulating portals_inside from here is weird and probably bad. Overally dryness of code is weird.
 
 var traveller_last_offsets = {}
 
@@ -148,8 +146,13 @@ func remove_traveller(traveller: Node3D):
 
 func _physics_process(_delta: float) -> void:
 	var to_teleport = []
+	var invalid = []
 	
 	for traveller in traveller_last_offsets:
+		if not is_instance_valid(traveller):
+			invalid.append(traveller)
+			continue
+		
 		var offset_from_portal = traveller.global_position - global_position
 		var portal_side = sign(offset_from_portal.dot(global_transform.basis.z))
 		var last_portal_side = sign(traveller_last_offsets[traveller].dot(global_transform.basis.z))
@@ -157,27 +160,25 @@ func _physics_process(_delta: float) -> void:
 		if portal_side != last_portal_side:
 			to_teleport.append(traveller)
 	
+	for t in invalid:
+		traveller_last_offsets.erase(t)
+	
 	for traveller in to_teleport:
 		var m = to_exit_transform(traveller.global_transform)
 		traveller.global_position = m.origin
 		traveller.rotation = m.basis.get_euler()
 		
-		# Update inside-portal tracking
-		traveller.portals_inside.erase(self)
-		if linked_portal not in traveller.portals_inside:
-			traveller.portals_inside.append(linked_portal)
-		
 		if traveller is TravellerCharacterBody3D:
 			traveller.velocity = to_exit_direction(traveller.velocity)
-			traveller._shape_sweep.last_position = traveller._shape_sweep.global_position
-		elif traveller is TravellerRigidBody3D:
-			traveller.linear_velocity = to_exit_direction(traveller.linear_velocity)
-			traveller.angular_velocity = to_exit_direction(traveller.angular_velocity)
+		elif traveller is TravellerArea3D:
+			traveller.velocity = to_exit_direction(traveller.velocity)
 			traveller.gravity_vector = to_exit_direction(traveller.gravity_vector)
 		
 		# Transfer to linked portal's watchlist immediately
 		remove_traveller(traveller)
 		linked_portal.add_traveller(traveller)
+		
+		traveller.duties.teleported(self, linked_portal)
 	
 	for traveller in traveller_last_offsets:
 		var offset_from_portal = traveller.global_position - global_position

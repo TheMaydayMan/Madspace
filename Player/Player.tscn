@@ -341,7 +341,7 @@ _data = {
 &"slide": SubResource("Animation_cxr5p")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("camera", "hand", "animation_player", "crouch_raycast", "head", "main_shape")]
+[node name="Player" type="CharacterBody3D" unique_id=1561418126 node_paths=PackedStringArray("camera", "hand", "animation_player", "crouch_raycast", "head")]
 collision_layer = 2
 collision_mask = 141
 floor_constant_speed = true
@@ -354,7 +354,6 @@ hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
 crouch_raycast = NodePath("CrouchRaycast")
 head = NodePath("Head")
-main_shape = NodePath("CollisionShape3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")
