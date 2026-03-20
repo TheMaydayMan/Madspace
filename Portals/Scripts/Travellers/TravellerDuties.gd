@@ -6,6 +6,7 @@ var _shape_sweep: ShapeSweep
 var transformations = []
 
 var send_portal_events = true
+var send_portal_events_this_frame = false
 
 func _ready() -> void:
 	for c in get_parent().get_children():
@@ -37,6 +38,9 @@ var portals_inside = []
 var node_transformations = {}
 
 func deteleport_subnodes(_delta: float) -> void:
+	send_portal_events_this_frame = send_portal_events
+	if not send_portal_events_this_frame: return
+	
 	for c in node_transformations.keys():
 		for i in range(len(node_transformations[c]), 0, -1):
 			set_transform_without_changing_children(c, node_transformations[c][i-1].inverse() * c.global_transform)
@@ -49,7 +53,7 @@ func portal_duties() -> void:
 		if c is not Portal: continue
 		if c in portals_inside: continue
 		
-		if send_portal_events: c.add_traveller(get_parent(), last_position)
+		if send_portal_events_this_frame: c.add_traveller(get_parent(), last_position)
 		portals_inside.append(c)
 	
 	var to_remove = []
@@ -66,21 +70,21 @@ func portal_duties() -> void:
 		for c in node_transformations.keys():
 			var f = node_transformations[c].find(r.get_exit_transformation())
 			if f != -1: node_transformations[c].remove_at(f)
-		if send_portal_events: r.remove_traveller(get_parent())
+		if send_portal_events_this_frame: r.remove_traveller(get_parent())
 		portals_inside.remove_at(portals_inside.find(r))
 
 func teleport_subnodes(_delta: float) -> void:
+	if not send_portal_events_this_frame: return
+	
 	for portal: Portal in portals_inside:
 		for c in node_transformations.keys():
 			var f = node_transformations[c].find(portal.get_exit_transformation())
 			if portal.on_opposite_sides(c.global_position, get_parent().global_position):
 				if f == -1:
 					node_transformations[c].append(portal.get_exit_transformation())
-					print("enter " + c.name)
 			else:
 				if f != -1:
 					node_transformations[c].remove_at(f)
-					print("exit " + c.name)
 	
 	for c in node_transformations.keys():
 		for t in node_transformations[c]:

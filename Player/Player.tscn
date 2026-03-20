@@ -347,6 +347,7 @@ collision_mask = 253
 floor_constant_speed = true
 floor_max_angle = 1.0471976
 floor_snap_length = 0.2
+platform_floor_layers = 4294967291
 script = ExtResource("1_kpjcp")
 jump_velocity = 9.0
 camera = NodePath("Head/Camera3D")

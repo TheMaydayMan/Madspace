@@ -32,6 +32,7 @@ floor_max_angle = 1.0471976
 script = ExtResource("1_8xqxn")
 hand = NodePath("Head/Hand")
 head = NodePath("Head")
+max_health = 10.0
 metadata/_custom_type_script = "uid://bdkk3xd0y665f"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
@@ -54,4 +55,11 @@ attacker = NodePath("../..")
 [node name="Zapper" parent="Head/Hand" unique_id=1274327908 instance=ExtResource("6_y3swm")]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1607990751]
-target_desired_distance = 1.2
+target_desired_distance = 2.0
+avoidance_enabled = true
+height = 2.0
+radius = 1.0
+neighbor_distance = 5.0
+max_speed = 5.0
+
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_velocity_computed"]

@@ -67,7 +67,7 @@ func attack() -> void:
 	var origin = camera.project_ray_origin(center_of_viewport)
 	var end = origin + camera.project_ray_normal(center_of_viewport) * 100
 	
-	var result = TravellingRaycast.cast(space_state, origin, end, 0b11111111)
+	var result = TravellingRaycast.cast(space_state, origin, end, 0b11010111)
 	if result:
 		hand.ranged_attack(duties.subnode_nominal_to_real(hand.held_weapon.muzzle) * result.detransformed_position)
 	else:
@@ -77,7 +77,6 @@ func rotate_camera(amount: Vector2) -> void:
 	# Rotate around the character's actual world-space up vector
 	yaw -= amount.x * sensitivity
 	pitch -= amount.y * sensitivity
-
 
 func _physics_process(delta):
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")

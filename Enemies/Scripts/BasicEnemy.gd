@@ -4,8 +4,11 @@ extends TravellerCharacterBody3D
 
 @onready var nav_agent: NavigationAgent3D = get_node("NavigationAgent3D")
 
+var start_attacking = false
+
 func _ready() -> void:
 	super()
+	get_tree().create_timer(randf_range(0.0, 3.0)).timeout.connect(func(): start_attacking = true)
 
 func _physics_process(delta: float) -> void:
 	if not G.player:
@@ -13,17 +16,21 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	nav_agent.set_target_position(G.player.global_position)
-	
 	nav_agent.get_next_path_position()
-	if nav_agent.is_target_reached():
-		world_move_input = Vector3.ZERO
-	else:
+	
+	var intended_velocity = Vector3.ZERO
+	if not nav_agent.is_target_reached():
 		var dir = global_position.direction_to(get_nav_target())
-		world_move_input = dir
+		intended_velocity = dir
+	nav_agent.set_velocity(intended_velocity)
 	
-	look_at_target(G.player.global_position)
+	if nav_agent.is_target_reached():
+		look_at_target(G.player.global_position)
+	else:
+		look_at_target(get_nav_target())
 	
-	if hand.held_weapon:
+	
+	if start_attacking and hand.held_weapon:
 		if hand.held_weapon.muzzle:
 			hand.ranged_attack(G.player.head.global_position)
 		elif hand.held_weapon.melee_enabled:
@@ -40,3 +47,6 @@ func get_nav_target() -> Vector3:
 	if i != 0 and result.path_types[i-1] == 1:
 		return result.path[i-1]
 	return result.path[i]
+
+func _on_navigation_agent_velocity_computed(safe_velocity: Vector3) -> void:
+	world_move_input = safe_velocity

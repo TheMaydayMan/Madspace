@@ -69,7 +69,7 @@ func _ready() -> void:
 	# Edit the navigation region
 	if navigation_region:
 		cut_navmesh_at_portal(navigation_region, Plane(global_transform.basis.z, global_position))
-		make_link.call_deferred()
+		make_link.call_deferred(0, 0.5)
 	
 	# Get the player
 	player = get_player_from_camera()
@@ -160,7 +160,7 @@ func _poly_crosses_portal(poly: PackedInt32Array, verts: PackedVector3Array, loc
 			return true
 	return false
 
-func make_link() -> void:
+func make_link(horizontal_offset: float = 0.0, safe_margin: float = 0.5) -> void:
 	var link_rid = NavigationServer3D.link_create()
 	
 	var link_owner_id: int = get_instance_id()
@@ -168,17 +168,20 @@ func make_link() -> void:
 	var link_travel_cost: float = 0.0
 	var link_navigation_layers: int = 1
 	var link_bidirectional: bool = true
-	var link_start_position: Vector3 = to_global(Vector3(0, -collider.shape.size.y / 2.0, SEAM_GAP * 0.5))
-	var link_end_position: Vector3 = linked_portal.to_global(Vector3(0, -linked_portal.collider.shape.size.y / 2.0, -SEAM_GAP * 0.5))
+	
+	var offset = horizontal_offset * (collider.shape.size.x * 0.5 - safe_margin)
+	var link_start_position: Vector3 = to_global(Vector3(offset, -collider.shape.size.y / 2.0, SEAM_GAP * 0.5))
+	
+	var linked_offset = horizontal_offset * (linked_portal.collider.shape.size.x * 0.5 - safe_margin)
+	var link_end_position: Vector3 = linked_portal.to_global(Vector3(linked_offset, -linked_portal.collider.shape.size.y / 2.0, -SEAM_GAP * 0.5))
+	
 	NavigationServer3D.link_set_owner_id(link_rid, link_owner_id)
 	NavigationServer3D.link_set_enter_cost(link_rid, link_enter_cost)
 	NavigationServer3D.link_set_travel_cost(link_rid, link_travel_cost)
 	NavigationServer3D.link_set_navigation_layers(link_rid, link_navigation_layers)
 	NavigationServer3D.link_set_bidirectional(link_rid, link_bidirectional)
-	
 	NavigationServer3D.link_set_enabled(link_rid, true)
 	NavigationServer3D.link_set_map(link_rid, get_world_3d().get_navigation_map())
-	
 	NavigationServer3D.link_set_start_position(link_rid, link_start_position)
 	NavigationServer3D.link_set_end_position(link_rid, link_end_position)
 
@@ -299,6 +302,9 @@ func _physics_process(_delta: float) -> void:
 		
 		if traveller is TravellerCharacterBody3D:
 			traveller.velocity = to_exit_direction(traveller.velocity)
+			traveller._tracked_knockback = to_exit_direction(traveller._tracked_knockback)
+			traveller._tracked_boost = to_exit_direction(traveller._tracked_boost)
+			traveller.base_basis = get_exit_transformation().basis * traveller.base_basis
 		elif traveller is TravellerArea3D:
 			traveller.velocity = to_exit_direction(traveller.velocity)
 			traveller.gravity_vector = to_exit_direction(traveller.gravity_vector)

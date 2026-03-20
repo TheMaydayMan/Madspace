@@ -54,21 +54,21 @@ var _tracked_knockback: Vector3 = Vector3.ZERO
 
 var duties: TravellerDuties
 
+var base_basis: Basis = Basis.IDENTITY
+
 func _ready() -> void:
 	yaw = rotation.y
-	prev_yaw = yaw
 	if head: pitch = head.rotation.x
 	
 	duties = TravellerDuties.new()
 	add_child(duties)
 
-var prev_yaw
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
 	
 	# Rotate the head
-	rotate_object_local(Vector3.UP, yaw-prev_yaw)
-	prev_yaw = yaw
+	global_basis = base_basis.rotated(base_basis.y, yaw)
+	
 	pitch = clamp(pitch, deg_to_rad(-pitch_limit), deg_to_rad(pitch_limit))
 	if head: head.rotation.x = pitch
 	
@@ -148,5 +148,6 @@ func die() -> void:
 
 func look_at_target(target: Vector3) -> void:
 	var dir = (target - global_position).normalized()
-	yaw = atan2(-dir.x, -dir.z)
-	pitch = asin(dir.y)
+	var local_dir = base_basis.inverse() * dir
+	yaw = atan2(-local_dir.x, -local_dir.z)
+	pitch = asin(local_dir.y)

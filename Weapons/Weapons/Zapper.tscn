@@ -25,7 +25,7 @@ radius = 0.1
 height = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xop4i"]
-size = Vector3(1.4, 0.4, 1)
+size = Vector3(1.4, 0.4, 1.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1dq2d"]
 render_priority = 0
@@ -136,10 +136,10 @@ mesh = SubResource("SphereMesh_55i4d")
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 visible = false
 collision_layer = 32
-collision_mask = 223
+collision_mask = 219
 script = ExtResource("3_uq3y3")
-damage = 20.0
-knockback = 10.0
+damage = 10.0
+knockback = 15.0
 knockback_direction = Vector3(0, 0, 1)
 persistent = true
 enabled = false
@@ -147,7 +147,7 @@ travelling_enabled = false
 metadata/_custom_type_script = "uid://csmfaqrhopj0f"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=2059720135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 shape = SubResource("BoxShape3D_xop4i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DamageArea" unique_id=1988975240]
@@ -155,11 +155,11 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 mesh = SubResource("CylinderMesh_pjief")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="DamageArea" unique_id=510488232]
-transform = Transform3D(-3.961597e-08, -0.90630776, -0.42261827, 1, -4.371139e-08, 0, -1.8473232e-08, -0.42261827, 0.90630776, 0, 0, 0.48842055)
+transform = Transform3D(-3.961597e-08, -0.90630776, -0.42261827, 1, -4.371139e-08, 0, -1.8473232e-08, -0.42261827, 0.90630776, 1.2013491e-08, 0, 0.6258389)
 mesh = SubResource("CylinderMesh_kjorq")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="DamageArea" unique_id=699632784]
-transform = Transform3D(-3.9611457e-08, -0.90620446, 0.42283973, 1, -4.371139e-08, 0, 1.8482911e-08, 0.42283973, 0.90620446, 0, 0, 0.48842055)
+transform = Transform3D(-3.9611457e-08, -0.90620446, 0.42283973, 1, -4.371139e-08, 0, 1.8482911e-08, 0.42283973, 0.90620446, 1.2013491e-08, 0, 0.6258389)
 mesh = SubResource("CylinderMesh_kjorq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=831876067]
