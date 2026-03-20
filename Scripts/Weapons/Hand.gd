@@ -29,5 +29,6 @@ func melee_attack() -> void:
 	held_weapon.melee_attack()
 
 func switch_weapons() -> void:
+	if weapons.size() == 0: return
 	weapon_index = (weapon_index + 1) % weapons.size()
 	held_weapon = weapons[weapon_index]

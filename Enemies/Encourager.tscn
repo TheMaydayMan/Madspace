@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dfdg2tdicggq7"]
 
-[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Enemies/Scripts/BasicEnemy.gd" id="1_8xqxn"]
+[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Scripts/Enemies/BasicEnemy.gd" id="1_8xqxn"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_dpwkj"]
 [ext_resource type="ArrayMesh" uid="uid://cxylfy40mg7t5" path="res://Enemies/Models/Encourager.obj" id="2_y3swm"]
-[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Weapons/Scripts/Hand.gd" id="3_y3swm"]
+[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="3_y3swm"]
 [ext_resource type="Texture2D" uid="uid://c3ybbd14mpcs" path="res://Enemies/Models/Encourager.png" id="4_wva0i"]
 [ext_resource type="PackedScene" uid="uid://3i1it83aug7j" path="res://Weapons/Weapons/Zapper.tscn" id="6_y3swm"]
 

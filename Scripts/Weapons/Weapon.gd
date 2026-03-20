@@ -16,12 +16,20 @@ class_name Weapon
 @export var cooldown_time: float = 0.0
 @export var max_ammo: int = 0 ## Use 0 for infinite ammo.
 @export var reload_time: float = 0.0
+@export var ranged_hits_player: bool = false
+@export var ranged_hits_enemies: bool = false
+@export var ranged_hits_projectiles: bool = false
+@export var ranged_hits_melee: bool = false
 
 @export_group("Melee")
 @export var melee_enabled: bool = false
 @export var melee_time: float = 0.5
 @export var melee_cooldown_time: float = 0.3
-@export var melee_areas: Array[DamageArea] = [] ## Assign hitbox areas in the editor.
+@export var melee_areas: Array[DamageArea] = [] ## Assign hitbox areas in the editor. For assigning attacker and collision mask only.
+@export var melee_hits_player: bool = false
+@export var melee_hits_enemies: bool = false
+@export var melee_hits_projectiles: bool = false
+@export var melee_hits_melee: bool = false
 
 signal ammo_changed(current: int, maximum: int)
 
@@ -53,6 +61,7 @@ func _ready() -> void:
 	ammo_changed.emit(ammo_remaining, max_ammo)
 	for area in melee_areas:
 		area.attacker = hand.attacker
+		area.collision_mask = _melee_mask()
 
 func _make_timer(callback: Callable) -> Timer:
 	var t := Timer.new()
@@ -136,16 +145,38 @@ func melee_attack() -> void:
 	if state != State.IDLE: return
 	_enter_state(State.MELEE)
 
+func _build_mask(player: bool, enemies: bool, projectiles: bool, melee: bool) -> int:
+	return (
+		(1 << 0) |
+		(1 << 1) * int(player) |
+		(1 << 2) * int(enemies) |
+		(1 << 3) * int(projectiles) |
+		(1 << 4) |
+		(1 << 5) * int(melee) |
+		(1 << 6) |
+		(1 << 7)
+	)
+
+func _ranged_mask() -> int:
+	return _build_mask(ranged_hits_player, ranged_hits_enemies, ranged_hits_projectiles, ranged_hits_melee)
+
+func _melee_mask() -> int:
+	return _build_mask(melee_hits_player, melee_hits_enemies, melee_hits_projectiles, melee_hits_melee)
+
 func _spawn_projectile(vel: Vector3) -> void:
 	var p: DamageArea = projectile.instantiate()
+	
 	p.global_transform = muzzle.global_transform
 	p.velocity = vel
 	p.gravity_vector = -hand.global_transform.basis.y
+	
 	p.attacker = hand.attacker
 	p.damage = ranged_damage
 	p.knockback = ranged_knockback
 	p.knockback_direction = Vector3.FORWARD
 	p.lifetime = projectile_lifetime
+	p.collision_mask = _ranged_mask()
+	
 	get_tree().current_scene.add_child(p)
 
 static func get_spread_vector(forward: Vector3, max_angle_deg: float) -> Vector3:

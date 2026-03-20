@@ -2,15 +2,17 @@
 
 [ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_d17em"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_1cwr0"]
-[ext_resource type="Script" uid="uid://bji4khwdhq0q3" path="res://Portals/Scripts/Travellers/TravellerRigidBody3D.gd" id="2_5ejyp"]
+[ext_resource type="Script" uid="uid://bji4khwdhq0q3" path="res://Scripts/Portals/Travellers/TravellerRigidBody3D.gd" id="2_5ejyp"]
 [ext_resource type="Material" uid="uid://oq1anhdryyr6" path="res://Prototype Textures/Materials/Proto-R1.tres" id="3_1cwr0"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="3_8fsar"]
 [ext_resource type="Texture2D" uid="uid://cg3mv0aaa2d83" path="res://Prototype Textures/Red/texture_10.png" id="3_threo"]
 [ext_resource type="Material" uid="uid://treo76qghcbv" path="res://Prototype Textures/Materials/Proto-G1.tres" id="4_46faf"]
+[ext_resource type="Texture2D" uid="uid://dhh7r340nj4sk" path="res://Prototype Textures/Red/texture_01.png" id="4_lirkl"]
 [ext_resource type="Material" uid="uid://wa4paxxacefk" path="res://Prototype Textures/Materials/Proto-O1.tres" id="6_3321n"]
 [ext_resource type="Script" uid="uid://briioihkxilxm" path="res://addons/proto_shape/proto_ramp/proto_ramp.gd" id="7_5ejyp"]
 [ext_resource type="Material" uid="uid://delx4br6jyuef" path="res://Prototype Textures/Materials/Proto-P1.tres" id="7_q63b2"]
 [ext_resource type="Material" uid="uid://clkucjje4bxd1" path="res://Prototype Textures/Materials/Proto-L6.tres" id="8_q63b2"]
-[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Scripts/Portal.gd" id="10_3321n"]
+[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Scripts/Portals/Portal.gd" id="10_3321n"]
 [ext_resource type="Material" uid="uid://c743pxqkso04e" path="res://Prototype Textures/Materials/Proto-L1.tres" id="12_q63b2"]
 [ext_resource type="PackedScene" uid="uid://dfdg2tdicggq7" path="res://Enemies/Encourager.tscn" id="13_qpvxo"]
 
@@ -20,6 +22,22 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 tonemap_mode = 2
 glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oo53r"]
+render_priority = 0
+shader = ExtResource("3_8fsar")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("4_lirkl")
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="SphereMesh" id="SphereMesh_5ejyp"]
 
@@ -61,7 +79,7 @@ collision_mask = 143
 script = ExtResource("2_5ejyp")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1439993362]
-material_override = ExtResource("3_1cwr0")
+material_override = SubResource("ShaderMaterial_oo53r")
 mesh = SubResource("SphereMesh_5ejyp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=151164442]
@@ -225,7 +243,6 @@ collision_mask = 15
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../Portal1B")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal1A" unique_id=1689171134]
 shape = SubResource("BoxShape3D_5ejyp")
@@ -249,7 +266,6 @@ collision_mask = 15
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../Portal1A")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal1B" unique_id=607462912]
 shape = SubResource("BoxShape3D_5ejyp")
@@ -271,7 +287,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 2.5, 20)
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../Portal2B")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal2A" unique_id=1777009794]
 shape = SubResource("BoxShape3D_qpvxo")
@@ -295,11 +310,10 @@ size = Vector3(4, 0.5, 0.5)
 material = ExtResource("1_d17em")
 
 [node name="Portal2B" type="Area3D" parent="NavigationRegion3D/Cube1" unique_id=1236992094 node_paths=PackedStringArray("linked_portal", "navigation_region")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.5, 23.5)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 28, 4.5, 23.5)
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../Portal2A")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/Portal2B" unique_id=84351511]
 shape = SubResource("BoxShape3D_qpvxo")
@@ -327,7 +341,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 4
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../../Cube2/PortalC1-C2-1B")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube1/PortalC1-C2-1A" unique_id=180075485]
 shape = SubResource("BoxShape3D_cebcm")
@@ -453,7 +466,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, 12.500145)
 script = ExtResource("10_3321n")
 linked_portal = NodePath("../../Cube1/PortalC1-C2-1A")
 navigation_region = NodePath("../..")
-metadata/_custom_type_script = "uid://cit16qjbyo6d6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube2/PortalC1-C2-1B" unique_id=265838038]
 shape = SubResource("BoxShape3D_cebcm")

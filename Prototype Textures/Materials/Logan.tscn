@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhh7r340nj4sk" path="res://Prototype Textures/Red/texture_01.png" id="1_67plu"]
 [ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_wet2n"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_67plu"]
-[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Scripts/Portal.gd" id="4_x8lrk"]
+[ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Scripts/Portals/Portal.gd" id="4_x8lrk"]
 [ext_resource type="PackedScene" uid="uid://t8boxk4cvlah" path="res://Enemies/Dummy.tscn" id="5_0bipc"]
 
 [sub_resource type="Environment" id="Environment_pfke7"]

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://o034q7bd356u"]
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_hs5n2"]
-[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Weapon.gd" id="2_kpv88"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_kpv88"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_bl48k"]
-[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/Scripts/DamageArea.gd" id="4_ce6nd"]
+[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="4_ce6nd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0
@@ -188,7 +188,7 @@ _data = {
 &"reloading": SubResource("Animation_1c68q")
 }
 
-[node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("animation_player", "muzzle")]
+[node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("animation_player", "muzzle", "melee_areas")]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
@@ -200,8 +200,11 @@ projectile_speed = 100.0
 cooldown_time = 0.1
 max_ammo = 12
 reload_time = 0.5
+ranged_hits_enemies = true
 melee_enabled = true
 melee_time = 0.2
+melee_areas = [NodePath("MeleeHurtbox")]
+melee_hits_enemies = true
 
 [node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)

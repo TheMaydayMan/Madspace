@@ -17,7 +17,7 @@ func _ready() -> void:
 		break
 	
 	for c in get_parent().find_children("*"):
-		if c is Node3D:
+		if c is Node3D and not c.has_meta("ghost"):
 			node_transformations[c] = []
 	
 	var before := ProcessBookend.new()
@@ -89,6 +89,49 @@ func teleport_subnodes(_delta: float) -> void:
 	for c in node_transformations.keys():
 		for t in node_transformations[c]:
 			set_transform_without_changing_children(c, t * c.global_transform)
+	
+	for c in node_transformations.keys(): if c is MeshInstance3D:
+		if len(portals_inside) == 0:
+			c.set_instance_shader_parameter("slice_active", false)
+			for child in c.get_children():
+				if child is MeshInstance3D:
+					if child.has_meta("ghost"):
+						child.queue_free()
+		else:
+			var ghost = null
+			for child in c.get_children():
+				if child is MeshInstance3D:
+					if child.has_meta("ghost"):
+						ghost = child
+						break
+			
+			if not ghost:
+				ghost = MeshInstance3D.new()
+				
+				ghost.mesh = c.mesh
+				for i in c.get_surface_override_material_count():
+					ghost.set_surface_override_material(i, c.get_surface_override_material(i))
+				ghost.material_override = c.material_override
+				
+				ghost.set_meta("ghost", true)
+				c.add_child(ghost)
+			
+			var f = node_transformations[c].has(portals_inside[0].get_exit_transformation())
+			var p = portals_inside[0].linked_portal if f else portals_inside[0]
+			
+			ghost.global_transform = p.to_exit_transform(c.global_transform)
+			update_slicing_for_mesh(c, p, 1)
+			update_slicing_for_mesh(ghost, p.linked_portal, -1)
+			
+			#c.set_instance_shader_parameter("albedo_override", Color.RED if f else Color.GREEN)
+			#ghost.set_instance_shader_parameter("albedo_override", Color.RED if (not f) else Color.GREEN)
+
+func update_slicing_for_mesh(mesh: MeshInstance3D, portal: Portal, invert: int = 1) -> void:
+	var offset_from_portal = mesh.global_position - portal.global_position
+	var portal_side = sign(offset_from_portal.dot(portal.global_transform.basis.z))
+	mesh.set_instance_shader_parameter("slice_active", true)
+	mesh.set_instance_shader_parameter("slice_point", portal.global_transform.origin)
+	mesh.set_instance_shader_parameter("slice_normal", portal.global_transform.basis.z * portal_side * invert)
 
 func set_transform_without_changing_children(node: Node3D, t: Transform3D) -> void:
 	var saved := {}

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dy2mgvr5dtrp0"]
 
-[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/Scripts/DamageArea.gd" id="1_77pk5"]
+[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="1_77pk5"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_2qrei"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v6287"]

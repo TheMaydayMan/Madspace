@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://y4w1a7fsqjh4"]
 
-[ext_resource type="Script" uid="uid://dggo1l8s3v5fv" path="res://Player/Scripts/PlayerController.gd" id="1_kpjcp"]
+[ext_resource type="Script" uid="uid://dggo1l8s3v5fv" path="res://Scripts/Player/PlayerController.gd" id="1_kpjcp"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_kne1u"]
 [ext_resource type="Texture2D" uid="uid://cdyjfwv4n74a7" path="res://crosshair.png" id="3_8g4oa"]
-[ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Player/Scripts/HUD.gd" id="3_vlldt"]
-[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Weapons/Scripts/Hand.gd" id="4_cxr5p"]
+[ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Scripts/Player/HUD.gd" id="3_vlldt"]
+[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="4_cxr5p"]
 [ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Weapons/Pistol.tscn" id="4_e80uo"]
 [ext_resource type="PackedScene" uid="uid://vg4pah06c38k" path="res://Weapons/Weapons/Shotgun.tscn" id="6_6ysni"]
 

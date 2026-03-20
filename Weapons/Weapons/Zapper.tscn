@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://3i1it83aug7j"]
 
-[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Weapon.gd" id="1_15b6w"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_15b6w"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_bqpyy"]
-[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/Scripts/DamageArea.gd" id="3_uq3y3"]
+[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="3_uq3y3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mojbd"]
 render_priority = 0
@@ -122,6 +122,7 @@ melee_enabled = true
 melee_time = 0.4
 melee_cooldown_time = 2.0
 melee_areas = [NodePath("DamageArea")]
+melee_hits_player = true
 metadata/_custom_type_script = "uid://cuu77mwe31oiw"
 
 [node name="Ball1" type="MeshInstance3D" parent="." unique_id=2110603702]

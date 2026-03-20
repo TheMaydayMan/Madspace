@@ -32,7 +32,7 @@ class_name PlayerController
 
 @onready var gravity_strength = ProjectSettings.get_setting("physics/3d/default_gravity")
 
-enum {walking, crouching, sliding}
+enum {walking, crouching, sliding, dead}
 
 var movement_state = walking
 var sprinting = true
@@ -43,18 +43,18 @@ func _ready():
 	super()
 
 func _unhandled_input(event):
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and movement_state != dead:
 		rotate_camera(event.relative)
 	
 	# Capture the mouse
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton :
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed and movement_state != dead:
 			attack()
-		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and movement_state != dead:
 			hand.melee_attack()
-		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed:
+		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed and movement_state != dead:
 			hand.switch_weapons()
 	
 	# Escape the mouse
@@ -82,7 +82,7 @@ func _physics_process(delta):
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if Input.is_action_just_pressed("sprint"): sprinting = not sprinting
 	
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") and movement_state != dead:
 		jump(jump_velocity)
 	
 	if movement_state == walking:
@@ -136,9 +136,15 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
 				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
+	elif movement_state == dead:
+		move_input = Vector2.ZERO
+		
+		var target_camera_z = 0.0
+		camera.rotation.z = lerp(camera.rotation.z, target_camera_z, camera_effect_lerp_factor * delta)
+		var target_fov = base_fov
+		camera.fov = lerp(camera.fov, target_fov, camera_effect_lerp_factor * delta)
 	
 	super(delta)
 
 func die() -> void:
-	camera.reparent(get_parent())
-	queue_free()
+	movement_state = dead
