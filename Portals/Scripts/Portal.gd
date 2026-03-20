@@ -192,6 +192,7 @@ func get_player_from_camera() -> PlayerController:
 
 
 func _process(_delta: float) -> void:
+	if not is_instance_valid(player): return
 	var real_camera_transformation = player.duties.subnode_nominal_to_real(player_camera)
 	player_camera.global_transform = real_camera_transformation * player_camera.global_transform
 	if is_mesh_visible_to_camera(player_camera, screen):

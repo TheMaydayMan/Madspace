@@ -5,6 +5,8 @@ class_name TravellerDuties
 var _shape_sweep: ShapeSweep
 var transformations = []
 
+var send_portal_events = true
+
 func _ready() -> void:
 	for c in get_parent().get_children():
 		if c is not CollisionShape3D: continue
@@ -47,7 +49,7 @@ func portal_duties() -> void:
 		if c is not Portal: continue
 		if c in portals_inside: continue
 		
-		c.add_traveller(get_parent(), last_position)
+		if send_portal_events: c.add_traveller(get_parent(), last_position)
 		portals_inside.append(c)
 	
 	var to_remove = []
@@ -64,7 +66,7 @@ func portal_duties() -> void:
 		for c in node_transformations.keys():
 			var f = node_transformations[c].find(r.get_exit_transformation())
 			if f != -1: node_transformations[c].remove_at(f)
-		r.remove_traveller(get_parent())
+		if send_portal_events: r.remove_traveller(get_parent())
 		portals_inside.remove_at(portals_inside.find(r))
 
 func teleport_subnodes(_delta: float) -> void:

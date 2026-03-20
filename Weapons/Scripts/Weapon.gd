@@ -1,30 +1,33 @@
 extends MeshInstance3D
-class_name Gun
+class_name Weapon
 
-# Hand knows character, gun knows hand, damage areas are told character for exclusion
-@export var muzzle: Node3D
-@export var projectile: PackedScene
+# Hand knows character, weapon knows hand, damage areas are told character for exclusion
 @export var animation_player: AnimationPlayer
 
-@export var damage: float = 10.0
-@export var knockback: float = 5.0
+@export_group("Ranged")
+@export var muzzle: Node3D ## Leave unset to disable ranged attack.
+@export var projectile: PackedScene
+@export var ranged_damage: float = 10.0
+@export var ranged_knockback: float = 5.0
 @export var projectile_speed: float = 25.0
 @export var projectile_quantity: int = 1
 @export var projectile_spread: float = 0.0
 @export var projectile_lifetime: float = 1.0
-
 @export var cooldown_time: float = 0.0
 @export var max_ammo: int = 0 ## Use 0 for infinite ammo.
 @export var reload_time: float = 0.0
-@export var melee_time: float = 0.0
 
-## Connect to update HUD.
-## Emits on fire, reload complete, and ready.
+@export_group("Melee")
+@export var melee_enabled: bool = false
+@export var melee_time: float = 0.5
+@export var melee_cooldown_time: float = 0.3
+@export var melee_areas: Array[DamageArea] = [] ## Assign hitbox areas in the editor.
+
 signal ammo_changed(current: int, maximum: int)
 
 @onready var hand: Hand = get_parent()
 
-enum State { IDLE, COOLDOWN, RELOADING, MELEE }
+enum State { IDLE, COOLDOWN, RELOADING, MELEE, MELEE_COOLDOWN }
 var state: State = State.IDLE
 var ammo_remaining: int
 
@@ -33,14 +36,23 @@ var _last_pos := Vector3.ZERO
 var _cooldown_timer: Timer
 var _reload_timer: Timer
 var _melee_timer: Timer
+var _melee_cooldown_timer: Timer
+
+var can_ranged: bool:
+	get: return muzzle != null and projectile != null
+var can_melee: bool:
+	get: return melee_enabled
 
 func _ready() -> void:
-	assert(hand != null, "Gun must be a child of a Hand node.")
+	assert(hand != null, "Weapon must be a child of a Hand node.")
 	ammo_remaining = max_ammo
-	_cooldown_timer = _make_timer(_on_cooldown_timeout)
-	_reload_timer = _make_timer(_on_reload_timeout)
-	_melee_timer = _make_timer(_on_melee_timeout)
+	_cooldown_timer       = _make_timer(_on_cooldown_timeout)
+	_reload_timer         = _make_timer(_on_reload_timeout)
+	_melee_timer          = _make_timer(_on_melee_timeout)
+	_melee_cooldown_timer = _make_timer(_on_melee_cooldown_timeout)
 	ammo_changed.emit(ammo_remaining, max_ammo)
+	for area in melee_areas:
+		area.attacker = hand.attacker
 
 func _make_timer(callback: Callable) -> Timer:
 	var t := Timer.new()
@@ -61,21 +73,31 @@ func _enter_state(new_state: State) -> void:
 				_on_cooldown_timeout()
 				return
 			_cooldown_timer.start(cooldown_time)
-			animation_player.play("cooldown", -1, 1.0 / cooldown_time)
+			_play_animation("cooldown", 1.0 / cooldown_time)
 		State.RELOADING:
 			if reload_time <= 0.0:
 				_on_reload_timeout()
 				return
 			_reload_timer.start(reload_time)
-			animation_player.play("reloading", -1, 1.0 / reload_time)
+			_play_animation("reloading", 1.0 / reload_time)
 		State.MELEE:
 			if melee_time <= 0.0:
 				_on_melee_timeout()
 				return
 			_melee_timer.start(melee_time)
-			animation_player.play("melee", -1, 1.0 / melee_time)
+			_play_animation("melee", 1.0 / melee_time)
+		State.MELEE_COOLDOWN:
+			if melee_cooldown_time <= 0.0:
+				_on_melee_cooldown_timeout()
+				return
+			_melee_cooldown_timer.start(melee_cooldown_time)
+			_play_animation("melee_cooldown", 1.0 / melee_cooldown_time)
 		State.IDLE:
-			animation_player.play("RESET")
+			_play_animation("RESET")
+
+func _play_animation(anim_name: String, speed: float = 1.0) -> void:
+	if animation_player and animation_player.has_animation(anim_name):
+		animation_player.play(anim_name, -1, speed)
 
 func _on_cooldown_timeout() -> void:
 	if max_ammo > 0 and ammo_remaining == 0:
@@ -89,9 +111,13 @@ func _on_reload_timeout() -> void:
 	_enter_state(State.IDLE)
 
 func _on_melee_timeout() -> void:
+	_enter_state(State.MELEE_COOLDOWN)
+
+func _on_melee_cooldown_timeout() -> void:
 	_enter_state(State.IDLE)
 
-func fire(towards: Vector3) -> void:
+func ranged_attack(towards: Vector3) -> void:
+	if not can_ranged: return
 	if state != State.IDLE: return
 	if max_ammo > 0 and ammo_remaining <= 0: return
 	if max_ammo > 0:
@@ -101,23 +127,23 @@ func fire(towards: Vector3) -> void:
 	var shot_vector := (towards - muzzle.global_position).normalized()
 	for i in range(projectile_quantity):
 		var dir := get_spread_vector(shot_vector, projectile_spread)
-		_spawn_bullet(dir * projectile_speed + _velocity)
+		_spawn_projectile(dir * projectile_speed + _velocity)
 
 	_enter_state(State.COOLDOWN)
 
 func melee_attack() -> void:
+	if not can_melee: return
 	if state != State.IDLE: return
 	_enter_state(State.MELEE)
 
-
-func _spawn_bullet(vel: Vector3) -> void:
+func _spawn_projectile(vel: Vector3) -> void:
 	var p: DamageArea = projectile.instantiate()
 	p.global_transform = muzzle.global_transform
 	p.velocity = vel
 	p.gravity_vector = -hand.global_transform.basis.y
 	p.attacker = hand.attacker
-	p.damage = damage
-	p.knockback = knockback
+	p.damage = ranged_damage
+	p.knockback = ranged_knockback
 	p.knockback_direction = Vector3.FORWARD
 	p.lifetime = projectile_lifetime
 	get_tree().current_scene.add_child(p)

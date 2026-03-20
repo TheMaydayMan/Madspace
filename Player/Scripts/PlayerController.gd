@@ -53,9 +53,9 @@ func _unhandled_input(event):
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			attack()
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			hand.melee()
+			hand.melee_attack()
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed:
-			hand.switch_guns()
+			hand.switch_weapons()
 	
 	# Escape the mouse
 	if event.is_action_pressed("ui_cancel"):
@@ -69,9 +69,9 @@ func attack() -> void:
 	
 	var result = TravellingRaycast.cast(space_state, origin, end, 0b11111111)
 	if result:
-		hand.fire_held_gun(duties.subnode_nominal_to_real(hand.held_gun.muzzle) * result.detransformed_position)
+		hand.ranged_attack(duties.subnode_nominal_to_real(hand.held_weapon.muzzle) * result.detransformed_position)
 	else:
-		hand.fire_held_gun(end)
+		hand.ranged_attack(end)
 
 func rotate_camera(amount: Vector2) -> void:
 	# Rotate around the character's actual world-space up vector
@@ -137,8 +137,6 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("jump") and is_on_floor():
 				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
 				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
-	
-	G.misc["hp"] = health
 	
 	super(delta)
 

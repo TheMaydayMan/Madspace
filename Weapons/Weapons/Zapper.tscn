@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://3i1it83aug7j"]
+
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Weapon.gd" id="1_15b6w"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_bqpyy"]
+[ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Weapons/Scripts/DamageArea.gd" id="3_uq3y3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mojbd"]
+render_priority = 0
+shader = ExtResource("2_bqpyy")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_55i4d"]
+material = SubResource("ShaderMaterial_mojbd")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xop4i"]
+size = Vector3(1.4, 0.4, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1dq2d"]
+render_priority = 0
+shader = ExtResource("2_bqpyy")
+shader_parameter/albedo = Color(0, 1, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pjief"]
+material = SubResource("ShaderMaterial_1dq2d")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kjorq"]
+material = SubResource("ShaderMaterial_1dq2d")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.6
+
+[sub_resource type="Animation" id="Animation_k68aw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DamageArea:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ddyjy"]
+resource_name = "melee"
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DamageArea:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6prog"]
+_data = {
+&"RESET": SubResource("Animation_k68aw"),
+&"melee": SubResource("Animation_ddyjy")
+}
+
+[node name="Zapper" type="MeshInstance3D" unique_id=1274327908 node_paths=PackedStringArray("animation_player", "melee_areas")]
+script = ExtResource("1_15b6w")
+animation_player = NodePath("AnimationPlayer")
+melee_enabled = true
+melee_time = 0.4
+melee_cooldown_time = 2.0
+melee_areas = [NodePath("DamageArea")]
+metadata/_custom_type_script = "uid://cuu77mwe31oiw"
+
+[node name="Ball1" type="MeshInstance3D" parent="." unique_id=2110603702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("SphereMesh_55i4d")
+
+[node name="Ball2" type="MeshInstance3D" parent="." unique_id=2008471443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("SphereMesh_55i4d")
+
+[node name="DamageArea" type="Area3D" parent="." unique_id=1673689291]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+visible = false
+collision_layer = 32
+collision_mask = 223
+script = ExtResource("3_uq3y3")
+damage = 20.0
+knockback = 10.0
+knockback_direction = Vector3(0, 0, 1)
+persistent = true
+enabled = false
+travelling_enabled = false
+metadata/_custom_type_script = "uid://csmfaqrhopj0f"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=2059720135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+shape = SubResource("BoxShape3D_xop4i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DamageArea" unique_id=1988975240]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pjief")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="DamageArea" unique_id=510488232]
+transform = Transform3D(-3.961597e-08, -0.90630776, -0.42261827, 1, -4.371139e-08, 0, -1.8473232e-08, -0.42261827, 0.90630776, 0, 0, 0.48842055)
+mesh = SubResource("CylinderMesh_kjorq")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="DamageArea" unique_id=699632784]
+transform = Transform3D(-3.9611457e-08, -0.90620446, 0.42283973, 1, -4.371139e-08, 0, 1.8482911e-08, 0.42283973, 0.90620446, 0, 0, 0.48842055)
+mesh = SubResource("CylinderMesh_kjorq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=831876067]
+libraries/ = SubResource("AnimationLibrary_6prog")

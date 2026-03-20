@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cdyjfwv4n74a7" path="res://crosshair.png" id="3_8g4oa"]
 [ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Player/Scripts/HUD.gd" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Weapons/Scripts/Hand.gd" id="4_cxr5p"]
-[ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Guns/Pistol.tscn" id="4_e80uo"]
-[ext_resource type="PackedScene" uid="uid://vg4pah06c38k" path="res://Weapons/Guns/Shotgun.tscn" id="6_6ysni"]
+[ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Weapons/Pistol.tscn" id="4_e80uo"]
+[ext_resource type="PackedScene" uid="uid://vg4pah06c38k" path="res://Weapons/Weapons/Shotgun.tscn" id="6_6ysni"]
 
 [sub_resource type="Environment" id="Environment_e80uo"]
 background_mode = 2

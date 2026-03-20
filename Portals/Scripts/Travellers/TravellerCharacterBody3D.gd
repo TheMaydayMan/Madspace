@@ -29,6 +29,8 @@ var pitch: float = 0.0
 @export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
 
+@export var travelling_enabled: bool = true
+
 # Exposed
 var horiz_velocity: Vector3:
 	get: return (velocity - up_direction * velocity.dot(up_direction))
@@ -115,6 +117,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	duties.send_portal_events = travelling_enabled
 	duties.portal_duties()
 
 

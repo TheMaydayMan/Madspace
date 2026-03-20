@@ -3,30 +3,31 @@ class_name Hand
 
 @export var attacker: Node3D
 
-var held_gun: Gun:
-	set(new_gun):
-		if held_gun: held_gun.visible = false
-		new_gun.visible = true
-		held_gun = new_gun
+var held_weapon: Weapon:
+	set(new_weapon):
+		if held_weapon: held_weapon.visible = false
+		if not new_weapon: return
+		new_weapon.visible = true
+		held_weapon = new_weapon
 
-var guns = []
-var gun_index = 0
+var weapons: Array = []
+var weapon_index: int = 0
 
 func _ready() -> void:
 	for c in get_children():
-		if c is Gun:
-			guns.append(c)
+		if c is Weapon:
+			weapons.append(c)
 			c.visible = false
-	held_gun = guns[0] if guns.size() > 0 else null
+	held_weapon = weapons[0] if weapons.size() > 0 else null
 
-func fire_held_gun(at: Vector3) -> void:
-	held_gun.fire(at)
+func ranged_attack(at: Vector3) -> void:
+	if not held_weapon: return
+	held_weapon.ranged_attack(at)
 
-func melee() -> void:
-	held_gun.melee_attack()
+func melee_attack() -> void:
+	if not held_weapon: return
+	held_weapon.melee_attack()
 
-func switch_guns() -> void:
-	gun_index += 1
-	if gun_index == guns.size():
-		gun_index = 0
-	held_gun = guns[gun_index]
+func switch_weapons() -> void:
+	weapon_index = (weapon_index + 1) % weapons.size()
+	held_weapon = weapons[weapon_index]

@@ -23,7 +23,11 @@ func _physics_process(delta: float) -> void:
 	
 	look_at_target(G.player.global_position)
 	
-	hand.fire_held_gun(G.player.head.global_position)
+	if hand.held_weapon:
+		if hand.held_weapon.muzzle:
+			hand.ranged_attack(G.player.head.global_position)
+		elif hand.held_weapon.melee_enabled:
+			hand.melee_attack()
 	
 	super(delta)
 

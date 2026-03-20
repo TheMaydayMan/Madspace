@@ -12,7 +12,7 @@
 [ext_resource type="Material" uid="uid://clkucjje4bxd1" path="res://Prototype Textures/Materials/Proto-L6.tres" id="8_q63b2"]
 [ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Portals/Scripts/Portal.gd" id="10_3321n"]
 [ext_resource type="Material" uid="uid://c743pxqkso04e" path="res://Prototype Textures/Materials/Proto-L1.tres" id="12_q63b2"]
-[ext_resource type="PackedScene" uid="uid://btvesjlmk230p" path="res://Enemies/Gunny.tscn" id="13_qpvxo"]
+[ext_resource type="PackedScene" uid="uid://dfdg2tdicggq7" path="res://Enemies/Encourager.tscn" id="13_qpvxo"]
 
 [sub_resource type="Environment" id="Environment_46faf"]
 background_mode = 2
@@ -395,5 +395,5 @@ use_collision = true
 size = Vector3(4, 0.5, 0.5)
 material = ExtResource("1_d17em")
 
-[node name="Gunny" parent="." unique_id=1799984284 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 8)
+[node name="Encourager" parent="." unique_id=1799984284 instance=ExtResource("13_qpvxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 8)

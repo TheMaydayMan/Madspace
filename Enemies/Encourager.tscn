@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dfdg2tdicggq7"]
+
+[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Enemies/Scripts/BasicEnemy.gd" id="1_8xqxn"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_dpwkj"]
+[ext_resource type="ArrayMesh" uid="uid://cxylfy40mg7t5" path="res://Enemies/Models/Encourager.obj" id="2_y3swm"]
+[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Weapons/Scripts/Hand.gd" id="3_y3swm"]
+[ext_resource type="Texture2D" uid="uid://c3ybbd14mpcs" path="res://Enemies/Models/Encourager.png" id="4_wva0i"]
+[ext_resource type="PackedScene" uid="uid://3i1it83aug7j" path="res://Weapons/Weapons/Zapper.tscn" id="6_y3swm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lj54a"]
+render_priority = 0
+shader = ExtResource("2_dpwkj")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("4_wva0i")
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_asirl"]
+
+[node name="Encourager" type="CharacterBody3D" unique_id=1799984284 node_paths=PackedStringArray("hand", "head")]
+collision_layer = 4
+collision_mask = 143
+floor_max_angle = 1.0471976
+script = ExtResource("1_8xqxn")
+hand = NodePath("Head/Hand")
+head = NodePath("Head")
+metadata/_custom_type_script = "uid://bdkk3xd0y665f"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
+transform = Transform3D(-4.371139e-08, 0, 0.9999999, 0, 0.9999999, 0, -1, 0, -4.3711385e-08, 0, 1, 0)
+mesh = ExtResource("2_y3swm")
+surface_material_override/0 = SubResource("ShaderMaterial_lj54a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=838733901]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_asirl")
+
+[node name="Head" type="Node3D" parent="." unique_id=2033365018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Hand" type="Node3D" parent="Head" unique_id=1540379397 node_paths=PackedStringArray("attacker")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, -0.25, -0.5)
+script = ExtResource("3_y3swm")
+attacker = NodePath("../..")
+
+[node name="Zapper" parent="Head/Hand" unique_id=1274327908 instance=ExtResource("6_y3swm")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1607990751]
+target_desired_distance = 1.2

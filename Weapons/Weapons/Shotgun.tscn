@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vg4pah06c38k"]
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_kldmy"]
-[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Gun.gd" id="2_jcdme"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Weapons/Scripts/Weapon.gd" id="2_jcdme"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_h10u4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
