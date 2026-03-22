@@ -69,15 +69,26 @@ func _ready() -> void:
 	# Edit the navigation region
 	if navigation_region:
 		cut_navmesh_at_portal(navigation_region, Plane(global_transform.basis.z, global_position))
+		make_link.call_deferred(-1, 0.5)
+		make_link.call_deferred(-0.5, 0.5)
 		make_link.call_deferred(0, 0.5)
+		make_link.call_deferred(0.5, 0.5)
+		make_link.call_deferred(1, 0.5)
 	
 	# Get the player
 	player = get_player_from_camera()
 	
-	# Always run last
+	# Always run lasti'm
 	process_physics_priority = 100
+	
+	subviewport.use_hdr_2d = false
+	subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	subviewport.disable_3d = false
 
-const SEAM_GAP = 0.01
+	# Turn off all lighting/shadow processing
+	subviewport.positional_shadow_atlas_size = 0
+
+const SEAM_GAP = 0.1
 const PLANE_EPSILON = 0.0001
 
 func cut_navmesh_at_portal(region: NavigationRegion3D, portal_plane: Plane) -> void:
@@ -160,7 +171,7 @@ func _poly_crosses_portal(poly: PackedInt32Array, verts: PackedVector3Array, loc
 			return true
 	return false
 
-func make_link(horizontal_offset: float = 0.0, safe_margin: float = 0.5) -> void:
+func make_link(horizontal_offset: float = 0.0, safe_margin: float = 0.5, debug_links: bool = false) -> void:
 	var link_rid = NavigationServer3D.link_create()
 	
 	var link_owner_id: int = get_instance_id()
@@ -184,6 +195,11 @@ func make_link(horizontal_offset: float = 0.0, safe_margin: float = 0.5) -> void
 	NavigationServer3D.link_set_map(link_rid, get_world_3d().get_navigation_map())
 	NavigationServer3D.link_set_start_position(link_rid, link_start_position)
 	NavigationServer3D.link_set_end_position(link_rid, link_end_position)
+	
+	if debug_links:
+		DebugDraw3D.draw_line(link_start_position, link_end_position, Color.YELLOW, 9999.0)
+		DebugDraw3D.draw_sphere(link_start_position, 0.1, Color.GREEN, 9999.0)
+		DebugDraw3D.draw_sphere(link_end_position, 0.1, Color.RED, 9999.0)
 
 func get_player_from_camera() -> PlayerController:
 	var node := player_camera as Node
@@ -208,7 +224,8 @@ func _process(_delta: float) -> void:
 		subcamera.fov = player_camera.fov
 		
 		protect_screen_from_clipping()
-		subcamera.near = calculate_near_plane()
+		#apply_near_plane()
+		apply_oblique_projection()
 	else:
 		is_portal_visible = false
 		subviewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -225,7 +242,7 @@ func protect_screen_from_clipping() -> float:
 	screen.scale.z = thickness * in_front
 	return near_diagonal
 
-func calculate_near_plane() -> float:
+func apply_near_plane() -> void:
 	var cam_forward = -subcamera.global_transform.basis.z
 	var half_x = linked_portal.collider.shape.size.x / 2.0
 	var half_y = linked_portal.collider.shape.size.y / 2.0
@@ -242,7 +259,36 @@ func calculate_near_plane() -> float:
 		var d = (corner - subcamera.global_position).dot(cam_forward)
 		min_dist = minf(min_dist, d)
 	
-	return maxf(0.01, min_dist)
+	subcamera.near = maxf(0.01, min_dist)
+
+func apply_oblique_projection() -> void:
+	var clip_plane = linked_portal.global_transform
+	var forward = -clip_plane.basis.z
+	var dot = sign(forward.dot(clip_plane.origin - subcamera.global_position))
+	
+	var cam_inv = subcamera.global_transform.inverse()
+	var point_cam = cam_inv * linked_portal.global_position
+	var normal_cam = cam_inv.basis * forward * dot
+	var clip_plane_camera_space = Vector4(normal_cam.x, normal_cam.y, normal_cam.z, -normal_cam.dot(point_cam))
+	
+	var proj = subcamera.get_camera_projection()
+	var c = clip_plane_camera_space
+	
+	var q = Vector4(
+		(sign(c.x) + proj.z.x) / proj.x.x,
+		(sign(c.y) + proj.z.y) / proj.y.y,
+		-1.0,
+		(1.0 + proj.z.z) / proj.w.z
+	)
+	
+	c *= 2.0 / c.dot(q)
+	
+	proj.x.z = c.x
+	proj.y.z = c.y
+	proj.z.z = c.z + 1.0
+	proj.w.z = c.w
+	
+	RenderingServer.camera_set_projections(subcamera.get_camera_rid(), [proj])
 
 func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 	var aabb = mesh.get_aabb()

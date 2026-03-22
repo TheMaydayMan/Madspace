@@ -2,7 +2,29 @@
 
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_15b6w"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_bqpyy"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_uq3y3"]
+[ext_resource type="AudioStream" uid="uid://dnqphdpxj2cr5" path="res://Audio/zap-attack.wav" id="3_k68aw"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="3_uq3y3"]
+[ext_resource type="AudioStream" uid="uid://cx7hav5lbhl43" path="res://Audio/zap-charged.wav" id="4_6prog"]
+[ext_resource type="AudioStream" uid="uid://b4k8qmkbwjct" path="res://Audio/zap-charged-loop.wav" id="5_ltswd"]
+[ext_resource type="AudioStream" uid="uid://dfsoms40dfb2t" path="res://Audio/zap-charging.wav" id="6_xuykb"]
+
+[sub_resource type="Resource" id="Resource_ddyjy"]
+script = ExtResource("2_uq3y3")
+start = Array[AudioStream]([ExtResource("3_k68aw")])
+pitch_min = 0.9
+pitch_max = 1.1
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_5hrqe"]
+script = ExtResource("2_uq3y3")
+start = Array[AudioStream]([ExtResource("6_xuykb")])
+start_db = -2.0
+continued = Array[AudioStream]([ExtResource("4_6prog")])
+continued_db = -3.0
+loop = Array[AudioStream]([ExtResource("5_ltswd")])
+loop_db = -3.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mojbd"]
 render_priority = 0
@@ -71,7 +93,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DamageArea:visible")
+tracks/1/path = NodePath("DamageArea/MeshInstance3D2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -79,6 +101,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageArea/MeshInstance3D3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DamageArea/MeshInstance3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_ddyjy"]
@@ -99,7 +145,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DamageArea:visible")
+tracks/1/path = NodePath("DamageArea/MeshInstance3D2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -108,16 +154,94 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageArea/MeshInstance3D3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DamageArea/MeshInstance3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_15b6w"]
+resource_name = "melee_cooldown"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DamageArea/MeshInstance3D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/MeshInstance3D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageArea/MeshInstance3D3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DamageArea:enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6prog"]
 _data = {
 &"RESET": SubResource("Animation_k68aw"),
-&"melee": SubResource("Animation_ddyjy")
+&"melee": SubResource("Animation_ddyjy"),
+&"melee_cooldown": SubResource("Animation_15b6w")
 }
 
 [node name="Zapper" type="MeshInstance3D" unique_id=1274327908 node_paths=PackedStringArray("animation_player", "melee_areas")]
 script = ExtResource("1_15b6w")
 animation_player = NodePath("AnimationPlayer")
+melee_audio = SubResource("Resource_ddyjy")
+idle_audio = SubResource("Resource_5hrqe")
 melee_enabled = true
 melee_time = 0.4
 melee_cooldown_time = 2.0
@@ -135,7 +259,6 @@ mesh = SubResource("SphereMesh_55i4d")
 
 [node name="DamageArea" type="Area3D" parent="." unique_id=1673689291]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
-visible = false
 collision_layer = 32
 collision_mask = 219
 script = ExtResource("3_uq3y3")
@@ -157,10 +280,12 @@ mesh = SubResource("CylinderMesh_pjief")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="DamageArea" unique_id=510488232]
 transform = Transform3D(-3.961597e-08, -0.90630776, -0.42261827, 1, -4.371139e-08, 0, -1.8473232e-08, -0.42261827, 0.90630776, 1.2013491e-08, 0, 0.6258389)
+visible = false
 mesh = SubResource("CylinderMesh_kjorq")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="DamageArea" unique_id=699632784]
 transform = Transform3D(-3.9611457e-08, -0.90620446, 0.42283973, 1, -4.371139e-08, 0, 1.8482911e-08, 0.42283973, 0.90620446, 1.2013491e-08, 0, 0.6258389)
+visible = false
 mesh = SubResource("CylinderMesh_kjorq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=831876067]

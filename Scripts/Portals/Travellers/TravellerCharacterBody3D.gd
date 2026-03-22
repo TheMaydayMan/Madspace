@@ -31,6 +31,9 @@ var pitch: float = 0.0
 
 @export var travelling_enabled: bool = true
 
+@export var hurt_audio: AudioEvent
+@export var death_audio: AudioEvent
+
 # Exposed
 var horiz_velocity: Vector3:
 	get: return (velocity - up_direction * velocity.dot(up_direction))
@@ -53,6 +56,7 @@ var _tracked_boost: Vector3 = Vector3.ZERO
 var _tracked_knockback: Vector3 = Vector3.ZERO
 
 var duties: TravellerDuties
+var audio_player: AudioPlayer
 
 var base_basis: Basis = Basis.IDENTITY
 
@@ -62,6 +66,9 @@ func _ready() -> void:
 	
 	duties = TravellerDuties.new()
 	add_child(duties)
+	
+	audio_player = AudioPlayer.new()
+	add_child(audio_player)
 
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
@@ -117,6 +124,16 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	# If we hit a wall, zero out knockback component in that direction
+	for i in get_slide_collision_count():
+		var n = get_slide_collision(i).get_normal()
+		var kb_into_wall = _tracked_knockback.dot(-n)
+		if kb_into_wall > 0:
+			_tracked_knockback -= -n * kb_into_wall
+		var boost_into_wall = _tracked_boost.dot(-n)
+		if boost_into_wall > 0:
+			_tracked_boost -= -n * boost_into_wall
+	
 	duties.send_portal_events = travelling_enabled
 	duties.portal_duties()
 
@@ -131,6 +148,7 @@ func jump(jump_velocity: float) -> bool:
 func damage(amount: float, kb: Vector3) -> void:
 	health = clamp(health - amount, 0, max_health)
 	knockback(kb)
+	audio_player.play_event(hurt_audio)
 	if health <= 0:
 		die()
 
@@ -142,8 +160,17 @@ func knockback(amt: Vector3) -> void:
 	velocity += amt
 	_tracked_knockback += amt
 
+signal died
+
 func die() -> void:
+	play_death_sound()
+	
+	died.emit()
 	queue_free()
+
+func play_death_sound() -> void:
+	audio_player.play_event(death_audio)
+	audio_player.reparent(get_tree().current_scene)
 
 
 func look_at_target(target: Vector3) -> void:

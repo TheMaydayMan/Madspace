@@ -1,11 +1,37 @@
 [gd_scene format=3 uid="uid://dfdg2tdicggq7"]
 
-[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Scripts/Enemies/BasicEnemy.gd" id="1_8xqxn"]
+[ext_resource type="Script" uid="uid://dhj70ms02o5ks" path="res://Scripts/Enemies/Encourager.gd" id="1_y3swm"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_dpwkj"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_wva0i"]
 [ext_resource type="ArrayMesh" uid="uid://cxylfy40mg7t5" path="res://Enemies/Models/Encourager.obj" id="2_y3swm"]
+[ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/robot-hurt-1.wav" id="3_ip3ig"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="3_y3swm"]
+[ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/robot-hurt-2.wav" id="4_7m8o7"]
 [ext_resource type="Texture2D" uid="uid://c3ybbd14mpcs" path="res://Enemies/Models/Encourager.png" id="4_wva0i"]
+[ext_resource type="AudioStream" uid="uid://ky0niydjrh3m" path="res://Audio/robot-hurt-3.wav" id="5_lk2in"]
+[ext_resource type="AudioStream" uid="uid://vqsnb1qwlsu6" path="res://Audio/robot-hurt-4.wav" id="6_44b58"]
 [ext_resource type="PackedScene" uid="uid://3i1it83aug7j" path="res://Weapons/Weapons/Zapper.tscn" id="6_y3swm"]
+[ext_resource type="AudioStream" uid="uid://brrxmwa0k73jq" path="res://Audio/robot-hurt-5.wav" id="7_uxryr"]
+[ext_resource type="AudioStream" uid="uid://do0knctwapojw" path="res://Audio/robot-hurt-6.wav" id="8_dcon2"]
+[ext_resource type="AudioStream" uid="uid://c8y1rinif7ftm" path="res://Audio/robot-hurt-7.wav" id="9_7nu8w"]
+[ext_resource type="AudioStream" uid="uid://cm0t6ix1os5id" path="res://Audio/robot-hurt-8.wav" id="10_hd3b7"]
+[ext_resource type="AudioStream" uid="uid://om4rrh6uf57y" path="res://Audio/robot-hurt-9.wav" id="11_7lsfn"]
+[ext_resource type="AudioStream" uid="uid://c62agjcg1nhgg" path="res://Audio/robot-hurt-10.wav" id="12_8u1th"]
+[ext_resource type="AudioStream" uid="uid://bl4ast6gva5j1" path="res://Audio/robot-death.wav" id="13_ip3ig"]
+
+[sub_resource type="Resource" id="Resource_lj54a"]
+script = ExtResource("2_wva0i")
+start = Array[AudioStream]([ExtResource("3_ip3ig"), ExtResource("4_7m8o7"), ExtResource("5_lk2in"), ExtResource("6_44b58"), ExtResource("7_uxryr"), ExtResource("8_dcon2"), ExtResource("9_7nu8w"), ExtResource("10_hd3b7"), ExtResource("11_7lsfn"), ExtResource("12_8u1th")])
+start_db = -2.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_7m8o7"]
+script = ExtResource("2_wva0i")
+start = Array[AudioStream]([ExtResource("13_ip3ig")])
+start_db = -8.0
+pitch_min = 0.9
+pitch_max = 1.1
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lj54a"]
 render_priority = 0
@@ -29,10 +55,12 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 collision_layer = 4
 collision_mask = 143
 floor_max_angle = 1.0471976
-script = ExtResource("1_8xqxn")
+script = ExtResource("1_y3swm")
 hand = NodePath("Head/Hand")
 head = NodePath("Head")
 max_health = 10.0
+hurt_audio = SubResource("Resource_lj54a")
+death_audio = SubResource("Resource_7m8o7")
 metadata/_custom_type_script = "uid://bdkk3xd0y665f"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
@@ -53,6 +81,7 @@ script = ExtResource("3_y3swm")
 attacker = NodePath("../..")
 
 [node name="Zapper" parent="Head/Hand" unique_id=1274327908 instance=ExtResource("6_y3swm")]
+melee_hits_player = false
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1607990751]
 target_desired_distance = 2.0

@@ -3,7 +3,11 @@
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_hs5n2"]
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_kpv88"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_bl48k"]
+[ext_resource type="AudioStream" uid="uid://jedcbeqbit1f" path="res://Audio/pistol-shot.wav" id="3_ce6nd"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_kpv88"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="4_ce6nd"]
+[ext_resource type="AudioStream" uid="uid://vvlnm3rnxlsn" path="res://Audio/pistol-reload-start.wav" id="4_o8s51"]
+[ext_resource type="AudioStream" uid="uid://d4nu1jumasijr" path="res://Audio/pistol-reload-done.wav" id="5_g74cu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0
@@ -22,6 +26,20 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_q5t1a"]
 size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="Resource" id="Resource_bl48k"]
+script = ExtResource("3_kpv88")
+start = Array[AudioStream]([ExtResource("3_ce6nd")])
+pitch_min = 0.9
+pitch_max = 1.1
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_o8s51"]
+script = ExtResource("3_kpv88")
+start = Array[AudioStream]([ExtResource("4_o8s51")])
+over = Array[AudioStream]([ExtResource("5_g74cu")])
+loop_silently = true
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1c68q"]
 render_priority = 0
@@ -194,10 +212,12 @@ material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_q5t1a")
 script = ExtResource("2_kpv88")
 animation_player = NodePath("AnimationPlayer")
+shot_audio = SubResource("Resource_bl48k")
+reload_audio = SubResource("Resource_o8s51")
 muzzle = NodePath("Barrel/Muzzle")
 projectile = ExtResource("3_bl48k")
 projectile_speed = 100.0
-cooldown_time = 0.1
+cooldown_time = 0.25
 max_ammo = 12
 reload_time = 0.5
 ranged_hits_enemies = true

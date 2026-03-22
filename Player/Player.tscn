@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Scripts/Player/HUD.gd" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="4_cxr5p"]
 [ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Weapons/Pistol.tscn" id="4_e80uo"]
-[ext_resource type="PackedScene" uid="uid://vg4pah06c38k" path="res://Weapons/Weapons/Shotgun.tscn" id="6_6ysni"]
 
 [sub_resource type="Environment" id="Environment_e80uo"]
 background_mode = 2
@@ -349,7 +348,7 @@ floor_max_angle = 1.0471976
 floor_snap_length = 0.2
 platform_floor_layers = 4294967291
 script = ExtResource("1_kpjcp")
-jump_velocity = 9.0
+jump_velocity = 12.0
 camera = NodePath("Head/Camera3D")
 hand = NodePath("Head/Hand")
 animation_player = NodePath("AnimationPlayer")
@@ -442,9 +441,6 @@ script = ExtResource("4_cxr5p")
 attacker = NodePath("../..")
 
 [node name="Pistol" parent="Head/Hand" unique_id=312869308 instance=ExtResource("4_e80uo")]
-
-[node name="Shotgun" parent="Head/Hand" unique_id=789181257 instance=ExtResource("6_6ysni")]
-visible = false
 
 [node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1489550856]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.2)

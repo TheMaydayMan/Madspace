@@ -56,6 +56,9 @@ func _unhandled_input(event):
 			hand.melee_attack()
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed and movement_state != dead:
 			hand.switch_weapons()
+		elif event.button_index == MOUSE_BUTTON_MIDDLE:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			get_tree().paused = not get_tree().paused
 	
 	# Escape the mouse
 	if event.is_action_pressed("ui_cancel"):
@@ -147,4 +150,5 @@ func _physics_process(delta):
 	super(delta)
 
 func die() -> void:
+	play_death_sound()
 	movement_state = dead

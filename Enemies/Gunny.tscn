@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btvesjlmk230p"]
 
-[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Scripts/Enemies/BasicEnemy.gd" id="1_3bb22"]
+[ext_resource type="Script" uid="uid://c87lxyemlo3bb" path="res://Scripts/Enemies/Enemy.gd" id="1_3bb22"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_vxpwt"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="3_8h45m"]
 [ext_resource type="PackedScene" uid="uid://3klohhbbf6ya" path="res://Weapons/Weapons/Orber.tscn" id="4_8h45m"]

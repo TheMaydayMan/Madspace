@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://oq1anhdryyr6"]
 
-[ext_resource type="Texture2D" uid="uid://dhh7r340nj4sk" path="res://Prototype Textures/Red/texture_01.png" id="1_msx3a"]
+[ext_resource type="Texture2D" uid="uid://co0hg0pj0bv1v" path="res://Prototype Textures/Red/texture_04.png" id="1_msx3a"]
 
 [resource]
 albedo_texture = ExtResource("1_msx3a")

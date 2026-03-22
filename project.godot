@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Euclids Vault"
-run/main_scene="uid://cgp2exm5a87vj"
-config/features=PackedStringArray("4.6", "Mobile")
+run/main_scene="uid://cwetutblg2pmf"
+config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]
 
@@ -21,6 +21,7 @@ buses/default_bus_layout=""
 [autoload]
 
 G="*uid://cqs84e71wtq1u"
+MusicPlayer="*uid://c4v6nmp5cx23j"
 
 [debug_draw_3d]
 

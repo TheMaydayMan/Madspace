@@ -3,6 +3,10 @@ class_name Weapon
 
 # Hand knows character, weapon knows hand, damage areas are told character for exclusion
 @export var animation_player: AnimationPlayer
+@export var shot_audio: AudioEvent
+@export var reload_audio: AudioEvent
+@export var melee_audio: AudioEvent
+@export var idle_audio: AudioEvent
 
 @export_group("Ranged")
 @export var muzzle: Node3D ## Leave unset to disable ranged attack.
@@ -31,8 +35,6 @@ class_name Weapon
 @export var melee_hits_projectiles: bool = false
 @export var melee_hits_melee: bool = false
 
-signal ammo_changed(current: int, maximum: int)
-
 @onready var hand: Hand = get_parent()
 
 enum State { IDLE, COOLDOWN, RELOADING, MELEE, MELEE_COOLDOWN }
@@ -46,6 +48,8 @@ var _reload_timer: Timer
 var _melee_timer: Timer
 var _melee_cooldown_timer: Timer
 
+var audio_player: AudioPlayer
+
 var can_ranged: bool:
 	get: return muzzle != null and projectile != null
 var can_melee: bool:
@@ -58,10 +62,13 @@ func _ready() -> void:
 	_reload_timer         = _make_timer(_on_reload_timeout)
 	_melee_timer          = _make_timer(_on_melee_timeout)
 	_melee_cooldown_timer = _make_timer(_on_melee_cooldown_timeout)
-	ammo_changed.emit(ammo_remaining, max_ammo)
 	for area in melee_areas:
 		area.attacker = hand.attacker
 		area.collision_mask = _melee_mask()
+	
+	audio_player = AudioPlayer.new()
+	add_child(audio_player)
+	audio_player.play_event(idle_audio)
 
 func _make_timer(callback: Callable) -> Timer:
 	var t := Timer.new()
@@ -110,19 +117,26 @@ func _play_animation(anim_name: String, speed: float = 1.0) -> void:
 
 func _on_cooldown_timeout() -> void:
 	if max_ammo > 0 and ammo_remaining == 0:
+		audio_player.play_event(reload_audio)
 		_enter_state(State.RELOADING)
 	else:
+		audio_player.play_event(idle_audio)
 		_enter_state(State.IDLE)
 
 func _on_reload_timeout() -> void:
 	ammo_remaining = max_ammo
-	ammo_changed.emit(ammo_remaining, max_ammo)
+	
+	audio_player.play_event(idle_audio)
+	audio_player.stop_event(reload_audio)
+	
 	_enter_state(State.IDLE)
 
 func _on_melee_timeout() -> void:
+	audio_player.stop_event(melee_audio)
 	_enter_state(State.MELEE_COOLDOWN)
 
 func _on_melee_cooldown_timeout() -> void:
+	audio_player.play_event(idle_audio)
 	_enter_state(State.IDLE)
 
 func ranged_attack(towards: Vector3) -> void:
@@ -131,18 +145,22 @@ func ranged_attack(towards: Vector3) -> void:
 	if max_ammo > 0 and ammo_remaining <= 0: return
 	if max_ammo > 0:
 		ammo_remaining -= 1
-		ammo_changed.emit(ammo_remaining, max_ammo)
 
 	var shot_vector := (towards - muzzle.global_position).normalized()
 	for i in range(projectile_quantity):
 		var dir := get_spread_vector(shot_vector, projectile_spread)
 		_spawn_projectile(dir * projectile_speed + _velocity)
-
+	
+	audio_player.stop_event(idle_audio)
+	audio_player.play_event(shot_audio)
+	
 	_enter_state(State.COOLDOWN)
 
 func melee_attack() -> void:
 	if not can_melee: return
 	if state != State.IDLE: return
+	audio_player.stop_event(idle_audio)
+	audio_player.play_event(melee_audio)
 	_enter_state(State.MELEE)
 
 func _build_mask(player: bool, enemies: bool, projectiles: bool, melee: bool) -> int:
