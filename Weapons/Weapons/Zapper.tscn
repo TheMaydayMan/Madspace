@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_15b6w"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_bqpyy"]
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_uq3y3"]
-[ext_resource type="AudioStream" uid="uid://dnqphdpxj2cr5" path="res://Audio/zap-attack.wav" id="3_k68aw"]
+[ext_resource type="AudioStream" uid="uid://dnqphdpxj2cr5" path="res://Audio/Zapper/zap-attack.wav" id="3_k68aw"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="3_uq3y3"]
-[ext_resource type="AudioStream" uid="uid://cx7hav5lbhl43" path="res://Audio/zap-charged.wav" id="4_6prog"]
-[ext_resource type="AudioStream" uid="uid://b4k8qmkbwjct" path="res://Audio/zap-charged-loop.wav" id="5_ltswd"]
-[ext_resource type="AudioStream" uid="uid://dfsoms40dfb2t" path="res://Audio/zap-charging.wav" id="6_xuykb"]
+[ext_resource type="AudioStream" uid="uid://cx7hav5lbhl43" path="res://Audio/Zapper/zap-charged.wav" id="4_6prog"]
+[ext_resource type="AudioStream" uid="uid://b4k8qmkbwjct" path="res://Audio/Zapper/zap-charged-loop.wav" id="5_ltswd"]
+[ext_resource type="AudioStream" uid="uid://dfsoms40dfb2t" path="res://Audio/Zapper/zap-charging.wav" id="6_xuykb"]
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_k68aw"]
 
 [sub_resource type="Resource" id="Resource_ddyjy"]
 script = ExtResource("2_uq3y3")
@@ -238,6 +240,7 @@ _data = {
 }
 
 [node name="Zapper" type="MeshInstance3D" unique_id=1274327908 node_paths=PackedStringArray("animation_player", "melee_areas")]
+mesh = SubResource("PlaceholderMesh_k68aw")
 script = ExtResource("1_15b6w")
 animation_player = NodePath("AnimationPlayer")
 melee_audio = SubResource("Resource_ddyjy")
@@ -263,7 +266,7 @@ collision_layer = 32
 collision_mask = 219
 script = ExtResource("3_uq3y3")
 damage = 10.0
-knockback = 15.0
+knockback = 10.0
 knockback_direction = Vector3(0, 0, 1)
 persistent = true
 enabled = false

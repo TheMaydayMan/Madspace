@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://ceseancspj5k3"]
+
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_m0os4"]
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_ssx2r"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_t375o"]
+[ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="3_wrkgn"]
+[ext_resource type="AudioStream" uid="uid://bh8rwhc1lp1to" path="res://Audio/Orb/orb-charge-final.wav" id="3_y4vxi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wrkgn"]
+render_priority = 0
+shader = ExtResource("1_m0os4")
+shader_parameter/albedo = Color(0, 1, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gja22"]
+material = SubResource("ShaderMaterial_wrkgn")
+radius = 0.001
+height = 0.001
+
+[sub_resource type="Resource" id="Resource_y4vxi"]
+script = ExtResource("3_t375o")
+last = Array[AudioStream]([ExtResource("3_y4vxi")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Animation" id="Animation_wi3jp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
+
+[sub_resource type="Animation" id="Animation_10cpd"]
+resource_name = "charging"
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.001, 0.4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.001, 0.8]
+}
+
+[sub_resource type="Animation" id="Animation_y4vxi"]
+resource_name = "cooldown"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3h2bt"]
+_data = {
+&"RESET": SubResource("Animation_wi3jp"),
+&"charging": SubResource("Animation_10cpd"),
+&"cooldown": SubResource("Animation_y4vxi")
+}
+
+[node name="FaceOrb" type="MeshInstance3D" unique_id=698654188 node_paths=PackedStringArray("animation_player", "muzzle")]
+mesh = SubResource("SphereMesh_gja22")
+script = ExtResource("1_ssx2r")
+animation_player = NodePath("AnimationPlayer")
+charge_audio = SubResource("Resource_y4vxi")
+idle_animation_speed = 5.0
+muzzle = NodePath(".")
+projectile = ExtResource("3_wrkgn")
+ranged_damage = 15.0
+ranged_knockback = 12.0
+projectile_lifetime = 10.0
+charge_time = 2.0
+cooldown_time = 1.0
+ranged_hits_player = true
+metadata/_custom_type_script = "uid://cuu77mwe31oiw"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=756812494]
+libraries/ = SubResource("AnimationLibrary_3h2bt")

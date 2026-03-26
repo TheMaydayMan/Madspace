@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://dadh37o5fwo2i"]
+
+[ext_resource type="Script" uid="uid://bcratdswy7hhv" path="res://Scripts/Enemies/Flier.gd" id="1_2wbls"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_ys1o1"]
+[ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/Robots/robot-hurt-1.wav" id="3_47jpk"]
+[ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/Robots/robot-hurt-2.wav" id="4_5an51"]
+[ext_resource type="AudioStream" uid="uid://ky0niydjrh3m" path="res://Audio/Robots/robot-hurt-3.wav" id="5_stm6p"]
+[ext_resource type="AudioStream" uid="uid://vqsnb1qwlsu6" path="res://Audio/Robots/robot-hurt-4.wav" id="6_26efu"]
+[ext_resource type="AudioStream" uid="uid://brrxmwa0k73jq" path="res://Audio/Robots/robot-hurt-5.wav" id="7_8edrg"]
+[ext_resource type="AudioStream" uid="uid://do0knctwapojw" path="res://Audio/Robots/robot-hurt-6.wav" id="8_qyprl"]
+[ext_resource type="AudioStream" uid="uid://c8y1rinif7ftm" path="res://Audio/Robots/robot-hurt-7.wav" id="9_8rrrp"]
+[ext_resource type="AudioStream" uid="uid://cm0t6ix1os5id" path="res://Audio/Robots/robot-hurt-8.wav" id="10_gwhc0"]
+[ext_resource type="AudioStream" uid="uid://om4rrh6uf57y" path="res://Audio/Robots/robot-hurt-9.wav" id="11_3qwki"]
+[ext_resource type="AudioStream" uid="uid://c62agjcg1nhgg" path="res://Audio/Robots/robot-hurt-10.wav" id="12_iafxx"]
+[ext_resource type="AudioStream" uid="uid://bl4ast6gva5j1" path="res://Audio/Robots/robot-death.wav" id="13_gf1vs"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="15_jopv0"]
+[ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="17_oyfmo"]
+[ext_resource type="PackedScene" uid="uid://ceseancspj5k3" path="res://Weapons/Weapons/FaceOrb.tscn" id="18_8r6fj"]
+
+[sub_resource type="Resource" id="Resource_pdipi"]
+script = ExtResource("2_ys1o1")
+start = Array[AudioStream]([ExtResource("3_47jpk"), ExtResource("4_5an51"), ExtResource("5_stm6p"), ExtResource("6_26efu"), ExtResource("7_8edrg"), ExtResource("8_qyprl"), ExtResource("9_8rrrp"), ExtResource("10_gwhc0"), ExtResource("11_3qwki"), ExtResource("12_iafxx")])
+start_db = -2.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_oo0kd"]
+script = ExtResource("2_ys1o1")
+start = Array[AudioStream]([ExtResource("13_gf1vs")])
+start_db = -8.0
+pitch_min = 0.9
+pitch_max = 1.1
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="SphereMesh" id="SphereMesh_qncjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yqiet"]
+render_priority = 0
+shader = ExtResource("15_jopv0")
+shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2wbls"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_2wbls"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qncjp"]
+render_priority = 0
+shader = ExtResource("15_jopv0")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="Observer" type="CharacterBody3D" unique_id=1799984284 node_paths=PackedStringArray("hand", "head")]
+collision_layer = 4
+collision_mask = 143
+floor_max_angle = 1.0471976
+script = ExtResource("1_2wbls")
+hand = NodePath("Head/Hand")
+gravity_scale = 0.0
+flying = true
+head = NodePath("Head")
+max_health = 20.0
+hurt_audio = SubResource("Resource_pdipi")
+death_audio = SubResource("Resource_oo0kd")
+metadata/_custom_type_script = "uid://bdkk3xd0y665f"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=281793146]
+transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_qncjp")
+surface_material_override/0 = SubResource("ShaderMaterial_yqiet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=838733901]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+shape = SubResource("SphereShape3D_2wbls")
+
+[node name="Head" type="Node3D" parent="." unique_id=2033365018]
+
+[node name="Hand" type="Node3D" parent="Head" unique_id=1540379397 node_paths=PackedStringArray("attacker")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, -0.75)
+script = ExtResource("17_oyfmo")
+attacker = NodePath("../..")
+
+[node name="FaceOrbModified" parent="Head/Hand" unique_id=698654188 instance=ExtResource("18_8r6fj")]
+projectile_speed = 20.0
+projectile_quantity = 2
+projectile_spread = 10.0
+projectile_scale = 0.5
+
+[node name="Eye" type="MeshInstance3D" parent="Head" unique_id=247644636]
+transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 0, 0, -0.5)
+mesh = SubResource("SphereMesh_2wbls")
+surface_material_override/0 = SubResource("ShaderMaterial_qncjp")

@@ -16,6 +16,8 @@ var is_portal_visible = false
 var red_texture
 
 func _ready() -> void:
+	add_to_group("portals")
+	
 	# Assertions
 	player_camera = get_viewport().get_camera_3d()
 	

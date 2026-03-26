@@ -70,11 +70,8 @@ func attack() -> void:
 	var origin = camera.project_ray_origin(center_of_viewport)
 	var end = origin + camera.project_ray_normal(center_of_viewport) * 100
 	
-	var result = TravellingRaycast.cast(space_state, origin, end, 0b11010111)
-	if result:
-		hand.ranged_attack(duties.subnode_nominal_to_real(hand.held_weapon.muzzle) * result.detransformed_position)
-	else:
-		hand.ranged_attack(end)
+	var result = TravellingRaycast.cast(space_state, origin, end, 0b11010111, [], false)
+	hand.ranged_attack(duties.subnode_nominal_to_real(hand.held_weapon.muzzle) * result.detransformed_position)
 
 func rotate_camera(amount: Vector2) -> void:
 	# Rotate around the character's actual world-space up vector
@@ -146,9 +143,14 @@ func _physics_process(delta):
 		camera.rotation.z = lerp(camera.rotation.z, target_camera_z, camera_effect_lerp_factor * delta)
 		var target_fov = base_fov
 		camera.fov = lerp(camera.fov, target_fov, camera_effect_lerp_factor * delta)
+		
+		get_tree().create_timer(3).timeout.connect(func():
+			MusicPlayer.apply_tension(1)
+			get_tree().reload_current_scene()
+		)
 	
 	super(delta)
 
 func die() -> void:
-	play_death_sound()
+	audio_player.play_event(death_audio)
 	movement_state = dead

@@ -20,9 +20,9 @@ func _ready() -> void:
 			c.visible = false
 	held_weapon = weapons[0] if weapons.size() > 0 else null
 
-func ranged_attack(at: Vector3) -> void:
+func ranged_attack(at: Vector3, cooldown_callback: Callable = Callable()) -> void:
 	if not held_weapon: return
-	held_weapon.ranged_attack(at)
+	held_weapon.ranged_attack(at, cooldown_callback)
 
 func melee_attack() -> void:
 	if not held_weapon: return

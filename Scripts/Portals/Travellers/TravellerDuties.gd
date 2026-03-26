@@ -90,7 +90,8 @@ func teleport_subnodes(_delta: float) -> void:
 		for t in node_transformations[c]:
 			set_transform_without_changing_children(c, t * c.global_transform)
 	
-	for c in node_transformations.keys(): if c is MeshInstance3D:
+	
+	for c in node_transformations.keys(): if is_instance_valid(c): if c is MeshInstance3D:
 		if len(portals_inside) == 0:
 			c.set_instance_shader_parameter("slice_active", false)
 			for child in c.get_children():

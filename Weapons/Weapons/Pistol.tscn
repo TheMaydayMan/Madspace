@@ -3,11 +3,11 @@
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_hs5n2"]
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_kpv88"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_bl48k"]
-[ext_resource type="AudioStream" uid="uid://jedcbeqbit1f" path="res://Audio/pistol-shot.wav" id="3_ce6nd"]
+[ext_resource type="AudioStream" uid="uid://jedcbeqbit1f" path="res://Audio/Player/pistol-shot.wav" id="3_ce6nd"]
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_kpv88"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="4_ce6nd"]
-[ext_resource type="AudioStream" uid="uid://vvlnm3rnxlsn" path="res://Audio/pistol-reload-start.wav" id="4_o8s51"]
-[ext_resource type="AudioStream" uid="uid://d4nu1jumasijr" path="res://Audio/pistol-reload-done.wav" id="5_g74cu"]
+[ext_resource type="AudioStream" uid="uid://vvlnm3rnxlsn" path="res://Audio/Player/pistol-reload-start.wav" id="4_o8s51"]
+[ext_resource type="AudioStream" uid="uid://d4nu1jumasijr" path="res://Audio/Player/pistol-reload-done.wav" id="5_g74cu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0

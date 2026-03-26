@@ -33,8 +33,12 @@ func _process(_delta: float) -> void:
 
 func _start_layers() -> void:
 	_ids.clear()
-	for i in range(streams.size()):
+	for i in range(len(streams)):
 		if enabled_layers[i]:
 			_ids.append(_playback.play_stream(streams[i]))
 		else:
 			_ids.append(-1)
+
+func apply_tension(mask: int) -> void:
+	for i in range(len(enabled_layers)):
+		enabled_layers[i] = bool(mask & (1 << i))

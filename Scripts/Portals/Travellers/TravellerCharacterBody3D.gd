@@ -17,6 +17,7 @@ var pitch: float = 0.0
 
 # Configuration
 @export var gravity_scale: float = 2.0 ## How many times faster this character falls than a default rigidbody.
+@export var flying: bool = false ## Whether world_move_input applies its vertical direction.
 @export var acceleration: float = 10.0 ## Times speed, how much velocity is added per second when accelerating.
 @export var friction: float = 12.0 ## Times speed, how much velocity is subtracted per second when stopping.
 @export var boost_falloff: float = 30.0 ## How much the boost velocity falls off per second.
@@ -28,6 +29,7 @@ var pitch: float = 0.0
 
 @export var max_health: float = 100.0 ## Maximum and starting health points. The player and basic enemies have 100.
 @onready var health = max_health
+@export_range(0.0, 1.0, 0.1) var knockback_resistance: float = 0.0 ## Proportion of knockback force to ignore.
 
 @export var travelling_enabled: bool = true
 
@@ -42,10 +44,13 @@ var horiz_speed: float:
 
 var world_move_input: Vector3:
 	set(value):
-		var local = transform.basis.inverse() * value
-		move_input = Vector2(local.x, local.z).normalized()
+		var local = (transform.basis.inverse() * value).normalized()
+		move_input = Vector2(local.x, local.z)
+		vertical_move_input = local.y
 	get:
-		return transform.basis * Vector3(move_input.x, 0, move_input.y)
+		return transform.basis * Vector3(move_input.x, vertical_move_input, move_input.y)
+
+var vertical_move_input = 0.0
 
 # Internal
 @onready var _gravity_strength = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -85,6 +90,9 @@ func _physics_process(delta: float) -> void:
 	# Decompose clean velocity
 	var vert_vel = up_direction * base_velocity.dot(up_direction)
 	var horiz_vel = base_velocity - vert_vel
+	if flying:
+		vert_vel = Vector3.ZERO
+		horiz_vel = base_velocity
 	
 	
 	if is_on_floor():
@@ -93,12 +101,12 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer -= delta
 	
 	## Gravity
-	if not is_on_floor():
+	if (not is_on_floor()) and (not flying):
 		vert_vel += -up_direction * _gravity_strength * gravity_scale * delta
 	
 	
 	## Jump
-	if _jump_applied != Vector3.ZERO:
+	if _jump_applied != Vector3.ZERO and not flying:
 		vert_vel = _jump_applied
 		_jump_applied = Vector3.ZERO
 	
@@ -107,7 +115,8 @@ func _physics_process(delta: float) -> void:
 	var ac = 1.0 if is_on_floor() else air_control
 	var accel = acceleration * ac * control_multiplier
 	var fric  = friction * ac * control_multiplier
-	var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
+	var vert = vertical_move_input if flying else 0.0
+	var direction = (transform.basis * Vector3(move_input.x, vert, move_input.y)).normalized()
 	
 	# Normal movement on clean velocity
 	if direction:
@@ -157,7 +166,7 @@ func boost(amt: Vector3) -> void:
 	_tracked_boost += amt
 
 func knockback(amt: Vector3) -> void:
-	velocity += amt
+	velocity += amt * (1-knockback_resistance)
 	_tracked_knockback += amt
 
 signal died

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bqk3wgduvi38q"]
+
+[ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_t1btg"]
+[ext_resource type="AudioStream" uid="uid://bh8rwhc1lp1to" path="res://Audio/Orb/orb-charge-final.wav" id="3_20frh"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="4_tb3a0"]
+[ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="5_nsqlu"]
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_jgnfk"]
+
+[sub_resource type="Resource" id="Resource_y4vxi"]
+script = ExtResource("4_tb3a0")
+last = Array[AudioStream]([ExtResource("3_20frh")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Animation" id="Animation_wi3jp"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_10cpd"]
+resource_name = "charging"
+step = 0.0333333
+
+[sub_resource type="Animation" id="Animation_y4vxi"]
+resource_name = "cooldown"
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3h2bt"]
+_data = {
+&"RESET": SubResource("Animation_wi3jp"),
+&"charging": SubResource("Animation_10cpd"),
+&"cooldown": SubResource("Animation_y4vxi")
+}
+
+[node name="MobiusWeapon" type="MeshInstance3D" unique_id=698654188 node_paths=PackedStringArray("animation_player", "muzzle")]
+mesh = SubResource("PlaceholderMesh_jgnfk")
+script = ExtResource("2_t1btg")
+animation_player = NodePath("AnimationPlayer")
+charge_audio = SubResource("Resource_y4vxi")
+idle_animation_speed = 5.0
+muzzle = NodePath("Muzzle")
+projectile = ExtResource("5_nsqlu")
+ranged_damage = 20.0
+ranged_knockback = 15.0
+projectile_speed = 35.0
+projectile_lifetime = 10.0
+charge_time = 2.0
+cooldown_time = 1.0
+ranged_hits_player = true
+metadata/_custom_type_script = "uid://cuu77mwe31oiw"
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=176008293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=756812494]
+libraries/ = SubResource("AnimationLibrary_3h2bt")

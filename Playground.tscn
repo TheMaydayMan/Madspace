@@ -14,7 +14,7 @@
 [ext_resource type="Material" uid="uid://clkucjje4bxd1" path="res://Prototype Textures/Materials/Proto-L6.tres" id="8_q63b2"]
 [ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Scripts/Portals/Portal.gd" id="10_3321n"]
 [ext_resource type="Material" uid="uid://c743pxqkso04e" path="res://Prototype Textures/Materials/Proto-L1.tres" id="12_q63b2"]
-[ext_resource type="PackedScene" uid="uid://dfdg2tdicggq7" path="res://Enemies/Encourager.tscn" id="13_qpvxo"]
+[ext_resource type="PackedScene" uid="uid://dadh37o5fwo2i" path="res://Enemies/Observer.tscn" id="15_8fsar"]
 
 [sub_resource type="Environment" id="Environment_46faf"]
 ambient_light_source = 2
@@ -69,7 +69,7 @@ size = Vector3(8, 8, 0.25)
 environment = SubResource("Environment_46faf")
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("2_1cwr0")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 25, 3, 26)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 67, 0, 18)
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=177736937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 7, 2)
@@ -125,10 +125,10 @@ size = Vector3(2, 0.001, 1)
 material = SubResource("StandardMaterial3D_s2wwn")
 
 [node name="Hole" type="CSGBox3D" parent="NavigationRegion3D/Cube1/Cube1" unique_id=768764455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -12, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -12, -10)
 use_collision = true
 flip_faces = true
-size = Vector3(2, 8, 8)
+size = Vector3(5, 8, 8)
 material = ExtResource("1_d17em")
 
 [node name="Jumps" type="Node3D" parent="NavigationRegion3D/Cube1" unique_id=1452749149]
@@ -469,26 +469,5 @@ navigation_region = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Cube2/PortalC1-C2-1B" unique_id=265838038]
 shape = SubResource("BoxShape3D_cebcm")
 
-[node name="Encourager" parent="." unique_id=1799984284 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 27, 0, 8)
-
-[node name="Encourager2" parent="." unique_id=390388036 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 25, 0, 8)
-
-[node name="Encourager3" parent="." unique_id=2071378634 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29, 0, 8)
-
-[node name="Encourager4" parent="." unique_id=732006444 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 23, 0, 8)
-
-[node name="Encourager5" parent="." unique_id=1488605405 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26, 0, 6)
-
-[node name="Encourager6" parent="." unique_id=1801132103 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 24, 0, 6)
-
-[node name="Encourager7" parent="." unique_id=262158707 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 28, 0, 6)
-
-[node name="Encourager8" parent="." unique_id=1429784217 instance=ExtResource("13_qpvxo")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 22, 0, 6)
+[node name="Observer" parent="NavigationRegion3D/Cube2" unique_id=1799984284 instance=ExtResource("15_8fsar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 22, 9, 10)

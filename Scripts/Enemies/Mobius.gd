@@ -1,0 +1,59 @@
+extends Enemy
+
+@export var fly_speed: float = 5.0
+@export var charge_speed: float = 15.0
+@export var charge_control: float = 100.0
+@export var target_distance: float = 10.0
+@export var arena_center: Node3D
+@export var target_distance_above_center: float = 6.0
+@export var stage_health_size: float = 250.0
+
+enum {ATTACK, CHARGE}
+var on_arena_top = true
+@onready var next_phase_health = max_health - stage_health_size
+var charge_direction = Vector3.ZERO
+var state = ATTACK
+var just_found_player = true
+
+func _physics_process(delta: float) -> void:
+	if not G.player: return
+	if just_found_player:
+		add_collision_exception_with(G.player)
+		just_found_player = false
+	
+	if state == ATTACK:
+		move_speed = fly_speed
+		control_multiplier = 1.0
+		
+		var los_cast = get_line_of_sight_portal_cast()
+		if not los_cast.hit:
+			world_move_input = Vector3.ZERO
+			return
+		
+		var target_location = los_cast.detransformed_position + (los_cast.detransformed_position.direction_to(global_position) * target_distance)
+		if on_arena_top and target_location.y < arena_center.global_position.y + target_distance_above_center:
+			target_location.y = arena_center.global_position.y + target_distance_above_center
+		if (not on_arena_top) and target_location.y > arena_center.global_position.y - target_distance_above_center:
+			target_location.y = arena_center.global_position.y - target_distance_above_center
+		world_move_input = global_position.direction_to(target_location)
+		
+		look_at_target(los_cast.detransformed_position)
+		hand.ranged_attack(los_cast.detransformed_position, func(): return get_line_of_sight_portal_cast().detransformed_position)
+		
+		if health <= next_phase_health:
+			state = CHARGE
+			charge_direction = global_position.direction_to(los_cast.detransformed_position)
+	elif state == CHARGE:
+		move_speed = charge_speed
+		control_multiplier = charge_control
+		
+		look_at_target(global_position + charge_direction)
+		world_move_input = charge_direction
+		
+		if (on_arena_top and global_position.y < arena_center.global_position.y - target_distance_above_center) or ((not on_arena_top) and global_position.y > arena_center.global_position.y + target_distance_above_center):
+			on_arena_top = not on_arena_top
+			state = ATTACK
+			next_phase_health -= stage_health_size
+	#print(health)
+	
+	super(delta)
