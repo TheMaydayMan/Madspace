@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwetutblg2pmf"]
 
-[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_1nqka"]
+[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Materials/BlackTile.tres" id="1_1nqka"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_a8dko"]
 [ext_resource type="Material" uid="uid://oq1anhdryyr6" path="res://Prototype Textures/Materials/Proto-R1.tres" id="2_lcu2j"]
 [ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Scripts/Portals/Portal.gd" id="3_a8gno"]

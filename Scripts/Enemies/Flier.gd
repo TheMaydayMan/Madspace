@@ -5,6 +5,7 @@ extends Enemy
 
 func _physics_process(delta: float) -> void:
 	if not G.player: return
+	if not active: return
 	
 	var los_cast = get_line_of_sight_portal_cast()
 	if not los_cast.hit:

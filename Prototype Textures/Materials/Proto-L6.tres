@@ -1,7 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://clkucjje4bxd1"]
 
-[ext_resource type="Texture2D" uid="uid://rhq2qi8qyhyc" path="res://Prototype Textures/Light/texture_06.png" id="1_ssd2y"]
+[ext_resource type="Texture2D" uid="uid://dlq4x1wtbqc2i" path="res://Textures/Door.png" id="1_ssd2y"]
 
 [resource]
 albedo_texture = ExtResource("1_ssd2y")
+uv1_scale = Vector3(0.5, 0.333, 1)
+uv1_offset = Vector3(0.5, 0.75, 0)
 uv1_triplanar = true

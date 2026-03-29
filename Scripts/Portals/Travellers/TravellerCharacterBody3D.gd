@@ -167,7 +167,7 @@ func boost(amt: Vector3) -> void:
 
 func knockback(amt: Vector3) -> void:
 	velocity += amt * (1-knockback_resistance)
-	_tracked_knockback += amt
+	_tracked_knockback += amt * (1-knockback_resistance)
 
 signal died
 

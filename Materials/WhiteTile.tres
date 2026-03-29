@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://br0i5pfmxpldb"]
+
+[ext_resource type="Texture2D" uid="uid://bcxnoqf6yo4bp" path="res://Textures/WallTile-White.png" id="1_paaf1"]
+
+[resource]
+albedo_texture = ExtResource("1_paaf1")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true

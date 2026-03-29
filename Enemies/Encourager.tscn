@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_wva0i"]
 [ext_resource type="ArrayMesh" uid="uid://cxylfy40mg7t5" path="res://Enemies/Models/Encourager.obj" id="2_y3swm"]
 [ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/Robots/robot-hurt-1.wav" id="3_ip3ig"]
+[ext_resource type="AudioStream" uid="uid://dqrbw2yoat46m" path="res://Audio/Encounter/spawn.wav" id="3_uxryr"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="3_y3swm"]
 [ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/Robots/robot-hurt-2.wav" id="4_7m8o7"]
 [ext_resource type="Texture2D" uid="uid://c3ybbd14mpcs" path="res://Enemies/Models/Encourager.png" id="4_wva0i"]
@@ -18,6 +19,15 @@
 [ext_resource type="AudioStream" uid="uid://om4rrh6uf57y" path="res://Audio/Robots/robot-hurt-9.wav" id="11_7lsfn"]
 [ext_resource type="AudioStream" uid="uid://c62agjcg1nhgg" path="res://Audio/Robots/robot-hurt-10.wav" id="12_8u1th"]
 [ext_resource type="AudioStream" uid="uid://bl4ast6gva5j1" path="res://Audio/Robots/robot-death.wav" id="13_ip3ig"]
+[ext_resource type="Shader" uid="uid://tt7gox8alowr" path="res://Portals/Shaders/SlicedSurface.gdshader" id="15_44b58"]
+[ext_resource type="Shader" uid="uid://c3yim83fi86xq" path="res://Portals/Shaders/SlicedHole.gdshader" id="17_uxryr"]
+[ext_resource type="ArrayMesh" uid="uid://s57ri5vwmt10" path="res://Enemies/Models/EncouragerArms.obj" id="19_7m8o7"]
+
+[sub_resource type="Resource" id="Resource_dcon2"]
+script = ExtResource("2_wva0i")
+start = Array[AudioStream]([ExtResource("3_uxryr")])
+start_db = -3.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="Resource" id="Resource_lj54a"]
 script = ExtResource("2_wva0i")
@@ -33,9 +43,9 @@ pitch_min = 0.9
 pitch_max = 1.1
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lj54a"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dcon2"]
 render_priority = 0
-shader = ExtResource("2_dpwkj")
+shader = ExtResource("15_44b58")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/texture_albedo = ExtResource("4_wva0i")
 shader_parameter/albedo_texture_size = Vector2i(1, 1)
@@ -49,14 +59,35 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lj54a"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_dcon2")
+shader = ExtResource("17_uxryr")
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_asirl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lk2in"]
+render_priority = 0
+shader = ExtResource("2_dpwkj")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [node name="Encourager" type="CharacterBody3D" unique_id=1799984284 node_paths=PackedStringArray("hand", "head")]
 collision_layer = 4
-collision_mask = 143
+collision_mask = 2191
 floor_max_angle = 1.0471976
 script = ExtResource("1_y3swm")
 hand = NodePath("Head/Hand")
+spawn_sound = SubResource("Resource_dcon2")
 acceleration = 2.0
 friction = 3.0
 head = NodePath("Head")
@@ -75,20 +106,26 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_asirl")
 
 [node name="Head" type="Node3D" parent="." unique_id=2033365018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2243098, 0)
 
 [node name="Hand" type="Node3D" parent="Head" unique_id=1540379397 node_paths=PackedStringArray("attacker")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, -0.25, -0.5)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, -0.5)
 script = ExtResource("3_y3swm")
 attacker = NodePath("../..")
 
 [node name="Zapper" parent="Head/Hand" unique_id=1274327908 instance=ExtResource("6_y3swm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.571979e-08, 0, -0.3758734)
 melee_hits_player = false
+
+[node name="Arms" type="MeshInstance3D" parent="Head" unique_id=1720077619]
+transform = Transform3D(-4.371139e-08, 0, 0.9999999, 0, 0.9999999, 0, -1, 0, -4.3711385e-08, 0, -0.20817423, 0)
+mesh = ExtResource("19_7m8o7")
+surface_material_override/0 = SubResource("ShaderMaterial_lk2in")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1607990751]
 target_desired_distance = 2.0
 avoidance_enabled = true
 height = 2.0
 radius = 1.0
-neighbor_distance = 5.0
+neighbor_distance = 3.0
 max_speed = 5.0

@@ -37,6 +37,8 @@ enum {walking, crouching, sliding, dead}
 var movement_state = walking
 var sprinting = true
 
+var available_heals = 0
+
 func _ready():
 	G.player = self
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -79,6 +81,14 @@ func rotate_camera(amount: Vector2) -> void:
 	pitch -= amount.y * sensitivity
 
 func _physics_process(delta):
+	if available_heals > 3:
+		available_heals = 3
+	
+	if Input.is_action_just_pressed("heal"):
+		if available_heals > 0:
+			available_heals -= 1
+			health = 100
+	
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if Input.is_action_just_pressed("sprint"): sprinting = not sprinting
 	

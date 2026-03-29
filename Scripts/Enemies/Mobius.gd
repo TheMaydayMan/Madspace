@@ -1,4 +1,7 @@
 extends Enemy
+class_name Mobius
+
+signal phase_over
 
 @export var fly_speed: float = 5.0
 @export var charge_speed: float = 15.0
@@ -14,6 +17,9 @@ var on_arena_top = true
 var charge_direction = Vector3.ZERO
 var state = ATTACK
 var just_found_player = true
+
+func _process(delta: float) -> void:
+	get_node("MeshInstance3D").rotation.y += delta * 2
 
 func _physics_process(delta: float) -> void:
 	if not G.player: return
@@ -41,8 +47,11 @@ func _physics_process(delta: float) -> void:
 		hand.ranged_attack(los_cast.detransformed_position, func(): return get_line_of_sight_portal_cast().detransformed_position)
 		
 		if health <= next_phase_health:
+			phase_over.emit()
 			state = CHARGE
 			charge_direction = global_position.direction_to(los_cast.detransformed_position)
+			if charge_direction.y > 0 == on_arena_top:
+				charge_direction.y = -1 if on_arena_top else 1
 	elif state == CHARGE:
 		move_speed = charge_speed
 		control_multiplier = charge_control

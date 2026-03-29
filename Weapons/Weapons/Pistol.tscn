@@ -12,7 +12,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0
 shader = ExtResource("1_hs5n2")
-shader_parameter/albedo = Color(0.49803922, 0.49803922, 0.49803922, 1)
+shader_parameter/albedo = Color(0.25, 0.25, 0.25, 1)
 shader_parameter/albedo_texture_size = Vector2i(1, 1)
 shader_parameter/point_size = 1.0
 shader_parameter/roughness = 1.0
@@ -41,23 +41,7 @@ over = Array[AudioStream]([ExtResource("5_g74cu")])
 loop_silently = true
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c68q"]
-render_priority = 0
-shader = ExtResource("1_hs5n2")
-shader_parameter/albedo = Color(0.49803922, 0.49803922, 0.49803922, 1)
-shader_parameter/albedo_texture_size = Vector2i(1, 1)
-shader_parameter/point_size = 1.0
-shader_parameter/roughness = 1.0
-shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-
 [sub_resource type="BoxMesh" id="BoxMesh_1e1q2"]
-material = SubResource("ShaderMaterial_1c68q")
 size = Vector3(0.1, 0.1, 0.3)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fbxb3"]
@@ -228,6 +212,7 @@ melee_hits_enemies = true
 
 [node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
+material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = SubResource("BoxMesh_1e1q2")
 
 [node name="Muzzle" type="Node3D" parent="Barrel" unique_id=1853916876]

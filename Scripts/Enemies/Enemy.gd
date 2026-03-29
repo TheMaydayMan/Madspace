@@ -2,12 +2,50 @@ extends TravellerCharacterBody3D
 class_name Enemy
 
 @export var hand: Hand ## The enemy's hand node.
+@export var height: float = 2.0
+@export var start_height: float = 0.0
+@export var spawn_sound: AudioEvent
 
-@onready var nav_agent: NavigationAgent3D = get_node("NavigationAgent3D")
+var nav_agent: NavigationAgent3D
+
+var portal_scan_range: float
+
+const SPAWN_TIME = 0.3
+var spawn_timer = SPAWN_TIME
+var active = false
 
 func _ready() -> void:
-	if nav_agent: nav_agent.velocity_computed.connect(_on_navigation_agent_velocity_computed)
 	super()
+	if has_node("NavigationAgent3D"):
+		nav_agent = get_node("NavigationAgent3D")
+		nav_agent.velocity_computed.connect(_on_navigation_agent_velocity_computed)
+	set_spawn_animation()
+	audio_player.play_event(spawn_sound)
+
+func _process(delta: float) -> void:
+	if not active:
+		duties.slicing_being_overidden = true
+		set_spawn_animation()
+		
+		spawn_timer -= delta
+		if spawn_timer <= 0:
+			for c in find_children("*"):
+				if c is MeshInstance3D:
+					c.set_instance_shader_parameter("albedo_override", Color(1, 1, 1, 1))
+					c.set_instance_shader_parameter("hole_color", Color(1, 1, 1, 0))
+			
+			duties.slicing_being_overidden = false
+			active = true
+
+func set_spawn_animation() -> void:
+	for c in find_children("*"):
+		if c is MeshInstance3D:
+			c.set_instance_shader_parameter("slice_active", true)
+			c.set_instance_shader_parameter("slice_point", to_global(Vector3(0, remap(spawn_timer, 0, SPAWN_TIME, height, start_height), 0)))
+			c.set_instance_shader_parameter("slice_normal", Vector3.DOWN)
+			var n = remap(spawn_timer, 0, SPAWN_TIME, 1, 0)
+			c.set_instance_shader_parameter("albedo_override", Color(n, 1, 1))
+			c.set_instance_shader_parameter("hole_color", Color(n, 1, 1))
 
 # The next path position, which if targeting the end of a link will be the start of that link.
 func get_nav_target() -> Vector3:
@@ -34,7 +72,7 @@ func get_line_of_sight_portal_cast() -> Dictionary:
 	var origin = head.global_position
 	var player_head_pos = G.player.head.global_position
 	
-	var portals = get_portals_in_radius(global_position, 32)
+	var portals = get_portals_in_radius(global_position, portal_scan_range)
 	var closest_cast: Dictionary = {"hit": false}
 	portals.append(null)
 	for portal in portals:

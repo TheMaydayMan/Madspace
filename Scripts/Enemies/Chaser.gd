@@ -7,6 +7,7 @@ var state = CHASE
 
 func _physics_process(delta: float) -> void:
 	if not G.player: return
+	if not active: return
 	
 	move_speed = speed
 	

@@ -13,6 +13,8 @@ var attacker: TravellerCharacterBody3D
 @export var cooldown: float = 0.0
 @export var audio: AudioEvent
 
+var _cooldown_timer: float = 0.0
+
 var audio_player
 
 func _ready() -> void:
@@ -32,8 +34,8 @@ var already_hit = []
 func _physics_process(delta: float) -> void:
 	if not enabled: already_hit = []
 	if do_cooldown:
-		cooldown -= delta
-		if cooldown <= 0.0:
+		_cooldown_timer -= delta
+		if _cooldown_timer <= 0.0:
 			enabled = true
 	super(delta)
 
@@ -56,9 +58,19 @@ func sweep_hit(node: Node) -> void:
 			kb_dir = velocity.normalized()
 		node.damage(damage, kb_dir * knockback)
 	
+	if has_node("Spawnpoint") and node is PlayerController:
+		node.global_transform = get_node("Spawnpoint").global_transform
+		node.velocity = Vector3.ZERO
+		node._tracked_knockback = Vector3.ZERO
+		node._tracked_boost = Vector3.ZERO
+	
+	if node is PlayerController:
+		print(name, get_parent().name, get_parent().get_parent().name)
+	
 	if not persistent:
 		audio_player.stop_event(audio)
 		audio_player.reparent(get_tree().current_scene)
 		queue_free()
 	if do_cooldown:
+		_cooldown_timer = cooldown
 		enabled = false

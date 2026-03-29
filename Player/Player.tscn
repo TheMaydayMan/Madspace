@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Scripts/Player/HUD.gd" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="4_cxr5p"]
 [ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Weapons/Pistol.tscn" id="4_e80uo"]
+[ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="5_vlldt"]
 
 [sub_resource type="Environment" id="Environment_e80uo"]
 background_mode = 2
@@ -36,8 +37,21 @@ material = SubResource("ShaderMaterial_5v51a")
 radius = 0.495
 height = 1.99
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlldt"]
+bg_color = Color(0, 0, 0, 0.5882353)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vlldt"]
+font_size = 72
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1rgi"]
+bg_color = Color(0, 0, 0, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j23h2"]
+bg_color = Color(0, 1, 0, 0.78431374)
+
 [sub_resource type="LabelSettings" id="LabelSettings_s1rgi"]
 font_size = 72
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vlldt"]
 render_priority = 0
@@ -377,7 +391,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=111654560]
 fov = 100.0
 
-[node name="HUD" type="Control" parent="Head/Camera3D" unique_id=1129342542 node_paths=PackedStringArray("ammo_label", "health_label")]
+[node name="HUD" type="Control" parent="Head/Camera3D" unique_id=1129342542 node_paths=PackedStringArray("ammo_label", "health_bar", "health_label", "healing_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -386,8 +400,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_vlldt")
-ammo_label = NodePath("AmmoLabel")
-health_label = NodePath("HealthLabel")
+ammo_label = NodePath("Panel/AmmoLabel")
+health_bar = NodePath("ProgressBar")
+health_label = NodePath("ProgressBar/HealthLabel")
+healing_label = NodePath("ProgressBar/HealingLabel")
 
 [node name="Recticle" type="TextureRect" parent="Head/Camera3D/HUD" unique_id=861494878]
 modulate = Color(1, 1, 1, 0.49803922)
@@ -407,33 +423,129 @@ mouse_filter = 2
 texture = ExtResource("3_8g4oa")
 expand_mode = 1
 
-[node name="AmmoLabel" type="Label" parent="Head/Camera3D/HUD" unique_id=732232119]
+[node name="Panel" type="Panel" parent="Head/Camera3D/HUD" unique_id=1323594150]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -340.0
-offset_top = -135.0
+offset_left = -275.0
+offset_top = -102.0
+offset_right = -25.0
+offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "12/12"
-label_settings = SubResource("LabelSettings_s1rgi")
-horizontal_alignment = 2
-vertical_alignment = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlldt")
 
-[node name="HealthLabel" type="Label" parent="Head/Camera3D/HUD" unique_id=875690426]
+[node name="AmmoLabel" type="Label" parent="Head/Camera3D/HUD/Panel" unique_id=732232119]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -8.5
+offset_right = -7.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_vlldt")
+text = "12/12"
+label_settings = SubResource("LabelSettings_vlldt")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextPrompt" type="RichTextLabel" parent="Head/Camera3D/HUD/Panel" unique_id=930136164]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 130.0
+offset_top = -91.0
+offset_right = -7.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=40][color=white][R]"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Head/Camera3D/HUD" unique_id=106784821]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -135.0
-offset_right = 340.0
+offset_left = 25.0
+offset_top = -102.0
+offset_right = 610.0
+offset_bottom = -25.0
 grow_vertical = 0
-text = "100 HP"
+theme_override_styles/background = SubResource("StyleBoxFlat_s1rgi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j23h2")
+value = 74.92
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Head/Camera3D/HUD/ProgressBar" unique_id=875690426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -8.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_vlldt")
+text = "69"
 label_settings = SubResource("LabelSettings_s1rgi")
-vertical_alignment = 2
+vertical_alignment = 1
+
+[node name="HealingLabel" type="RichTextLabel" parent="Head/Camera3D/HUD/ProgressBar" unique_id=1282702852]
+modulate = Color(1, 1, 1, 0.78431374)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -94.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=72][color=green]☩[color=green]☩[color=black]☩"
+vertical_alignment = 1
+
+[node name="TextPrompt" type="RichTextLabel" parent="Head/Camera3D/HUD/ProgressBar" unique_id=1470190992]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 199.0
+offset_top = -91.0
+offset_right = -9.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=40][color=white][F]"
+vertical_alignment = 1
 
 [node name="Hand" type="Node3D" parent="Head" unique_id=912634961 node_paths=PackedStringArray("attacker")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.5, -0.25, -0.375)

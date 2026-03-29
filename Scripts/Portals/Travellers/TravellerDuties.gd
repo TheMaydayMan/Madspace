@@ -18,7 +18,7 @@ func _ready() -> void:
 	
 	for c in get_parent().find_children("*"):
 		if c is Node3D and not c.has_meta("ghost"):
-			node_transformations[c] = []
+			node_transformations[c] = {}  # Dictionary: Portal -> bool (keyed by portal identity, not transform value)
 	
 	var before := ProcessBookend.new()
 	before.process_priority = -9999
@@ -35,6 +35,11 @@ func _ready() -> void:
 	add_child(after)
 
 var portals_inside = []
+# node_transformations: Dictionary[Node3D, Dictionary[Portal, bool]]
+# Keyed by portal node identity rather than Transform3D value.
+# This avoids the float-equality bug where get_exit_transformation() recomputes
+# slightly different matrices each frame, causing find() to always return -1
+# and the old Array to grow unboundedly.
 var node_transformations = {}
 
 func deteleport_subnodes(_delta: float) -> void:
@@ -42,8 +47,12 @@ func deteleport_subnodes(_delta: float) -> void:
 	if not send_portal_events_this_frame: return
 	
 	for c in node_transformations.keys():
-		for i in range(len(node_transformations[c]), 0, -1):
-			set_transform_without_changing_children(c, node_transformations[c][i-1].inverse() * c.global_transform)
+		if not is_instance_valid(c): continue
+		# Unapply in reverse order
+		var active_portals = node_transformations[c].keys()
+		for i in range(active_portals.size() - 1, -1, -1):
+			var exit_t = active_portals[i].get_exit_transformation()
+			set_transform_without_changing_children(c, exit_t.inverse() * c.global_transform)
 
 func portal_duties() -> void:
 	var last_position = _shape_sweep._last_position
@@ -67,65 +76,66 @@ func portal_duties() -> void:
 			to_remove.append(p)
 	
 	for r in to_remove:
+		# Remove this portal from every node's active-portal dict
 		for c in node_transformations.keys():
-			var f = node_transformations[c].find(r.get_exit_transformation())
-			if f != -1: node_transformations[c].remove_at(f)
+			node_transformations[c].erase(r)
 		if send_portal_events_this_frame: r.remove_traveller(get_parent())
 		portals_inside.remove_at(portals_inside.find(r))
+
+var slicing_being_overidden = false
 
 func teleport_subnodes(_delta: float) -> void:
 	if not send_portal_events_this_frame: return
 	
 	for portal: Portal in portals_inside:
 		for c in node_transformations.keys():
-			var f = node_transformations[c].find(portal.get_exit_transformation())
+			if not is_instance_valid(c): continue
 			if portal.on_opposite_sides(c.global_position, get_parent().global_position):
-				if f == -1:
-					node_transformations[c].append(portal.get_exit_transformation())
+				# Mark this portal as active for this node (idempotent — no float comparison)
+				node_transformations[c][portal] = true
 			else:
-				if f != -1:
-					node_transformations[c].remove_at(f)
+				node_transformations[c].erase(portal)
 	
 	for c in node_transformations.keys():
-		for t in node_transformations[c]:
-			set_transform_without_changing_children(c, t * c.global_transform)
+		if not is_instance_valid(c): continue
+		for portal in node_transformations[c]:
+			set_transform_without_changing_children(c, portal.get_exit_transformation() * c.global_transform)
 	
-	
-	for c in node_transformations.keys(): if is_instance_valid(c): if c is MeshInstance3D:
-		if len(portals_inside) == 0:
-			c.set_instance_shader_parameter("slice_active", false)
-			for child in c.get_children():
-				if child is MeshInstance3D:
-					if child.has_meta("ghost"):
-						child.queue_free()
-		else:
-			var ghost = null
-			for child in c.get_children():
-				if child is MeshInstance3D:
-					if child.has_meta("ghost"):
-						ghost = child
-						break
-			
-			if not ghost:
-				ghost = MeshInstance3D.new()
+	for c in node_transformations.keys():
+		if not is_instance_valid(c): continue
+		if c is MeshInstance3D:
+			if len(portals_inside) == 0:
+				if not slicing_being_overidden: c.set_instance_shader_parameter("slice_active", false)
+				for child in c.get_children():
+					if child is MeshInstance3D:
+						if child.has_meta("ghost"):
+							child.queue_free()
+			else:
+				var ghost = null
+				for child in c.get_children():
+					if child is MeshInstance3D:
+						if child.has_meta("ghost"):
+							ghost = child
+							break
 				
-				ghost.mesh = c.mesh
-				for i in c.get_surface_override_material_count():
-					ghost.set_surface_override_material(i, c.get_surface_override_material(i))
-				ghost.material_override = c.material_override
+				if not ghost:
+					ghost = MeshInstance3D.new()
+					
+					ghost.mesh = c.mesh
+					for i in c.get_surface_override_material_count():
+						ghost.set_surface_override_material(i, c.get_surface_override_material(i))
+					ghost.material_override = c.material_override
+					
+					ghost.set_meta("ghost", true)
+					c.add_child(ghost)
 				
-				ghost.set_meta("ghost", true)
-				c.add_child(ghost)
-			
-			var f = node_transformations[c].has(portals_inside[0].get_exit_transformation())
-			var p = portals_inside[0].linked_portal if f else portals_inside[0]
-			
-			ghost.global_transform = p.to_exit_transform(c.global_transform)
-			update_slicing_for_mesh(c, p, 1)
-			update_slicing_for_mesh(ghost, p.linked_portal, -1)
-			
-			#c.set_instance_shader_parameter("albedo_override", Color.RED if f else Color.GREEN)
-			#ghost.set_instance_shader_parameter("albedo_override", Color.RED if (not f) else Color.GREEN)
+				var f = node_transformations[c].has(portals_inside[0])
+				var p = portals_inside[0].linked_portal if f else portals_inside[0]
+				
+				ghost.global_transform = p.to_exit_transform(c.global_transform)
+				if not slicing_being_overidden:
+					update_slicing_for_mesh(c, p, 1)
+					update_slicing_for_mesh(ghost, p.linked_portal, -1)
 
 func update_slicing_for_mesh(mesh: MeshInstance3D, portal: Portal, invert: int = 1) -> void:
 	var offset_from_portal = mesh.global_position - portal.global_position
@@ -136,9 +146,12 @@ func update_slicing_for_mesh(mesh: MeshInstance3D, portal: Portal, invert: int =
 
 func set_transform_without_changing_children(node: Node3D, t: Transform3D) -> void:
 	var saved := {}
+	var visited := {}
 	var queue := node.get_children()
 	while queue.size() > 0:
 		var next = queue.pop_front()
+		if next in visited: continue
+		visited[next] = true
 		if next is Node3D:
 			saved[next] = next.global_transform
 			queue.append_array(next.get_children())
@@ -148,15 +161,15 @@ func set_transform_without_changing_children(node: Node3D, t: Transform3D) -> vo
 
 func subnode_nominal_to_real(node: Node3D) -> Transform3D:
 	var real_transform = Transform3D.IDENTITY
-	for t in node_transformations[node]:
-		real_transform = t * real_transform
+	for portal in node_transformations[node]:
+		real_transform = portal.get_exit_transformation() * real_transform
 	return real_transform
 
 func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
 	portals_inside.erase(from)
+	# Remove the exited portal from every node's active-portal dict
 	for c in node_transformations.keys():
-		var f = node_transformations[c].find(from.get_exit_transformation())
-		if f != -1: node_transformations[c].remove_at(f)
+		node_transformations[c].erase(from)
 	
 	if to not in portals_inside:
 		portals_inside.append(to)

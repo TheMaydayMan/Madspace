@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4s66c1lo4rml" path="res://Scripts/Enemies/Skirmisher.gd" id="1_d5crc"]
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_oo0kd"]
+[ext_resource type="AudioStream" uid="uid://dqrbw2yoat46m" path="res://Audio/Encounter/spawn.wav" id="3_oo0kd"]
 [ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/Robots/robot-hurt-1.wav" id="3_yqiet"]
 [ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/Robots/robot-hurt-2.wav" id="4_xumbo"]
 [ext_resource type="AudioStream" uid="uid://ky0niydjrh3m" path="res://Audio/Robots/robot-hurt-3.wav" id="5_o3etx"]
@@ -18,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://cxyr8od47vchf" path="res://Enemies/Models/Enforcer.png" id="16_oo0kd"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="17_x8m7a"]
 [ext_resource type="PackedScene" uid="uid://ceseancspj5k3" path="res://Weapons/Weapons/FaceOrb.tscn" id="18_pdipi"]
+
+[sub_resource type="Resource" id="Resource_dcon2"]
+script = ExtResource("2_oo0kd")
+start = Array[AudioStream]([ExtResource("3_oo0kd")])
+start_db = -3.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="Resource" id="Resource_pdipi"]
 script = ExtResource("2_oo0kd")
@@ -55,11 +62,15 @@ height = 2.5
 
 [node name="Enforcer" type="CharacterBody3D" unique_id=1799984284 node_paths=PackedStringArray("hand", "head")]
 collision_layer = 4
-collision_mask = 255
+collision_mask = 2303
 floor_max_angle = 1.0471976
 script = ExtResource("1_d5crc")
 retreat_distance = 5.0
+retreat_time = 0.0
+retreat_variance = 0.0
 hand = NodePath("Hand")
+height = 2.5
+spawn_sound = SubResource("Resource_dcon2")
 head = NodePath("Head")
 max_health = 20.0
 hurt_audio = SubResource("Resource_pdipi")
@@ -91,5 +102,3 @@ height = 2.0
 radius = 1.0
 neighbor_distance = 5.0
 max_speed = 5.0
-
-[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_velocity_computed"]

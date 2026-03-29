@@ -1,6 +1,11 @@
 extends Node
 class_name EncounterWave
 
+@warning_ignore("unused_signal")
+signal next_wave_triggered
+@warning_ignore("unused_signal")
+signal encounter_over_triggered
+
 @export var wait_for_music_loop: bool = false
 @export var delay_before_start: float = 0.0
 @export var spawn_delay: float = 0.1

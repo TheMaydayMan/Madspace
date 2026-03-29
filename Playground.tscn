@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgp2exm5a87vj"]
 
-[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Prototype Textures/Materials/Proto-D1.tres" id="1_d17em"]
+[ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Materials/BlackTile.tres" id="1_d17em"]
 [ext_resource type="PackedScene" uid="uid://y4w1a7fsqjh4" path="res://Player/Player.tscn" id="2_1cwr0"]
 [ext_resource type="Script" uid="uid://bji4khwdhq0q3" path="res://Scripts/Portals/Travellers/TravellerRigidBody3D.gd" id="2_5ejyp"]
 [ext_resource type="Material" uid="uid://oq1anhdryyr6" path="res://Prototype Textures/Materials/Proto-R1.tres" id="3_1cwr0"]

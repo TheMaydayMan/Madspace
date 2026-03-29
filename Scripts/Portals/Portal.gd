@@ -23,7 +23,7 @@ func _ready() -> void:
 	
 	assert(player_camera != null, "Portal %s could not find a player_camera" % name)
 	assert(linked_portal != null, "Portal %s needs a linked_portal" % name)
-	if navigation_region == null: push_warning("Portal %s needs a reference to the navigation region to work for pathfinding" % name)
+	#if navigation_region == null: push_warning("Portal %s needs a reference to the navigation region to work for pathfinding" % name)
 	
 	collider = get_children().filter(func(c): return c is CollisionShape3D).front()
 	assert(collider != null, "Portal %s needs a CollisionShape3D child" % name)

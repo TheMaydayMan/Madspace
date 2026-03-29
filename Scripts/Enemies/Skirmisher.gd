@@ -17,6 +17,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not G.player: return
+	if not active: return
 	if NavigationServer3D.map_get_iteration_id(get_world_3d().get_navigation_map()) == 0: return
 	
 	if state == RETREAT:

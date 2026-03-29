@@ -50,9 +50,21 @@ func update_sweep() -> void:
 			params.exclude.append(hit.rid)
 		origin = origin + (target - origin) * fractions[1]
 
+	#_debug_draw(_last_position, global_position)
 	_last_position = global_position
 
 func _register_hit(collider) -> void:
 	if collider not in collisions:
 		collisions.append(collider)
 		collision.emit(collider)
+
+
+func _debug_draw(from: Vector3, to: Vector3) -> void:
+	var hit := collisions.size() > 0
+	DebugDraw3D.draw_line(from, to, Color.RED if hit else Color.GREEN)
+	DebugDraw3D.draw_sphere(from, 0.05, Color.WHITE)
+	DebugDraw3D.draw_sphere(to,   0.05, Color.CYAN)
+	for collider in collisions:
+		if collider is Node3D:
+			DebugDraw3D.draw_sphere(collider.global_position, 0.12, Color.YELLOW)
+			DebugDraw3D.draw_line(to, collider.global_position, Color.YELLOW)

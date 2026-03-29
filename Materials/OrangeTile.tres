@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bfw0byj0ryk8q"]
+
+[ext_resource type="Texture2D" uid="uid://b0hbwxutauyd2" path="res://Textures/WallTile-Orange.png" id="1_ghbsi"]
+
+[resource]
+albedo_texture = ExtResource("1_ghbsi")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
