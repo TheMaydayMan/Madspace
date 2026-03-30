@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://443epa68holr"
-path.s3tc="res://.godot/imported/WallTile-Blue.png-6732fe23995ee3fc06b0aba4cb3897b5.s3tc.ctex"
+uid="uid://bon5fqtjym2wa"
+path.s3tc="res://.godot/imported/WallTile-Purple.png-921fd5e5116662ea12fe0a75d91e821a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/WallTile-Blue.png"
-dest_files=["res://.godot/imported/WallTile-Blue.png-6732fe23995ee3fc06b0aba4cb3897b5.s3tc.ctex"]
+source_file="res://Textures/Walls/WallTile-Purple.png"
+dest_files=["res://.godot/imported/WallTile-Purple.png-921fd5e5116662ea12fe0a75d91e821a.s3tc.ctex"]
 
 [params]
 

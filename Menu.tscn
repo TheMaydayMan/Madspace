@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dyn6xh0kprl3b"]
+
+[ext_resource type="Script" uid="uid://dhbo4u20ebc8i" path="res://Menu.gd" id="1_1igrg"]
+[ext_resource type="Material" uid="uid://br0i5pfmxpldb" path="res://Materials/WhiteTile.tres" id="1_ylpcl"]
+[ext_resource type="Script" uid="uid://dbg4qr8hmxvky" path="res://Scripts/Encounters/Door.gd" id="2_5p1lm"]
+[ext_resource type="Texture2D" uid="uid://qgsxxbgxdr8h" path="res://Materials/sand.jpg" id="2_cx167"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_1igrg"]
+[ext_resource type="Texture2D" uid="uid://qcwy204f2r1b" path="res://Textures/madspacelogo-cropped-transparent.png" id="3_dolsu"]
+[ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="4_cx167"]
+[ext_resource type="AudioStream" uid="uid://blxb0t606igcq" path="res://Audio/Encounter/door-open.wav" id="4_v0s1l"]
+[ext_resource type="AudioStream" uid="uid://wsf7yqcl013d" path="res://Audio/Encounter/door-close.wav" id="5_5qkn8"]
+[ext_resource type="Material" uid="uid://d33y6ipgicqwx" path="res://Materials/Door.tres" id="6_xucoo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n4eug"]
+
+[sub_resource type="Sky" id="Sky_dlksc"]
+sky_material = SubResource("ProceduralSkyMaterial_n4eug")
+
+[sub_resource type="Environment" id="Environment_hcwhg"]
+background_mode = 2
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_dlksc")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.50115454, 0.6129732, 0.70103216, 1)
+fog_density = 0.003
+
+[sub_resource type="Resource" id="Resource_ktlje"]
+script = ExtResource("3_1igrg")
+start = Array[AudioStream]([ExtResource("4_v0s1l")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_mnkgh"]
+script = ExtResource("3_1igrg")
+start = Array[AudioStream]([ExtResource("5_5qkn8")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="BoxMesh" id="BoxMesh_elwp8"]
+material = ExtResource("6_xucoo")
+size = Vector3(2, 1.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h06ok"]
+size = Vector3(2, 1.5, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5p1lm"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1igrg"]
+albedo_texture = ExtResource("2_cx167")
+uv1_world_triplanar = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_dolsu"]
+font = ExtResource("4_cx167")
+font_size = 64
+
+[node name="Menu" type="Node3D" unique_id=1588506018]
+script = ExtResource("1_1igrg")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=351138369]
+environment = SubResource("Environment_hcwhg")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=932388585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+size = Vector3(32, 32, 32)
+material = ExtResource("1_ylpcl")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=834849763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 6)
+operation = 2
+size = Vector3(2, 3, 20)
+material = ExtResource("1_ylpcl")
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=787183167 node_paths=PackedStringArray("top_mesh", "top_collider", "bottom_mesh", "bottom_collider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.5, 15.5)
+collision_layer = 32768
+script = ExtResource("2_5p1lm")
+top_mesh = NodePath("TopMesh")
+top_collider = NodePath("TopShape")
+bottom_mesh = NodePath("BottomMesh")
+bottom_collider = NodePath("BottomShape")
+open_audio = SubResource("Resource_ktlje")
+close_audio = SubResource("Resource_mnkgh")
+
+[node name="TopMesh" type="MeshInstance3D" parent="Door" unique_id=1915106275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_elwp8")
+
+[node name="TopShape" type="CollisionShape3D" parent="Door" unique_id=2050706324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_h06ok")
+
+[node name="BottomMesh" type="MeshInstance3D" parent="Door" unique_id=1238192710]
+transform = Transform3D(-1, 8.742278e-08, 8.742278e-08, -8.742278e-08, -1, 3.821371e-15, 8.742278e-08, -3.821371e-15, 1, 0, -0.75, 0)
+mesh = SubResource("BoxMesh_elwp8")
+
+[node name="BottomShape" type="CollisionShape3D" parent="Door" unique_id=841709051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+shape = SubResource("BoxShape3D_h06ok")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Door" unique_id=1064464864]
+radius = 2.0
+use_3d_avoidance = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=600866692]
+mesh = SubResource("PlaneMesh_5p1lm")
+surface_material_override/0 = SubResource("StandardMaterial3D_1igrg")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=836156949]
+transform = Transform3D(0.96771115, 0.0030987272, -0.2520429, 1.3212713e-09, 0.9999245, 0.012293521, 0.25206193, -0.011896578, 0.967638, -33.281723, 17.72199, 38.7391)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=482207398]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=111504733]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=2096287933]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 49.0
+offset_right = 762.628
+offset_bottom = 219.0
+texture = ExtResource("3_dolsu")
+expand_mode = 1
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Control" unique_id=1075517310]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 232.0
+offset_right = 489.0
+offset_bottom = 314.0
+theme_override_fonts/font = ExtResource("4_cx167")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/StartButton" unique_id=172907299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+label_settings = SubResource("LabelSettings_dolsu")
+vertical_alignment = 1
+
+[node name="TutorialButton" type="Button" parent="CanvasLayer/Control" unique_id=1569957236]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 332.0
+offset_right = 489.0
+offset_bottom = 414.0
+theme_override_fonts/font = ExtResource("4_cx167")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/TutorialButton" unique_id=394545713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tutorial"
+label_settings = SubResource("LabelSettings_dolsu")
+vertical_alignment = 1
+
+[node name="AchievementsButton" type="Button" parent="CanvasLayer/Control" unique_id=1378580188]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 432.0
+offset_right = 489.0
+offset_bottom = 514.0
+theme_override_fonts/font = ExtResource("4_cx167")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/AchievementsButton" unique_id=1711495472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Achievements"
+label_settings = SubResource("LabelSettings_dolsu")
+vertical_alignment = 1
+
+[node name="OptionsButton" type="Button" parent="CanvasLayer/Control" unique_id=510432551]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 532.0
+offset_right = 489.0
+offset_bottom = 614.0
+theme_override_fonts/font = ExtResource("4_cx167")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/OptionsButton" unique_id=472985724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Options"
+label_settings = SubResource("LabelSettings_dolsu")
+vertical_alignment = 1
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/Control" unique_id=1867004811]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 632.0
+offset_right = 489.0
+offset_bottom = 714.0
+theme_override_fonts/font = ExtResource("4_cx167")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/QuitButton" unique_id=602236700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+label_settings = SubResource("LabelSettings_dolsu")
+vertical_alignment = 1

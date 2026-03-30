@@ -80,6 +80,7 @@ func portal_duties() -> void:
 		for c in node_transformations.keys():
 			node_transformations[c].erase(r)
 		if send_portal_events_this_frame: r.remove_traveller(get_parent())
+		if portals_inside.find(r) == -1: push_warning("Would have corrupted at portal removal in Duties")
 		portals_inside.remove_at(portals_inside.find(r))
 
 var slicing_being_overidden = false
@@ -87,14 +88,19 @@ var slicing_being_overidden = false
 func teleport_subnodes(_delta: float) -> void:
 	if not send_portal_events_this_frame: return
 	
+	var invalid_cs = []
 	for portal: Portal in portals_inside:
 		for c in node_transformations.keys():
-			if not is_instance_valid(c): continue
+			if not is_instance_valid(c):
+				invalid_cs.append(c)
+				continue
 			if portal.on_opposite_sides(c.global_position, get_parent().global_position):
 				# Mark this portal as active for this node (idempotent — no float comparison)
 				node_transformations[c][portal] = true
 			else:
 				node_transformations[c].erase(portal)
+	for c in invalid_cs:
+		node_transformations.erase(c)
 	
 	for c in node_transformations.keys():
 		if not is_instance_valid(c): continue
@@ -160,12 +166,15 @@ func set_transform_without_changing_children(node: Node3D, t: Transform3D) -> vo
 		desc.global_transform = saved[desc]
 
 func subnode_nominal_to_real(node: Node3D) -> Transform3D:
+	if not node in node_transformations: return Transform3D.IDENTITY
 	var real_transform = Transform3D.IDENTITY
 	for portal in node_transformations[node]:
 		real_transform = portal.get_exit_transformation() * real_transform
 	return real_transform
 
 func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
+	print("tpd")
+	
 	portals_inside.erase(from)
 	# Remove the exited portal from every node's active-portal dict
 	for c in node_transformations.keys():
@@ -176,3 +185,14 @@ func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
 	
 	_shape_sweep._last_position = _shape_sweep.global_position
 	transformations.append(transformation) # for use by other classes, like changing knockback direction through portals
+	
+	# Also reset any nested travellers that were physically dragged with this teleport
+	for nested: TravellerDuties in get_parent().find_children("*", "TravellerDuties", true, false):
+		print(nested.name)
+		if nested == self: continue
+		print("isn't self")
+		if nested._shape_sweep:
+			nested._shape_sweep._last_position = nested._shape_sweep.global_position
+			print(nested._shape_sweep.global_position)
+			await get_tree().physics_frame
+			print(nested._shape_sweep.global_position)

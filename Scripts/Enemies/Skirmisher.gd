@@ -11,13 +11,16 @@ var state = RETREAT
 
 var retreat_timer
 
+var pathfinding_timer: float = 0.0
+const path_delay = 0.1
+
 func _ready() -> void:
 	super()
 	retreat_timer = randf_range(retreat_time - retreat_variance, retreat_time + retreat_variance)
 
 func _physics_process(delta: float) -> void:
 	if not G.player: return
-	if not active: return
+	if dead or not active: return
 	if NavigationServer3D.map_get_iteration_id(get_world_3d().get_navigation_map()) == 0: return
 	
 	if state == RETREAT:
@@ -29,8 +32,11 @@ func _physics_process(delta: float) -> void:
 		var target_pos = NavigationServer3D.map_get_closest_point(get_world_3d().get_navigation_map(), pos_away.position)
 		
 		# Go there
-		nav_agent.set_target_position(target_pos)
-		nav_agent.get_next_path_position()
+		pathfinding_timer -= delta
+		if pathfinding_timer <= 0:
+			pathfinding_timer = path_delay
+			nav_agent.set_target_position(target_pos)
+			nav_agent.get_next_path_position()
 		nav_agent.set_velocity(global_position.direction_to(get_nav_target()))
 		look_at_target(get_nav_target())
 		

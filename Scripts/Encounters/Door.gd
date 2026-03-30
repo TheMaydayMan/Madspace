@@ -10,7 +10,7 @@ class_name Door
 @export var open_audio: AudioEvent
 @export var close_audio: AudioEvent
 
-@onready var obstacle: NavigationObstacle3D = get_node("NavigationObstacle3D")
+@onready var obstacle: NavigationObstacle3D = get_node("NavigationObstacle3D") if has_node("NavigationObstacle3D") else null
 var audio_player: AudioPlayer
 
 @export var is_open = false
@@ -49,7 +49,7 @@ func _apply_open_instant() -> void:
 func open() -> void:
 	if is_open: return
 	is_open = true
-	obstacle.avoidance_enabled = false
+	if obstacle: obstacle.avoidance_enabled = false
 	audio_player.play_event(open_audio)
 	collision_layer = 0
 	top_collider.disabled = true
@@ -100,6 +100,6 @@ func close() -> void:
 	tween.chain().tween_callback(func():
 		top_collider.disabled = false
 		bottom_collider.disabled = false
-		obstacle.avoidance_enabled = true
+		if obstacle: obstacle.avoidance_enabled = true
 		collision_layer = old_collision_layer
 	)

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dljmv786ntciy"
-path.s3tc="res://.godot/imported/WallTile-Yellow.png-8b737aee43c3dd14ead320792bd452cd.s3tc.ctex"
+uid="uid://qgsxxbgxdr8h"
+path.s3tc="res://.godot/imported/sand.jpg-473613f64a10c1dd17459ecb6ab55090.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/WallTile-Yellow.png"
-dest_files=["res://.godot/imported/WallTile-Yellow.png-8b737aee43c3dd14ead320792bd452cd.s3tc.ctex"]
+source_file="res://Materials/sand.jpg"
+dest_files=["res://.godot/imported/sand.jpg-473613f64a10c1dd17459ecb6ab55090.s3tc.ctex"]
 
 [params]
 

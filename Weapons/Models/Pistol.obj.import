@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://4ay2xuub2t0n"
+path="res://.godot/imported/Pistol.obj-b87e8c2a5e7acc57c4d7041fb1bf4158.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Pistol.obj-b87e8c2a5e7acc57c4d7041fb1bf4158.mesh"]
+
+source_file="res://Weapons/Models/Pistol.obj"
+dest_files=["res://.godot/imported/Pistol.obj-b87e8c2a5e7acc57c4d7041fb1bf4158.mesh", "res://.godot/imported/Pistol.obj-b87e8c2a5e7acc57c4d7041fb1bf4158.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

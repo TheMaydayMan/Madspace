@@ -113,6 +113,11 @@ func end_encounter() -> void:
 
 	MusicPlayer.apply_tension(end_tension)
 
+	if is_boss_fight:
+		for w in waves:
+			for e in w.get_children(): if e is EnemySpawn:
+				if not e.enemy_dead: e.enemy.damage(10000, Vector3.ZERO)
+
 	get_tree().create_timer(end_door_delay).timeout.connect(func():
 		for door in open_on_end:
 			door.open()

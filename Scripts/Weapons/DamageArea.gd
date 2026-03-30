@@ -51,7 +51,6 @@ func sweep_hit(node: Node) -> void:
 		if knockback_direction != null:
 			if knockback_direction == Vector3.ZERO:
 				kb_dir = global_position.direction_to(node.global_position)
-				print("z")
 			else:
 				kb_dir = (global_basis * knockback_direction).normalized()
 		else:
@@ -63,9 +62,6 @@ func sweep_hit(node: Node) -> void:
 		node.velocity = Vector3.ZERO
 		node._tracked_knockback = Vector3.ZERO
 		node._tracked_boost = Vector3.ZERO
-	
-	if node is PlayerController:
-		print(name, get_parent().name, get_parent().get_parent().name)
 	
 	if not persistent:
 		audio_player.stop_event(audio)

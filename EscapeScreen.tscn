@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bvsgopmc2gsx5"]
+
+[ext_resource type="Script" uid="uid://bftuxc1p32lt2" path="res://EscapeScreen.gd" id="1_8nrbd"]
+[ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="2_wak4l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gc7dd"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3sdxw"]
+font = ExtResource("2_wak4l")
+font_size = 128
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ut8a4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y3nrj"]
+font = ExtResource("2_wak4l")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rh7n6"]
+font = ExtResource("2_wak4l")
+font_size = 48
+font_color = Color(0, 0, 0, 0.49803922)
+
+[node name="EscapeScreen" type="Control" unique_id=1741952663 node_paths=PackedStringArray("except_fade", "time_text", "dmg_text", "heal_text", "rate_text")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8nrbd")
+except_fade = [NodePath("Panel")]
+time_text = NodePath("Stats/TimeContainer/Time")
+dmg_text = NodePath("Stats/DamageContainer/Damage")
+heal_text = NodePath("Stats/HealContainer/Heals")
+rate_text = NodePath("Stats/RatingContainer/Rating")
+
+[node name="Panel" type="Panel" parent="." unique_id=107776052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gc7dd")
+
+[node name="Label" type="Label" parent="." unique_id=1600408465]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -338.5
+offset_top = -352.0
+offset_right = 338.5
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Escaped"
+label_settings = SubResource("LabelSettings_3sdxw")
+
+[node name="Stats" type="VBoxContainer" parent="." unique_id=1246946368]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -363.0
+offset_top = -170.0
+offset_right = 363.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimeContainer" type="PanelContainer" parent="Stats" unique_id=526651755]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ut8a4")
+
+[node name="Name" type="Label" parent="Stats/TimeContainer" unique_id=278781847]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Time"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="Time" type="Label" parent="Stats/TimeContainer" unique_id=1642325493]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "6:21"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="DamageContainer" type="PanelContainer" parent="Stats" unique_id=1326631017]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ut8a4")
+
+[node name="Name" type="Label" parent="Stats/DamageContainer" unique_id=1954704395]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Damage Taken"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="Damage" type="Label" parent="Stats/DamageContainer" unique_id=665400774]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "420"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="HealContainer" type="PanelContainer" parent="Stats" unique_id=623917712]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ut8a4")
+
+[node name="Name" type="Label" parent="Stats/HealContainer" unique_id=1503450137]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Heals Used"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="Heals" type="Label" parent="Stats/HealContainer" unique_id=741924765]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "5"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="RatingContainer" type="PanelContainer" parent="Stats" unique_id=942596784]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ut8a4")
+
+[node name="Name" type="Label" parent="Stats/RatingContainer" unique_id=1819788543]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Rating"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="Rating" type="Label" parent="Stats/RatingContainer" unique_id=220412564]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "★★★★★"
+label_settings = SubResource("LabelSettings_y3nrj")
+
+[node name="Label2" type="Label" parent="." unique_id=2119409044]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = 266.0
+offset_right = 415.0
+offset_bottom = 430.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Press any key to return to the menu]"
+label_settings = SubResource("LabelSettings_rh7n6")

@@ -2,26 +2,125 @@
 
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_t1btg"]
 [ext_resource type="AudioStream" uid="uid://bh8rwhc1lp1to" path="res://Audio/Orb/orb-charge-final.wav" id="3_20frh"]
+[ext_resource type="AudioStream" uid="uid://cycs6madruo18" path="res://Audio/Orb/orb-release.wav" id="3_t1btg"]
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="4_tb3a0"]
 [ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="5_nsqlu"]
+[ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="5_pw5ek"]
 
-[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_jgnfk"]
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_t1btg"]
+
+[sub_resource type="Resource" id="Resource_20frh"]
+script = ExtResource("4_tb3a0")
+start = Array[AudioStream]([ExtResource("3_t1btg")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="Resource" id="Resource_y4vxi"]
 script = ExtResource("4_tb3a0")
 last = Array[AudioStream]([ExtResource("3_20frh")])
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_20frh"]
+render_priority = 0
+shader = ExtResource("5_pw5ek")
+shader_parameter/albedo = Color(0, 1, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tb3a0"]
+material = SubResource("ShaderMaterial_20frh")
+radius = 0.001
+height = 0.001
+
 [sub_resource type="Animation" id="Animation_wi3jp"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Muzzle/MeshInstance3D:mesh:radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Muzzle/MeshInstance3D:mesh:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
 
 [sub_resource type="Animation" id="Animation_10cpd"]
 resource_name = "charging"
 step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Muzzle/MeshInstance3D:mesh:radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.001, 0.4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Muzzle/MeshInstance3D:mesh:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.002, 0.8]
+}
 
 [sub_resource type="Animation" id="Animation_y4vxi"]
 resource_name = "cooldown"
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Muzzle/MeshInstance3D:mesh:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.002]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Muzzle/MeshInstance3D:mesh:radius")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.001]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3h2bt"]
 _data = {
@@ -31,9 +130,10 @@ _data = {
 }
 
 [node name="MobiusWeapon" type="MeshInstance3D" unique_id=698654188 node_paths=PackedStringArray("animation_player", "muzzle")]
-mesh = SubResource("PlaceholderMesh_jgnfk")
+mesh = SubResource("PlaceholderMesh_t1btg")
 script = ExtResource("2_t1btg")
 animation_player = NodePath("AnimationPlayer")
+shot_audio = SubResource("Resource_20frh")
 charge_audio = SubResource("Resource_y4vxi")
 idle_animation_speed = 5.0
 muzzle = NodePath("Muzzle")
@@ -42,13 +142,16 @@ ranged_damage = 20.0
 ranged_knockback = 15.0
 projectile_speed = 35.0
 projectile_lifetime = 10.0
-charge_time = 2.0
-cooldown_time = 1.0
+charge_time = 1.5
+cooldown_time = 0.5
 ranged_hits_player = true
 metadata/_custom_type_script = "uid://cuu77mwe31oiw"
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=176008293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=667812704]
+mesh = SubResource("SphereMesh_tb3a0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=756812494]
 libraries/ = SubResource("AnimationLibrary_3h2bt")

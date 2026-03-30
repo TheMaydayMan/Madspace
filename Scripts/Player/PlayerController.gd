@@ -25,6 +25,16 @@ class_name PlayerController
 @export_range(0, 180, 0.1, "radians_as_degrees") var slide_tilt = deg_to_rad(3.0) ## The maximum sideways tilt of the camera while sliding.
 @export var camera_effect_lerp_factor = 8.0 ## The factor multiplied by delta inside all lerp functions to do with the camera.
 
+@export var headbob_frequency: float = 2.0
+@export var headbob_height: float = 0.02
+@export var headbob_width: float = 0.02
+@export var step_sound: AudioEvent
+@export var jump_sound: AudioEvent
+@export var land_sound: AudioEvent
+@export var hard_land_sound: AudioEvent
+
+var headbob_time = 0.0
+
 @export var camera: Camera3D ## The player's camera node.
 @export var hand: Hand ## The player's hand node.
 @export var animation_player: AnimationPlayer ## The player's AnimationPlayer. Must define "crouch" and "slide" animations.
@@ -55,7 +65,7 @@ func _unhandled_input(event):
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed and movement_state != dead:
 			attack()
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and movement_state != dead:
-			hand.melee_attack()
+			pass # hand.melee_attack()  Not useful so would detract from the experience to include
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed and movement_state != dead:
 			hand.switch_weapons()
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
@@ -80,20 +90,38 @@ func rotate_camera(amount: Vector2) -> void:
 	yaw -= amount.x * sensitivity
 	pitch -= amount.y * sensitivity
 
+
+var was_on_floor = true
+
 func _physics_process(delta):
 	if available_heals > 3:
 		available_heals = 3
 	
-	if Input.is_action_just_pressed("heal"):
-		if available_heals > 0:
-			available_heals -= 1
-			health = 100
+	if movement_state != dead:
+		if Input.is_action_just_pressed("heal"):
+			if available_heals > 0 and health != 100:
+				available_heals -= 1
+				health = 100
+				G.heals_used += 1
+		
+		if Input.is_action_just_pressed("reload"):
+			hand.reload()
 	
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if Input.is_action_just_pressed("sprint"): sprinting = not sprinting
 	
 	if Input.is_action_just_pressed("jump") and movement_state != dead:
 		jump(jump_velocity)
+		audio_player.play_event(jump_sound)
+	
+	
+	if is_on_floor() and not was_on_floor:
+		print(vert_vel.dot(-up_direction))
+		if vert_vel.dot(-up_direction) > 25:
+			audio_player.play_event(hard_land_sound)
+		elif vert_vel.dot(-up_direction) > 0.5:
+			audio_player.play_event(land_sound)
+	was_on_floor = is_on_floor()
 	
 	if movement_state == walking:
 		move_speed = sprint_speed if sprinting else walk_speed
@@ -156,10 +184,40 @@ func _physics_process(delta):
 		
 		get_tree().create_timer(3).timeout.connect(func():
 			MusicPlayer.apply_tension(1)
-			get_tree().reload_current_scene()
+			var loader = preload("res://LoadingScreen.tscn").instantiate()
+			loader.scene_path = "res://Level1.tscn"
+			get_tree().root.add_child(loader)
 		)
 	
 	super(delta)
+	do_headbob(delta)
+
+var last_y = 0.0
+func do_headbob(delta: float) -> void:
+	var should_headbob = horiz_speed > 0 and is_on_floor() and (movement_state == walking or movement_state == crouching)
+	headbob_time += delta * headbob_frequency * horiz_speed * float(is_on_floor()) * float(should_headbob)
+	if headbob_time > headbob_frequency * 4 * PI:
+		headbob_time -= (headbob_frequency * 4 * PI)
+	
+	if not should_headbob:
+		var nearest_neutral = round(headbob_time / (2 * PI)) * (2 * PI) + PI
+		headbob_time = lerp(headbob_time, nearest_neutral, camera_effect_lerp_factor * delta)
+	
+	var headbob_position = Vector3.ZERO
+	headbob_position.y = sin(headbob_time) * headbob_height
+	headbob_position.x = cos(headbob_time / 2) * headbob_width
+	
+	var offset_headbob_y = sin(headbob_time) * headbob_height
+	
+	if last_y >= 0 and offset_headbob_y < 0 and should_headbob:
+		audio_player.play_event(step_sound)
+	
+	hand.transform.origin = headbob_position
+	last_y = offset_headbob_y
+
+func damage(amount: float, kb: Vector3) -> void:
+	G.damage_taken += amount
+	super(amount, kb)
 
 func die() -> void:
 	audio_player.play_event(death_audio)

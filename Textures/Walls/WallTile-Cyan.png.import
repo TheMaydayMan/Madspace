@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkbyugjjaphs3"
-path.s3tc="res://.godot/imported/WallTile-Pink.png-bb8b6bab2c5b3bf2cbd1008ebf947979.s3tc.ctex"
+uid="uid://x2rd3erwk3ys"
+path.s3tc="res://.godot/imported/WallTile-Cyan.png-eeb58c01eedb3291b3965882d998e6fb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/WallTile-Pink.png"
-dest_files=["res://.godot/imported/WallTile-Pink.png-bb8b6bab2c5b3bf2cbd1008ebf947979.s3tc.ctex"]
+source_file="res://Textures/Walls/WallTile-Cyan.png"
+dest_files=["res://.godot/imported/WallTile-Cyan.png-eeb58c01eedb3291b3965882d998e6fb.s3tc.ctex"]
 
 [params]
 

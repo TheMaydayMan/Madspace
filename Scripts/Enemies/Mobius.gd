@@ -10,6 +10,7 @@ signal phase_over
 @export var arena_center: Node3D
 @export var target_distance_above_center: float = 6.0
 @export var stage_health_size: float = 250.0
+@export var health_bar: ProgressBar
 
 enum {ATTACK, CHARGE}
 var on_arena_top = true
@@ -18,11 +19,23 @@ var charge_direction = Vector3.ZERO
 var state = ATTACK
 var just_found_player = true
 
+func _ready() -> void:
+	health_bar.max_value = max_health
+	health_bar.value = health
+	health_bar.get_parent().visible = true
+	super()
+
 func _process(delta: float) -> void:
 	get_node("MeshInstance3D").rotation.y += delta * 2
+	super(delta)
 
 func _physics_process(delta: float) -> void:
+	health_bar.value = health
+	
 	if not G.player: return
+	if dead or not active:
+		look_at_target(G.player.global_position)
+		super(delta)
 	if just_found_player:
 		add_collision_exception_with(G.player)
 		just_found_player = false
@@ -63,6 +76,5 @@ func _physics_process(delta: float) -> void:
 			on_arena_top = not on_arena_top
 			state = ATTACK
 			next_phase_health -= stage_health_size
-	#print(health)
 	
 	super(delta)

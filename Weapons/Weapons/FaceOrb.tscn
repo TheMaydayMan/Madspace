@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_t375o"]
 [ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="3_wrkgn"]
 [ext_resource type="AudioStream" uid="uid://bh8rwhc1lp1to" path="res://Audio/Orb/orb-charge-final.wav" id="3_y4vxi"]
+[ext_resource type="AudioStream" uid="uid://cycs6madruo18" path="res://Audio/Orb/orb-release.wav" id="4_3oxst"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wrkgn"]
 render_priority = 0
@@ -25,6 +26,11 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 material = SubResource("ShaderMaterial_wrkgn")
 radius = 0.001
 height = 0.001
+
+[sub_resource type="Resource" id="Resource_6ja5t"]
+script = ExtResource("3_t375o")
+start = Array[AudioStream]([ExtResource("4_3oxst")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="Resource" id="Resource_y4vxi"]
 script = ExtResource("3_t375o")
@@ -125,6 +131,7 @@ _data = {
 mesh = SubResource("SphereMesh_gja22")
 script = ExtResource("1_ssx2r")
 animation_player = NodePath("AnimationPlayer")
+shot_audio = SubResource("Resource_6ja5t")
 charge_audio = SubResource("Resource_y4vxi")
 idle_animation_speed = 5.0
 muzzle = NodePath(".")

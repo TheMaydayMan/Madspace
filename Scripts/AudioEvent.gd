@@ -16,3 +16,4 @@ class_name AudioEvent
 @export var loop_silently: bool = false
 @export var pitch_min: float = 1.0
 @export var pitch_max: float = 1.0
+@export var speed: float = 1.0

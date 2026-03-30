@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://o034q7bd356u"]
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_hs5n2"]
+[ext_resource type="Texture2D" uid="uid://bex81t75ktkup" path="res://Weapons/Models/Pistol.png" id="2_feoho"]
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_kpv88"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_bl48k"]
 [ext_resource type="AudioStream" uid="uid://jedcbeqbit1f" path="res://Audio/Player/pistol-shot.wav" id="3_ce6nd"]
@@ -8,11 +9,14 @@
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="4_ce6nd"]
 [ext_resource type="AudioStream" uid="uid://vvlnm3rnxlsn" path="res://Audio/Player/pistol-reload-start.wav" id="4_o8s51"]
 [ext_resource type="AudioStream" uid="uid://d4nu1jumasijr" path="res://Audio/Player/pistol-reload-done.wav" id="5_g74cu"]
+[ext_resource type="ArrayMesh" uid="uid://c78pv5kq07k2c" path="res://Weapons/Models/PistolBody.obj" id="9_moxdh"]
+[ext_resource type="ArrayMesh" uid="uid://dv681kd4queoo" path="res://Weapons/Models/PistolSlide.obj" id="10_sq8kc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff4wt"]
 render_priority = 0
 shader = ExtResource("1_hs5n2")
-shader_parameter/albedo = Color(0.25, 0.25, 0.25, 1)
+shader_parameter/albedo = Color(0.3291583, 0.3291584, 0.3291586, 1)
+shader_parameter/texture_albedo = ExtResource("2_feoho")
 shader_parameter/albedo_texture_size = Vector2i(1, 1)
 shader_parameter/point_size = 1.0
 shader_parameter/roughness = 1.0
@@ -24,8 +28,7 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
-[sub_resource type="BoxMesh" id="BoxMesh_q5t1a"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_feoho"]
 
 [sub_resource type="Resource" id="Resource_bl48k"]
 script = ExtResource("3_kpv88")
@@ -41,9 +44,6 @@ over = Array[AudioStream]([ExtResource("5_g74cu")])
 loop_silently = true
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
-[sub_resource type="BoxMesh" id="BoxMesh_1e1q2"]
-size = Vector3(0.1, 0.1, 0.3)
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fbxb3"]
 radius = 0.2
 height = 0.6
@@ -53,19 +53,19 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath("MeleeHurtbox:enabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
+"update": 1,
+"values": [false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Barrel:rotation")
+tracks/1/path = NodePath("Slide:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -73,30 +73,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("MeleeHurtbox:enabled")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_ff4wt"]
@@ -160,26 +136,14 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Barrel:rotation")
+tracks/0/path = NodePath("Slide:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.2617994, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.07), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3tal1"]
@@ -193,12 +157,12 @@ _data = {
 [node name="Pistol" type="MeshInstance3D" unique_id=312869308 node_paths=PackedStringArray("animation_player", "muzzle", "melee_areas")]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_ff4wt")
-mesh = SubResource("BoxMesh_q5t1a")
+mesh = SubResource("PlaceholderMesh_feoho")
 script = ExtResource("2_kpv88")
 animation_player = NodePath("AnimationPlayer")
 shot_audio = SubResource("Resource_bl48k")
 reload_audio = SubResource("Resource_o8s51")
-muzzle = NodePath("Barrel/Muzzle")
+muzzle = NodePath("Muzzle")
 projectile = ExtResource("3_bl48k")
 projectile_speed = 100.0
 cooldown_time = 0.25
@@ -210,16 +174,21 @@ melee_time = 0.2
 melee_areas = [NodePath("MeleeHurtbox")]
 melee_hits_enemies = true
 
-[node name="Barrel" type="MeshInstance3D" parent="." unique_id=314357196]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=314357196]
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_ff4wt")
-mesh = SubResource("BoxMesh_1e1q2")
+mesh = ExtResource("9_moxdh")
 
-[node name="Muzzle" type="Node3D" parent="Barrel" unique_id=1853916876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+[node name="Slide" type="MeshInstance3D" parent="." unique_id=1201814188]
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_ff4wt")
+mesh = ExtResource("10_sq8kc")
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1853916876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11292772, -0.25)
 
 [node name="MeleeHurtbox" type="Area3D" parent="." unique_id=1983038465]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.05, 0)
 collision_layer = 32
 collision_mask = 253
 script = ExtResource("4_ce6nd")

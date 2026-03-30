@@ -40,7 +40,8 @@ func _ready() -> void:
 	subviewport.add_child(subcamera)
 	
 	# Fix double tonemapping
-	var env = get_world_3d().environment.duplicate()
+	var env = G.portal_tonemap_env if G.portal_tonemap_env else get_world_3d().environment.duplicate()
+	if not G.portal_tonemap_env: G.portal_tonemap_env = env
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	subcamera.environment = env
 	
@@ -335,7 +336,9 @@ func _physics_process(_delta: float) -> void:
 		
 		var offset_from_portal = traveller.global_position - global_position
 		var portal_side = sign(offset_from_portal.dot(global_transform.basis.z))
+		if portal_side == 0: portal_side = 1
 		var last_portal_side = sign(traveller_last_offsets[traveller].dot(global_transform.basis.z))
+		if last_portal_side == 0: last_portal_side = 1
 		
 		if portal_side != last_portal_side:
 			to_teleport.append(traveller)
@@ -356,6 +359,9 @@ func _physics_process(_delta: float) -> void:
 		elif traveller is TravellerArea3D:
 			traveller.velocity = to_exit_direction(traveller.velocity)
 			traveller.gravity_vector = to_exit_direction(traveller.gravity_vector)
+		if traveller is TravellerRigidBody3D:
+			traveller.linear_velocity = to_exit_direction(traveller.linear_velocity)
+			traveller.angular_velocity = to_exit_direction(traveller.angular_velocity)
 		
 		# Transfer to linked portal's watchlist immediately
 		remove_traveller(traveller)

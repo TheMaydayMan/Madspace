@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Euclids Vault"
-run/main_scene="uid://c40fibgowj1jx"
+run/main_scene="uid://dyn6xh0kprl3b"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]

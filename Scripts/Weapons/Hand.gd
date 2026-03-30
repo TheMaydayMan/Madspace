@@ -28,6 +28,10 @@ func melee_attack() -> void:
 	if not held_weapon: return
 	held_weapon.melee_attack()
 
+func reload() -> void:
+	if not held_weapon: return
+	held_weapon.reload()
+
 func switch_weapons() -> void:
 	if weapons.size() == 0: return
 	weapon_index = (weapon_index + 1) % weapons.size()

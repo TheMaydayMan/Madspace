@@ -34,6 +34,8 @@ func update_sweep() -> void:
 	# Sweep from last to current, already-overlapping things excluded
 	var origin = _last_position
 	var target = global_position
+	const max_iter = 20
+	var i = 0
 	while true:
 		params.transform = Transform3D(global_basis, origin)
 		params.motion = target - origin
@@ -49,6 +51,11 @@ func update_sweep() -> void:
 			_register_hit(hit.collider)
 			params.exclude.append(hit.rid)
 		origin = origin + (target - origin) * fractions[1]
+		
+		i += 1
+		if i > max_iter:
+			push_warning("Degenerate shapesweep, exiting early after %d iterations to prevent crash" % max_iter)
+			break
 
 	#_debug_draw(_last_position, global_position)
 	_last_position = global_position

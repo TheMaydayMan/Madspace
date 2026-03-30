@@ -364,7 +364,7 @@ platform_floor_layers = 4294967291
 script = ExtResource("1_kpjcp")
 jump_velocity = 12.0
 camera = NodePath("Head/Camera3D")
-hand = NodePath("Head/Hand")
+hand = NodePath("Head/Arm/Hand")
 animation_player = NodePath("AnimationPlayer")
 crouch_raycast = NodePath("CrouchRaycast")
 head = NodePath("Head")
@@ -547,12 +547,14 @@ bbcode_enabled = true
 text = "[font_size=40][color=white][F]"
 vertical_alignment = 1
 
-[node name="Hand" type="Node3D" parent="Head" unique_id=912634961 node_paths=PackedStringArray("attacker")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.5, -0.25, -0.375)
-script = ExtResource("4_cxr5p")
-attacker = NodePath("../..")
+[node name="Arm" type="Node3D" parent="Head" unique_id=131251581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.25, -0.375)
 
-[node name="Pistol" parent="Head/Hand" unique_id=312869308 instance=ExtResource("4_e80uo")]
+[node name="Hand" type="Node3D" parent="Head/Arm" unique_id=1274967458 node_paths=PackedStringArray("attacker")]
+script = ExtResource("4_cxr5p")
+attacker = NodePath("../../..")
+
+[node name="Pistol" parent="Head/Arm/Hand" unique_id=312869308 instance=ExtResource("4_e80uo")]
 
 [node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1489550856]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.2)

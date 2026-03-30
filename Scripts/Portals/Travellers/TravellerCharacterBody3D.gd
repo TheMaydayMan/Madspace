@@ -75,6 +75,9 @@ func _ready() -> void:
 	audio_player = AudioPlayer.new()
 	add_child(audio_player)
 
+var vert_vel
+var horiz_vel
+
 func _physics_process(delta: float) -> void:
 	up_direction = global_transform.basis.y
 	
@@ -88,8 +91,8 @@ func _physics_process(delta: float) -> void:
 	var base_velocity = velocity - _tracked_boost - _tracked_knockback
 	
 	# Decompose clean velocity
-	var vert_vel = up_direction * base_velocity.dot(up_direction)
-	var horiz_vel = base_velocity - vert_vel
+	vert_vel = up_direction * base_velocity.dot(up_direction)
+	horiz_vel = base_velocity - vert_vel
 	if flying:
 		vert_vel = Vector3.ZERO
 		horiz_vel = base_velocity

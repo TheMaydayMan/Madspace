@@ -6,9 +6,10 @@ class_name EnemySpawn
 @export var spawn_properties: Dictionary = {}
 @export var portal_scan_range: float = 32.0
 var enemy_dead = false
+var enemy
 
 func spawn_enemy() -> void:
-	var enemy = enemy_to_spawn.instantiate()
+	enemy = enemy_to_spawn.instantiate()
 	enemy.global_transform = global_transform
 	get_tree().current_scene.add_child(enemy)
 	enemy.portal_scan_range = portal_scan_range

@@ -197,6 +197,17 @@ func melee_attack() -> void:
 	audio_player.play_event(melee_audio, melee_time)
 	_enter_state(State.MELEE)
 
+func reload() -> void:
+	if state == State.RELOADING: return
+	if max_ammo <= 0: return
+	if ammo_remaining == max_ammo: return
+	_charge_timer.stop()
+	_cooldown_timer.stop()
+	audio_player.stop_event(idle_audio)
+	audio_player.stop_event(charge_audio)
+	audio_player.play_event(reload_audio, reload_time)
+	_enter_state(State.RELOADING)
+
 func _build_mask(player: bool, enemies: bool, projectiles: bool, melee: bool) -> int:
 	return (
 		(1 << 0) |

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://byw6pxhgib7e8"]
 
-[ext_resource type="Texture2D" uid="uid://bon5fqtjym2wa" path="res://Textures/WallTile-Purple.png" id="1_lkds8"]
+[ext_resource type="Texture2D" uid="uid://bon5fqtjym2wa" path="res://Textures/Walls/WallTile-Purple.png" id="1_lkds8"]
 
 [resource]
 albedo_texture = ExtResource("1_lkds8")
