@@ -1,8 +1,6 @@
 extends Area3D
 class_name Portal
 
-var subviewport: SubViewport
-var subcamera: Camera3D
 var screen: MeshInstance3D
 
 @export var linked_portal: Portal ## The portal linked to this one. Must be set on both portals both ways.
@@ -13,6 +11,7 @@ var collider: CollisionShape3D
 var player: PlayerController
 
 var is_portal_visible = false
+var portal_texture
 var red_texture
 
 func _ready() -> void:
@@ -28,23 +27,6 @@ func _ready() -> void:
 	collider = get_children().filter(func(c): return c is CollisionShape3D).front()
 	assert(collider != null, "Portal %s needs a CollisionShape3D child" % name)
 	
-	# Create the subvieport and subcamera
-	subviewport = SubViewport.new()
-	subviewport.size = get_viewport().size
-	subviewport.use_hdr_2d = false
-	subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	
-	subcamera = Camera3D.new()
-	subcamera.fov = get_viewport().get_camera_3d().fov
-	add_child(subviewport)
-	subviewport.add_child(subcamera)
-	
-	# Fix double tonemapping
-	var env = G.portal_tonemap_env if G.portal_tonemap_env else get_world_3d().environment.duplicate()
-	if not G.portal_tonemap_env: G.portal_tonemap_env = env
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	subcamera.environment = env
-	
 	# Create the mesh
 	screen = MeshInstance3D.new()
 	var mesh = PortalBoxMesh.new()
@@ -57,15 +39,16 @@ func _ready() -> void:
 	
 	var mat = ShaderMaterial.new()
 	mat.shader = preload("res://Portals/Shaders/Portal.gdshader")
-	mat.set_shader_parameter("albedo_texture", subviewport.get_texture())
 	screen.material_override = mat
 	
 	# Make portals invisible to portal cameras
 	screen.layers = 1<<16
-	subcamera.cull_mask &= ~(1<<16)
 	
-	# Create the red debug texture
+	# Create textures
 	var img = Image.create(1, 1, false, Image.FORMAT_RGB8)
+	img.fill(Color.WHITE)
+	portal_texture = ImageTexture.create_from_image(img)
+	img = Image.create(1, 1, false, Image.FORMAT_RGB8)
 	img.fill(Color.RED)
 	red_texture = ImageTexture.create_from_image(img)
 	
@@ -81,15 +64,8 @@ func _ready() -> void:
 	# Get the player
 	player = get_player_from_camera()
 	
-	# Always run lasti'm
+	# Always run last
 	process_physics_priority = 100
-	
-	subviewport.use_hdr_2d = false
-	subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	subviewport.disable_3d = false
-
-	# Turn off all lighting/shadow processing
-	subviewport.positional_shadow_atlas_size = 0
 
 const SEAM_GAP = 0.1
 const PLANE_EPSILON = 0.0001
@@ -216,24 +192,10 @@ func get_player_from_camera() -> PlayerController:
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player): return
 	var real_camera_transformation = player.duties.subnode_nominal_to_real(player_camera)
+	var old_t = player_camera.global_transform
 	player_camera.global_transform = real_camera_transformation * player_camera.global_transform
-	if is_mesh_visible_to_camera(player_camera, screen):
-		is_portal_visible = true
-		subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		screen.material_override.set_shader_parameter("albedo_texture", subviewport.get_texture())
-		
-		subviewport.size = get_viewport().size
-		subcamera.global_transform = to_exit_transform(player_camera.global_transform)
-		subcamera.fov = player_camera.fov
-		
-		protect_screen_from_clipping()
-		#apply_near_plane()
-		apply_oblique_projection()
-	else:
-		is_portal_visible = false
-		subviewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		screen.material_override.set_shader_parameter("albedo_texture", red_texture)
-	player_camera.global_transform = real_camera_transformation.inverse() * player_camera.global_transform
+	protect_screen_from_clipping()
+	player_camera.global_transform = old_t
 
 func protect_screen_from_clipping() -> float:
 	var half_height = player_camera.near * tan(deg_to_rad(player_camera.fov * 0.5))
@@ -245,53 +207,40 @@ func protect_screen_from_clipping() -> float:
 	screen.scale.z = thickness * in_front
 	return near_diagonal
 
-func apply_near_plane() -> void:
-	var cam_forward = -subcamera.global_transform.basis.z
-	var half_x = linked_portal.collider.shape.size.x / 2.0
-	var half_y = linked_portal.collider.shape.size.y / 2.0
-	
-	var corners = [
-		linked_portal.to_global(Vector3(-half_x,  half_y, 0)),
-		linked_portal.to_global(Vector3( half_x,  half_y, 0)),
-		linked_portal.to_global(Vector3( half_x, -half_y, 0)),
-		linked_portal.to_global(Vector3(-half_x, -half_y, 0)),
-	]
-	
-	var min_dist = INF
-	for corner in corners:
-		var d = (corner - subcamera.global_position).dot(cam_forward)
-		min_dist = minf(min_dist, d)
-	
-	subcamera.near = maxf(0.01, min_dist)
-
-func apply_oblique_projection() -> void:
+func apply_oblique_projection(cam: Camera3D, clip_offset: float = 0.0) -> void:
 	var clip_plane = linked_portal.global_transform
 	var forward = -clip_plane.basis.z
-	var dot = sign(forward.dot(clip_plane.origin - subcamera.global_position))
-	
-	var cam_inv = subcamera.global_transform.inverse()
+	var dot = sign(forward.dot(clip_plane.origin - cam.global_position))
+
+	var cam_inv = cam.global_transform.inverse()
 	var point_cam = cam_inv * linked_portal.global_position
+	# Nudge clip plane toward camera so portals right at the boundary stay visible
+	point_cam.z += clip_offset
 	var normal_cam = cam_inv.basis * forward * dot
-	var clip_plane_camera_space = Vector4(normal_cam.x, normal_cam.y, normal_cam.z, -normal_cam.dot(point_cam))
-	
-	var proj = subcamera.get_camera_projection()
-	var c = clip_plane_camera_space
-	
+	var clip_plane_cs = Vector4(normal_cam.x, normal_cam.y, normal_cam.z,
+								-normal_cam.dot(Vector3(point_cam.x, point_cam.y, point_cam.z)))
+
+	var proj = cam.get_camera_projection()
+	var c = clip_plane_cs
 	var q = Vector4(
 		(sign(c.x) + proj.z.x) / proj.x.x,
 		(sign(c.y) + proj.z.y) / proj.y.y,
 		-1.0,
 		(1.0 + proj.z.z) / proj.w.z
 	)
-	
 	c *= 2.0 / c.dot(q)
-	
 	proj.x.z = c.x
 	proj.y.z = c.y
 	proj.z.z = c.z + 1.0
 	proj.w.z = c.w
 	
-	RenderingServer.camera_set_projections(subcamera.get_camera_rid(), [proj])
+	RenderingServer.camera_set_projections(cam.get_camera_rid(), [proj])
+
+func assign_viewport(texture: ViewportTexture) -> void:
+	screen.material_override.set_shader_parameter("albedo_texture", texture)
+
+func clear_viewport() -> void:
+	screen.material_override.set_shader_parameter("albedo_texture", red_texture)
 
 func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 	var aabb = mesh.get_aabb()
@@ -311,6 +260,35 @@ func is_mesh_visible_to_camera(camera: Camera3D, mesh: MeshInstance3D) -> bool:
 			return false
 	
 	return true
+
+func is_mesh_visible_to_camera_transform(cam_t: Transform3D, fov: float, mesh: MeshInstance3D) -> bool:
+	var aabb := mesh.get_aabb()
+	var corners: Array[Vector3] = []
+	for x in [aabb.position.x, aabb.end.x]:
+		for y in [aabb.position.y, aabb.end.y]:
+			for z in [aabb.position.z, aabb.end.z]:
+				corners.append(mesh.global_transform * Vector3(x, y, z))
+	
+	for plane in get_frustum_planes_from_transform(cam_t, fov):
+		var all_outside := true
+		for corner in corners:
+			if not plane.is_point_over(corner):
+				all_outside = false
+				break
+		if all_outside:
+			return false
+	return true
+
+func get_frustum_planes_from_transform(cam_t: Transform3D, fov: float) -> Array[Plane]:
+	var aspect = get_viewport().size.aspect()
+	var proj := Projection.create_perspective(fov, aspect, player_camera.near, player_camera.far)
+	var view := Projection(cam_t.affine_inverse())
+	var mvp  := proj * view
+	var planes: Array[Plane] = []
+	for i in range(6):
+		planes.append(mvp.get_projection_plane(i))
+	return planes
+
 
 
 ## Add and remove traveller collision events are the responsibility of travellers to call. This file also calls them for instant transitions.

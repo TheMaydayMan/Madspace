@@ -173,8 +173,6 @@ func subnode_nominal_to_real(node: Node3D) -> Transform3D:
 	return real_transform
 
 func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
-	print("tpd")
-	
 	portals_inside.erase(from)
 	# Remove the exited portal from every node's active-portal dict
 	for c in node_transformations.keys():
@@ -188,11 +186,7 @@ func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
 	
 	# Also reset any nested travellers that were physically dragged with this teleport
 	for nested: TravellerDuties in get_parent().find_children("*", "TravellerDuties", true, false):
-		print(nested.name)
 		if nested == self: continue
-		print("isn't self")
 		if nested._shape_sweep:
 			nested._shape_sweep._last_position = nested._shape_sweep.global_position
-			print(nested._shape_sweep.global_position)
 			await get_tree().physics_frame
-			print(nested._shape_sweep.global_position)

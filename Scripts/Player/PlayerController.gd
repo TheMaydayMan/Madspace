@@ -116,7 +116,6 @@ func _physics_process(delta):
 	
 	
 	if is_on_floor() and not was_on_floor:
-		print(vert_vel.dot(-up_direction))
 		if vert_vel.dot(-up_direction) > 25:
 			audio_player.play_event(hard_land_sound)
 		elif vert_vel.dot(-up_direction) > 0.5:
