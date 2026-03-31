@@ -16,6 +16,10 @@ class_name PlayerController
 @export var slide_animation_speed = 8.0 ## How many times faster than normal to play the slide animation.
 
 @export var jump_velocity = 8.0 ## How much vertical velocity to apply when jumping.
+@export var jump_buffer_duration = 0.2 ## Seconds before landing that a jump input is remembered.
+@export var slide_jump_buffer_duration = 0.15 ## Seconds after a slide ends that a jump still gets the slide boost.
+@export var shoot_buffer_duration = 0.15 ## Seconds before the weapon is ready that a shoot input is remembered.
+@export var reload_buffer_duration = 0.15 ## Seconds before the weapon is ready that a reload input is remembered.
 
 @export var sensitivity = 0.003 ## Mouse sensitivity for rotating the camera.
 @export var base_fov = 100.0 ## FOV while the player is idle or not sprinting.
@@ -32,6 +36,9 @@ class_name PlayerController
 @export var jump_sound: AudioEvent
 @export var land_sound: AudioEvent
 @export var hard_land_sound: AudioEvent
+@export var slide_sound: AudioEvent
+@export var heal_sound: AudioEvent
+@export var force_heal_sound: AudioEvent
 
 var headbob_time = 0.0
 
@@ -47,7 +54,13 @@ enum {walking, crouching, sliding, dead}
 var movement_state = walking
 var sprinting = true
 
-var available_heals = 0
+var jump_buffer = 0.0
+var slide_jump_buffer = 0.0
+var shoot_buffer = 0.0
+var reload_buffer = 0.0
+
+var available_heals = 2
+signal healed
 
 func _ready():
 	G.player = self
@@ -63,18 +76,11 @@ func _unhandled_input(event):
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed and movement_state != dead:
-			attack()
+			shoot_buffer = shoot_buffer_duration
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and movement_state != dead:
 			pass # hand.melee_attack()  Not useful so would detract from the experience to include
 		elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP) and event.pressed and movement_state != dead:
 			hand.switch_weapons()
-		elif event.button_index == MOUSE_BUTTON_MIDDLE:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			get_tree().paused = not get_tree().paused
-	
-	# Escape the mouse
-	if event.is_action_pressed("ui_cancel"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func attack() -> void:
 	var space_state = get_world_3d().direct_space_state
@@ -103,27 +109,33 @@ func _physics_process(delta):
 				available_heals -= 1
 				health = 100
 				G.heals_used += 1
+				audio_player.play_event(heal_sound)
+				healed.emit()
 		
 		if Input.is_action_just_pressed("reload"):
-			hand.reload()
-	
+			reload_buffer = reload_buffer_duration
+
+	jump_buffer = max(jump_buffer - delta, 0.0)
+	slide_jump_buffer = max(slide_jump_buffer - delta, 0.0)
+	shoot_buffer = max(shoot_buffer - delta, 0.0)
+	reload_buffer = max(reload_buffer - delta, 0.0)
+
+	if Input.is_action_just_pressed("jump") and movement_state != dead:
+		jump_buffer = jump_buffer_duration
+
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if Input.is_action_just_pressed("sprint"): sprinting = not sprinting
 	
-	if Input.is_action_just_pressed("jump") and movement_state != dead:
-		jump(jump_velocity)
-		audio_player.play_event(jump_sound)
-	
 	
 	if is_on_floor() and not was_on_floor:
-		print(vert_vel.dot(-up_direction))
 		if vert_vel.dot(-up_direction) > 25:
 			audio_player.play_event(hard_land_sound)
-		elif vert_vel.dot(-up_direction) > 0.5:
+		elif vert_vel.dot(-up_direction) > 1:
 			audio_player.play_event(land_sound)
 	was_on_floor = is_on_floor()
 	
 	if movement_state == walking:
+		audio_player.stop_event(slide_sound, 0.05)
 		move_speed = sprint_speed if sprinting else walk_speed
 		control_multiplier = sprint_control if sprinting else 1.0
 		
@@ -139,10 +151,12 @@ func _physics_process(delta):
 			if sprinting and move_input.y < -0.7:
 				movement_state = sliding
 				animation_player.play("slide", -1, slide_animation_speed)
+				audio_player.play_event(slide_sound)
 			else:
 				movement_state = crouching
 				animation_player.play("crouch", -1, crouch_animation_speed)
 	elif movement_state == crouching:
+		audio_player.stop_event(slide_sound, 0.05)
 		move_speed = crouch_speed
 		control_multiplier = crouch_control
 		
@@ -167,28 +181,39 @@ func _physics_process(delta):
 		var target_fov = clamp(remap(horiz_speed, 0, sprint_speed, base_fov, slide_fov), base_fov, slide_fov)
 		camera.fov = lerp(camera.fov, target_fov, camera_effect_lerp_factor * delta)
 		
-		if ((not Input.is_action_pressed("crouch")) or Input.is_action_just_pressed("jump") or not sprinting or move_input.y > -0.7) and not crouch_raycast.get_collider():
+		audio_player.set_event_volume(slide_sound, clamp(remap(move_speed, crawl_speed, sprint_speed, 0.1, 1), 0, 1))
+		
+		if ((not Input.is_action_pressed("crouch")) or jump_buffer > 0 or not sprinting or move_input.y > -0.7) and not crouch_raycast.get_collider():
 			movement_state = walking
 			animation_player.play("slide", -1, -slide_animation_speed, true)
-			
-			if Input.is_action_just_pressed("jump") and is_on_floor():
-				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
-				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
+			slide_jump_buffer = slide_jump_buffer_duration
 	elif movement_state == dead:
+		audio_player.stop_event(slide_sound, 0.05)
 		move_input = Vector2.ZERO
-		
+
 		var target_camera_z = 0.0
 		camera.rotation.z = lerp(camera.rotation.z, target_camera_z, camera_effect_lerp_factor * delta)
 		var target_fov = base_fov
 		camera.fov = lerp(camera.fov, target_fov, camera_effect_lerp_factor * delta)
-		
-		get_tree().create_timer(3).timeout.connect(func():
-			MusicPlayer.apply_tension(1)
-			var loader = preload("res://LoadingScreen.tscn").instantiate()
-			loader.scene_path = "res://Level1.tscn"
-			get_tree().root.add_child(loader)
-		)
 	
+	if shoot_buffer > 0 and movement_state != dead and hand.held_weapon and hand.held_weapon.state == Weapon.State.IDLE:
+		attack()
+		shoot_buffer = 0.0
+
+	if reload_buffer > 0 and movement_state != dead and hand.held_weapon:
+		hand.reload()
+		if hand.held_weapon.state == Weapon.State.RELOADING:
+			reload_buffer = 0.0
+
+	if jump_buffer > 0 and movement_state != dead:
+		if jump(jump_velocity):
+			audio_player.play_event(jump_sound)
+			if slide_jump_buffer > 0:
+				var direction = (transform.basis * Vector3(move_input.x, 0, move_input.y)).normalized()
+				boost(direction * min(slide_jump_forward_boost * (horiz_speed / sprint_speed), slide_jump_forward_boost))
+				slide_jump_buffer = 0.0
+			jump_buffer = 0.0
+
 	super(delta)
 	do_headbob(delta)
 
@@ -217,8 +242,26 @@ func do_headbob(delta: float) -> void:
 
 func damage(amount: float, kb: Vector3) -> void:
 	G.damage_taken += amount
+	if health - amount <= 0 and available_heals > 0:
+		available_heals -= 1
+		health = 1
+		G.heals_used += 1
+		audio_player.play_event(force_heal_sound)
+		healed.emit()
+		hurt.emit(amount)
+		super(0, kb)
+		return
+
 	super(amount, kb)
 
 func die() -> void:
+	if movement_state == dead: return
 	audio_player.play_event(death_audio)
 	movement_state = dead
+	died.emit()
+	get_tree().create_timer(3).timeout.connect(func():
+		MusicPlayer.apply_tension(1)
+		var loader = preload("res://LoadingScreen.tscn").instantiate()
+		loader.scene_path = "res://Level1.tscn"
+		get_tree().root.add_child(loader)
+	)

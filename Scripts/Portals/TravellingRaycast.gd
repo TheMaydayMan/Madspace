@@ -22,7 +22,7 @@ static func cast(space_state, origin, end, mask, exclude = [], hit_from_inside =
 		if debug_color:
 			DebugDraw3D.draw_line(o, result.position, debug_color)
 			debug_color = Color.from_hsv(debug_color.h + 0.1, debug_color.s, debug_color.v)
-		exclude.pop_back()
+		if exclude.size() > 0: exclude.pop_back()
 		exclude.append(portal.linked_portal)
 		
 		transformations.append(portal.get_exit_transformation())

@@ -1,12 +1,47 @@
-[gd_scene format=3 uid="uid://y4w1a7fsqjh4"]
+[gd_scene format=4 uid="uid://y4w1a7fsqjh4"]
 
 [ext_resource type="Script" uid="uid://dggo1l8s3v5fv" path="res://Scripts/Player/PlayerController.gd" id="1_kpjcp"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_kne1u"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="2_s1rgi"]
 [ext_resource type="Texture2D" uid="uid://cdyjfwv4n74a7" path="res://crosshair.png" id="3_8g4oa"]
+[ext_resource type="AudioStream" uid="uid://c27y081je4j63" path="res://Audio/Player/player-hurt.wav" id="3_j23h2"]
 [ext_resource type="Script" uid="uid://bh1p658cnxq5c" path="res://Scripts/Player/HUD.gd" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://4mvd4j2kdxhw" path="res://Scripts/Weapons/Hand.gd" id="4_cxr5p"]
 [ext_resource type="PackedScene" uid="uid://o034q7bd356u" path="res://Weapons/Weapons/Pistol.tscn" id="4_e80uo"]
 [ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="5_vlldt"]
+
+[sub_resource type="Resource" id="Resource_j23h2"]
+script = ExtResource("2_s1rgi")
+start = Array[AudioStream]([ExtResource("3_j23h2")])
+start_db = 13.0
+pitch_min = 0.7
+pitch_max = 0.8
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_0j2ni"]
+data = PackedByteArray("cW9hZgAAJF4BALuAFAAIGAAAAAAAAAAAAAAAAOAAQAAg0CSUVSoL1CVAhvWw/GDbIBIhhAAV2QcyEW5AKwQQkDNIEbICJBJwK9xvCO8xaa8uZikk20MgSCFUJMkJPey/MzB2zIdhJok0F0gEG2EzlUKDBgbcVQsJYEphEsbpdFRqY+sRxmzLrWxpgTsFCAnUlplENElOFiV7NKnQEqpzO7TRacLVzacYpVVJphknH5an1q5lWmwjgJ5QjUONmPrCj95SvKgPtVp9sRgUWk6n5JaZxdBLSCANgJ5V3+RJJAh6nfanWDdi0meJFsczy6QydOmMWBl5PPmgQCgXAo/r5qbIjmQZihb9ilh1SrZe5Mpw2aZSmyDWCHjCaUy9pSBSYP9CdhUn10RhSAo0jMn3QnMQAJbkENWSfNInFp0QxCFq2SiQEyQUZl0Doyshu7B1UpZgGICt38hmUoh+wGW7/H2iFfJBLYSgcEBKBpnKiOmClIPi4HqUWmy+DlZEGR0ieDhKkHoosklQQhWCH7iDy1ZQgBZViRtIUEsoYFpYSEJnEy7SzEbWQlmDZZUTh/MfYkD3YdhFxL9kADbl2VJgM2aTfrFBEABCV2BulVRJHI9mgzXhEjloy1jaqCmmiDKJYhJEpRSXZ1Z31rXIawAAwldpWCUiYCRJWvgOsxM3/tJiQoEmF3K9bG7zCpNiCIBIX02bZRghyCRCWiMGm43ytmIImQDSVLYSZA+sRJN20kBaXeSUskAaSkKv/yYP94xQUAFZEmltVhJSn22k2hkOEVgAQSBBYmyTYi4DMqxBEghVGg7ANga0DFRIZaUAN4kFUCh5W5AtJCNIg+7ISHIW2TP/4WSkbMANRi80gTRJJFtDVEW3aQponEw9mDrADAjISIFNSShBMlhAsQJECTVIkkJpIBm0rMSrRmnnYnvJF6RFbQGQkQEFS0IbETfbTbJsVhMM6qdGoMNAGq24C/SylDVrQiyJf9j/QyRApQMBLnVAnl1E0lnwokJCAAARAST6VF7GtL9JURFQXAmkbSCEkVR7ZhqDSqRKQi91FUgl18Bii+TJ2VAbXmxtURZBJJJAQVaBSS8gOslCE7ogmT6sgkLPYArUdd/qRsmP16Bs6Rs1v6U67//62kAT/AYjoDUTQtkQmIJmuuxDUqSWiKnaCkZkNJEF/WyBRMn0ABMhgpA0H6UtlNkE5kky2Bb7TqIKXQWJtglQkhNLRC0EQMQGKEJRAWTKNcAYQNlkqIsSROs+vJYFnFaEIUJta0iDaikLUsMCZWklBMhUCCgy+pUmGVDISpjqPMoxTydRglvsF91PApoxkRViUVLakVAZ7YQIMdk7RAkezRNSis+1wq8PQk9goR5LCDTrN4O9i/3/929PTWjHSQ2a9ln/cSNb7qBXXouokMNNtkFD0lE6SAjaUEhSpUSZbrkxU1sAJAskMMMzSW0Mny1MCzKtVKySLqWQRthllTB2lSMzbVEFEfztsEF95KIAQSUSPIe+oAkkvmJEGSkg2WZ9zlZzgBYTYdSeVuRX8YMNzOFL0Lk6kTMaO00ToQDZCYEaWsQPsJSkBAFIHyZEQazCKDjV70zCcSdoNoKD0OJIpYlG0QSE60DCL0OgktqCBvKwQOsrMpICaM1LeUJB/YhgnkJ/4yU0tcxqaFsK2iEsIEBImYSNAWU0wz/MgEjvbdLYRDKJQNgVOkpGTWmU03TJAECbCjBMhZAQSstOIY1tghBC20hFhEQBK0CLyrxBC5mBSAhSMVlIhJw9qbeQSolIojN7UURRAZMBNpfmEmZOlSBGWUoKGqlASjXHpuQQ1atyTxnJoUhsAkw4mQhAh+yTGEVEAQTLtEAJSIA3hJM/oSJElH2Nl/xEu0qW21/5C/omWY29CAUgZQlP6AA2NEGkCWDadQTqOkd9ZRZD2YMkQodgQxlQIUwSSEpkKfckQRKXT9pFIGOoFKpMbF+kEliSWUJt6LURZCJJRyEhkpFAmERUWG2Qm0i5nVTo2/UDQLBJM8LbVq38GQdXjQgdGw6IzUdmwprWRDZBNavaeujMEk03GwG7WC+zMDMKx9KQDadpMEjJClgS8asyQsUP46JIKDQMQTYmwTN9QhxAEOUIgck7wCkn7C72hTfLadtQURv/PE0JB1pYhl1HaWEs0yUSFUbKiI9MCIoLSITW2lkTRRlGyCS+WQkgEEiidAYILf8SMZKOkJQ1oAIqGAZDoTFb/zZCJoUSALrCJIM0u0LUtTImjRAH2UgIpCzQNJJgbIISJlCgPrQoFMkq47AYiiMURWIBADIARdMxa9zM0tCptEhL0gBSAQPU5EdAhTCDYo05Q8YhFpkAy9JCHZjQQhwoWz7eEy4Jd+0YQmK0pQNkAAgkob6mwlpDSSoUDdKLGRJgKthTaFmF8qIiRW62pEkg0CIAIvIFqMLYKIKKaKOm3lo0CGHREWQdgzL7eULbRQSRPtgAERBlkFEykxrEGS2yojDQDr2LfEVIMuYMFoCsooAnb1ik/JJsWSYQWiLTrPBAITIosoOpgkghzQiN139DqCFiGD9pkyD7MgIANMa4XOxFyqk0G00AiCUrjXMoYg6PK5iTJosEAGEgXQlsgE53Nk6RjoKlJABLM58zxG1btoEqbcmgBQhnzCaByUJRYSDNMRtTnNhlae8ykmySSolW2zdtLWkTTLJbNoNrY0xWoisxk0mgwSjWCiIYrYdDbTqCJutAq20IbYkr6AokxUzCCSYbIAQgJLDbJkG1tskkBgsimS0GQHSVEAEAu4AQXgao/yT/0AA9ADwC+wih4okvpSXDMySZuCTbYNNAuLjHwUpEaxEU3F2SZUKCkADadDNBOQbQIsGoFyM5GIao7EykCi9e3e/G5AY9WHoY/qINyDtAsn2EYGYGBDwHAgCNJQxIIW5BCIsYnAA0aSaa0sokCTKmDbbSSAEBNRBuRsBpJCY0iWarcXrPlTwYIIRSACQjNMklwIiYgMYnfWdGjMfgZCKpgCEYRtMSJKFpuQgA4oMlIChkoRHk1DgpmlIAiaUKNhJNwAgRAIIu+0i2hA4pEigS8DiICEgkIhIplIiWt4g8ChWDZKU6YUaFRCaVhupTNBxhWAxhWEQ2k0wqFQwEECyWaTFZISBAICKRYRARJBEkhAogkoRFEiDIYKCSKQgSHTIosRBU4uIikgASKCggRBo/40gzB/Q2MhggggpOBgMwiWGAIiySVj1Nvq2CLYCDNRHv8mSaNEowGayZIES0gDLeLWXa24ypM+IKBsVi0SI1ECQVE37TNjwdf8M2xDbMOZA1kpQgtBIsiC2y0BCCEyESgAAUQQZBKJKGZQJAwggiiBEgiAFEgCbYYCEQAJRUIwgkBIABoIwmgQQwLHLCdzhs6aQTJaIILghypUFgkhBSmI3DVOI3mEQNzKDSbhcFcpgEmLrrJsNUPkWG8puGWVkj5EUQRRBCRIksSZIUtgQ0okigGZCSQjMQ9ZBmEbBCLNFAMNhSISMmG2xBW0SBEiddWiECdIIWNABIstORw2MjjMUHclM0aCLYaSeixKtQIzKQVggUEkMoJhgr6ws2YiyAQKd9tYKKISLTYQG//9kokWXQQsiA2RgBi/6KRGk/MgEkkokJdY9BHSi2YOoWyjf2NYJYRtBrJq8IOptg9ksmA77zQhEiyCSLCLgLLASJGD+H8H1nnvQmSWxWSwraeRYDiJaTf/ftIs0olIMFtsogAACWiq2ECyJromQINbBdItuupJLKMz0zw2k0GgAC0C8PJ+dK8HDoIk11usVm10ogA2S226WS2CYFJLTDLZLpKlokktlkdssiy2GiY40uGDbX1E+oXlS8RgkNMEsD4fJfq9zKZTKCGivV6HU8dxe4JdryeS4vdTkwSBVRGXUk3zm8NjYJVEpRLCt1KgFBgGEqCVUW0ywAwygq5YAtQKKbIkBlsgBIElU2Eg2yCEgLWiaiJv/ckxfbIkmgtJi38FYkD67ikwSSwzBBBJYIDRK4RMKwmdBokMouJ2mg2ATdSiSFNAAZNbm2NtlBAu1OJhknGs4WuXc0iydbaBTYpAEKIskqrl1NNME2AUAAC42rJSg40cdcjQKYNNokAV4eD6c7i0myApapXDZABTJCaNw8RMqmMhMBgFohzqQ6u1HUmyT8LKPQIzedJHqBgtBANEkgAAy2KSCB6htypjpZ5dCNYEEBoNCoMJg9ShVu4bl8vir1NoCMV0uAIMIoBxFIIIBAQSmiCAUW1mFBeRfCkbIITLggREmuRWw7sLxkEmAiCUBgIaNzRcohRUgy53M5kBo01yFzGIAIAiuTA/jYDYKVI48J6di4lpoouWwmS0b7UiTZgStDLrJdJmwC84f4sK0qp69aE0I6kydXISNSCDJJIGtAEoAEEAMmEGi6gwRewytbKALYZBJBIkqshoksmgAfhZM6EQK+XSASQgiiUUATMAEppxleLwo7h4GAWq06RTE8F1E6LHVqL9Wzo3eH7tUg6mTWaCbC14BBcblU4B1od4U9IpsACgBP3m70mbwkfTWT5agQpdJdPsFGgGVho+o0nXWWayXzWz7bZaNAYLDZLrtM0wMlNFUmwoEFEgUiqSChcWwxm2OUORJJIJDJQTQ0mkoFjAICGTUmgAKKBSSII7RJoOvitkIi7QEXWASyyyZEBv/rSiVPL8V/0l/9gM0n7b22/e67eyYJtrZYZttrKhkF/+hhu1smW0zXX7XXaybpZbbLDTLJEBv2lkg0CZYkCSEkkg2yCCUyAISgBCiAIlJQJJBJIJIgCCkkyVEiABSoWmyQKBoAIIoIgFslBKAQ0lfaP/+vKB4Nbrb7aB/pFmvukoGoq0MT+0xSFf7R0Rt/pq9tv/AYYgggggkpe7dbp7IeNfITBUGtSon+hYBkP94LFisEANw00AEFEYa0KjyIdqRGzCrUMlAEkJNNycJUWzIr2sg6SFSjtGwfCgdAOJOasCaUMkg1C2VIEQQzazKxKqwBNJDRMqQkuhFgFkklC0mwg2ybbSpN9dLvYbbrJ3/1pO1vs/smeSyhwAAAAA==")
+format = 3
+mix_rate = 48000
+tags = {
+"album": "Gore Mini Pack",
+"artist": "Robert Millotat",
+"comment": "gore, blood, flesh, horror, brutal, pain, disgusting, juicy, impact, hit, stab, noodles, organs fight, combat, wound, guts",
+"copyright": "2023 Just Sound Effects (Gore Mini Pack) www.justsoundeffects.com",
+"date": "2023",
+"encoder": "Soundminer (libsndfile-1.0.31)",
+"genre": "GORE",
+"title": "Medium Realistic Explosion 15",
+"tracknumber": "0"
+}
+
+[sub_resource type="Resource" id="Resource_v0k0e"]
+script = ExtResource("2_s1rgi")
+start = Array[AudioStream]([SubResource("AudioStreamWAV_0j2ni")])
+start_db = 13.0
+pitch_min = 0.8
+pitch_max = 0.9
+speed = 0.4
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
 [sub_resource type="Environment" id="Environment_e80uo"]
 background_mode = 2
@@ -36,6 +71,30 @@ material = SubResource("ShaderMaterial_5v51a")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1titk"]
 radius = 0.495
 height = 1.99
+
+[sub_resource type="Gradient" id="Gradient_j23h2"]
+offsets = PackedFloat32Array(1, 1)
+colors = PackedColorArray(1, 0, 0, 0, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0j2ni"]
+gradient = SubResource("Gradient_j23h2")
+width = 160
+height = 90
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_vlldt"]
+offsets = PackedFloat32Array(1, 1)
+colors = PackedColorArray(0, 1, 0, 0, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v0k0e"]
+gradient = SubResource("Gradient_vlldt")
+width = 160
+height = 90
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlldt"]
 bg_color = Color(0, 0, 0, 0.5882353)
@@ -368,6 +427,8 @@ hand = NodePath("Head/Arm/Hand")
 animation_player = NodePath("AnimationPlayer")
 crouch_raycast = NodePath("CrouchRaycast")
 head = NodePath("Head")
+hurt_audio = SubResource("Resource_j23h2")
+death_audio = SubResource("Resource_v0k0e")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448235369]
 environment = SubResource("Environment_e80uo")
@@ -391,7 +452,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=111654560]
 fov = 100.0
 
-[node name="HUD" type="Control" parent="Head/Camera3D" unique_id=1129342542 node_paths=PackedStringArray("ammo_label", "health_bar", "health_label", "healing_label")]
+[node name="HUD" type="Control" parent="Head/Camera3D" unique_id=1129342542 node_paths=PackedStringArray("ammo_label", "health_bar", "health_label", "healing_label", "button_prompts", "move_prompt", "time_text", "damage_texture", "healed_texture", "pause_panel")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -404,6 +466,14 @@ ammo_label = NodePath("Panel/AmmoLabel")
 health_bar = NodePath("ProgressBar")
 health_label = NodePath("ProgressBar/HealthLabel")
 healing_label = NodePath("ProgressBar/HealingLabel")
+button_prompts = [NodePath("ProgressBar/TextPrompt"), NodePath("Panel/TextPrompt"), NodePath("MovePrompt")]
+move_prompt = NodePath("MovePrompt")
+time_text = NodePath("SpeedrunTimer")
+damage_gradient = SubResource("GradientTexture2D_0j2ni")
+damage_texture = NodePath("DamageFlasher")
+healed_gradient = SubResource("GradientTexture2D_v0k0e")
+healed_texture = NodePath("HealFlasher")
+pause_panel = NodePath("PausePanel")
 
 [node name="Recticle" type="TextureRect" parent="Head/Camera3D/HUD" unique_id=861494878]
 modulate = Color(1, 1, 1, 0.49803922)
@@ -456,7 +526,6 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="TextPrompt" type="RichTextLabel" parent="Head/Camera3D/HUD/Panel" unique_id=930136164]
-visible = false
 modulate = Color(1, 1, 1, 0.49803922)
 clip_contents = false
 layout_mode = 1
@@ -489,7 +558,7 @@ offset_bottom = -25.0
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_s1rgi")
 theme_override_styles/fill = SubResource("StyleBoxFlat_j23h2")
-value = 74.92
+value = 69.0
 show_percentage = false
 
 [node name="HealthLabel" type="Label" parent="Head/Camera3D/HUD/ProgressBar" unique_id=875690426]
@@ -527,7 +596,6 @@ text = "[font_size=72][color=green]☩[color=green]☩[color=black]☩"
 vertical_alignment = 1
 
 [node name="TextPrompt" type="RichTextLabel" parent="Head/Camera3D/HUD/ProgressBar" unique_id=1470190992]
-visible = false
 modulate = Color(1, 1, 1, 0.49803922)
 clip_contents = false
 layout_mode = 1
@@ -545,6 +613,94 @@ mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("5_vlldt")
 bbcode_enabled = true
 text = "[font_size=40][color=white][F]"
+vertical_alignment = 1
+
+[node name="MovePrompt" type="RichTextLabel" parent="Head/Camera3D/HUD" unique_id=1725213497]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -282.0
+offset_top = 21.0
+offset_right = 282.0
+offset_bottom = 263.0
+grow_horizontal = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=40][color=white]Move: [WASD] Fire: [LMB]
+Crouch/Slide: [LSHIFT/CTRL/C]
+Pause: [ESC]"
+horizontal_alignment = 1
+
+[node name="SpeedrunTimer" type="RichTextLabel" parent="Head/Camera3D/HUD" unique_id=876309673]
+visible = false
+clip_contents = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -282.0
+offset_top = 21.0
+offset_right = 282.0
+offset_bottom = 167.0
+grow_horizontal = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=40][color=white]0:00:000"
+horizontal_alignment = 1
+
+[node name="HealFlasher" type="TextureRect" parent="Head/Camera3D/HUD" unique_id=465497930]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_v0k0e")
+
+[node name="DamageFlasher" type="TextureRect" parent="Head/Camera3D/HUD" unique_id=193309608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_0j2ni")
+
+[node name="PausePanel" type="Panel" parent="Head/Camera3D/HUD" unique_id=1126861612]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -281.0
+offset_top = -122.0
+offset_right = 281.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Head/Camera3D/HUD/PausePanel" unique_id=737672655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -7.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("5_vlldt")
+bbcode_enabled = true
+text = "[font_size=72]PAUSED
+[font_size=48]Press any key to resume
+[Q]: Quit to Menu"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Arm" type="Node3D" parent="Head" unique_id=131251581]

@@ -157,7 +157,10 @@ func jump(jump_velocity: float) -> bool:
 		return true
 	return false
 
+signal hurt
+
 func damage(amount: float, kb: Vector3) -> void:
+	hurt.emit(amount)
 	health = clamp(health - amount, 0, max_health)
 	knockback(kb)
 	audio_player.play_event(hurt_audio)

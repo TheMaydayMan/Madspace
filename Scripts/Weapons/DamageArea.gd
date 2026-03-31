@@ -43,18 +43,19 @@ func sweep_hit(node: Node) -> void:
 	if not enabled: return
 	if node is Portal or node == attacker: return
 	
+	if has_node("Spawnpoint") and node is PlayerController:
+		if not get_node("Spawnpoint").global_transform.basis.y.is_equal_approx(node.global_transform.basis.y):
+			return
+	
 	if node in already_hit: return
 	already_hit.append(node)
 	
 	if node is TravellerCharacterBody3D:
-		var kb_dir
-		if knockback_direction != null:
-			if knockback_direction == Vector3.ZERO:
-				kb_dir = global_position.direction_to(node.global_position)
-			else:
-				kb_dir = (global_basis * knockback_direction).normalized()
+		var kb_dir: Vector3
+		if knockback_direction == Vector3.ZERO:
+			kb_dir = global_position.direction_to(node.global_position)
 		else:
-			kb_dir = velocity.normalized()
+			kb_dir = (global_basis * knockback_direction).normalized()
 		node.damage(damage, kb_dir * knockback)
 	
 	if has_node("Spawnpoint") and node is PlayerController:

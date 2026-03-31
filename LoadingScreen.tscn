@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt78y2lwf7cam"]
 
-[ext_resource type="Script" uid="uid://yb1amki0io31" path="res://LoadingScreen.gd" id="1_2ij24"]
+[ext_resource type="Script" uid="uid://yb1amki0io31" path="res://Scripts/Flow/LoadingScreen.gd" id="1_2ij24"]
 [ext_resource type="Texture2D" uid="uid://irt0ws0fhm6k" path="res://Textures/madspacelogo-nosplittext.png" id="2_acls4"]
 [ext_resource type="Texture2D" uid="uid://epq177ctsxg1" path="res://Textures/madspacelogo-splittext.png" id="3_dqku6"]
 
@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_2ij24")
-acceleration_acceleration = 1.0
+acceleration_acceleration = 1.25
 top_acceleration = 4.0
 top_speed = 20.0
 loop_height = 198

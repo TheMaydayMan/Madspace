@@ -80,6 +80,8 @@ func _ready() -> void:
 	add_child(audio_player)
 	audio_player.play_event(idle_audio)
 	_enter_state(initial_state)
+	
+	mesh = mesh.duplicate(true)
 
 func _make_timer(callback: Callable) -> Timer:
 	var t := Timer.new()

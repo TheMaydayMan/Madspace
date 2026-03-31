@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_ltl4m"]
 [ext_resource type="AudioStream" uid="uid://dg2rgjegk6onf" path="res://Audio/Orb/orb-hovering.wav" id="2_txtdh"]
 [ext_resource type="AudioStream" uid="uid://c87ml54l2hv16" path="res://Audio/Orb/orb-destroyed.wav" id="3_y1mi6"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="4_rmll7"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="4_rmll7"]
 [ext_resource type="AudioStream" uid="uid://42tkdeqsgnqw" path="res://Audio/Orb/orb-buzz-start.wav" id="5_txtdh"]
 
 [sub_resource type="Resource" id="Resource_xk4ff"]

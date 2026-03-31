@@ -36,6 +36,7 @@ func _physics_process(delta: float) -> void:
 	if dead or not active:
 		look_at_target(G.player.global_position)
 		super(delta)
+		return
 	if just_found_player:
 		add_collision_exception_with(G.player)
 		just_found_player = false
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		look_at_target(los_cast.detransformed_position)
 		hand.ranged_attack(los_cast.detransformed_position, func(): return get_line_of_sight_portal_cast().detransformed_position)
 		
-		if health <= next_phase_health:
+		if health <= next_phase_health and health > 0:
 			phase_over.emit()
 			state = CHARGE
 			charge_direction = global_position.direction_to(los_cast.detransformed_position)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dyn6xh0kprl3b"]
 
-[ext_resource type="Script" uid="uid://dhbo4u20ebc8i" path="res://Menu.gd" id="1_1igrg"]
+[ext_resource type="Script" uid="uid://dhbo4u20ebc8i" path="res://Scripts/Flow/Menu.gd" id="1_1igrg"]
 [ext_resource type="Material" uid="uid://br0i5pfmxpldb" path="res://Materials/WhiteTile.tres" id="1_ylpcl"]
 [ext_resource type="Script" uid="uid://dbg4qr8hmxvky" path="res://Scripts/Encounters/Door.gd" id="2_5p1lm"]
 [ext_resource type="Texture2D" uid="uid://qgsxxbgxdr8h" path="res://Materials/sand.jpg" id="2_cx167"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_1igrg"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="3_1igrg"]
 [ext_resource type="Texture2D" uid="uid://qcwy204f2r1b" path="res://Textures/madspacelogo-cropped-transparent.png" id="3_dolsu"]
 [ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="4_cx167"]
 [ext_resource type="AudioStream" uid="uid://blxb0t606igcq" path="res://Audio/Encounter/door-open.wav" id="4_v0s1l"]
@@ -54,6 +54,44 @@ uv1_world_triplanar = true
 [sub_resource type="LabelSettings" id="LabelSettings_dolsu"]
 font = ExtResource("4_cx167")
 font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_1igrg"]
+font = ExtResource("4_cx167")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_v0s1l"]
+font = ExtResource("4_cx167")
+font_size = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1igrg"]
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xucoo"]
+font = ExtResource("4_cx167")
+font_size = 32
+font_color = Color(1, 1, 1, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0s1l"]
+bg_color = Color(0, 0, 0, 0.2509804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qkn8"]
+bg_color = Color(0.09612226, 0.09612223, 1.8049032e-08, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5qkn8"]
+font = ExtResource("4_cx167")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_ktlje"]
+font = ExtResource("4_cx167")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_mnkgh"]
+font = ExtResource("4_cx167")
+font_size = 48
+
+[sub_resource type="Theme" id="Theme_1igrg"]
+default_font = ExtResource("4_cx167")
+default_font_size = 36
 
 [node name="Menu" type="Node3D" unique_id=1588506018]
 script = ExtResource("1_1igrg")
@@ -129,7 +167,12 @@ offset_bottom = 219.0
 texture = ExtResource("3_dolsu")
 expand_mode = 1
 
-[node name="StartButton" type="Button" parent="CanvasLayer/Control" unique_id=1075517310]
+[node name="MainButtons" type="Control" parent="CanvasLayer/Control" unique_id=1361986623]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Control/MainButtons" unique_id=1075517310]
 layout_mode = 0
 offset_left = 63.0
 offset_top = 232.0
@@ -137,7 +180,7 @@ offset_right = 489.0
 offset_bottom = 314.0
 theme_override_fonts/font = ExtResource("4_cx167")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/StartButton" unique_id=172907299]
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainButtons/StartButton" unique_id=172907299]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -149,7 +192,7 @@ text = "Start"
 label_settings = SubResource("LabelSettings_dolsu")
 vertical_alignment = 1
 
-[node name="TutorialButton" type="Button" parent="CanvasLayer/Control" unique_id=1569957236]
+[node name="AchievementsButton" type="Button" parent="CanvasLayer/Control/MainButtons" unique_id=1378580188]
 layout_mode = 0
 offset_left = 63.0
 offset_top = 332.0
@@ -157,7 +200,7 @@ offset_right = 489.0
 offset_bottom = 414.0
 theme_override_fonts/font = ExtResource("4_cx167")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/TutorialButton" unique_id=394545713]
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainButtons/AchievementsButton" unique_id=1711495472]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -165,11 +208,11 @@ anchor_bottom = 1.0
 offset_left = 11.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Tutorial"
+text = "Scores"
 label_settings = SubResource("LabelSettings_dolsu")
 vertical_alignment = 1
 
-[node name="AchievementsButton" type="Button" parent="CanvasLayer/Control" unique_id=1378580188]
+[node name="OptionsButton" type="Button" parent="CanvasLayer/Control/MainButtons" unique_id=510432551]
 layout_mode = 0
 offset_left = 63.0
 offset_top = 432.0
@@ -177,27 +220,7 @@ offset_right = 489.0
 offset_bottom = 514.0
 theme_override_fonts/font = ExtResource("4_cx167")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/AchievementsButton" unique_id=1711495472]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Achievements"
-label_settings = SubResource("LabelSettings_dolsu")
-vertical_alignment = 1
-
-[node name="OptionsButton" type="Button" parent="CanvasLayer/Control" unique_id=510432551]
-layout_mode = 0
-offset_left = 63.0
-offset_top = 532.0
-offset_right = 489.0
-offset_bottom = 614.0
-theme_override_fonts/font = ExtResource("4_cx167")
-
-[node name="Label" type="Label" parent="CanvasLayer/Control/OptionsButton" unique_id=472985724]
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainButtons/OptionsButton" unique_id=472985724]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -209,15 +232,15 @@ text = "Options"
 label_settings = SubResource("LabelSettings_dolsu")
 vertical_alignment = 1
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/Control" unique_id=1867004811]
+[node name="QuitButton" type="Button" parent="CanvasLayer/Control/MainButtons" unique_id=1867004811]
 layout_mode = 0
 offset_left = 63.0
-offset_top = 632.0
+offset_top = 532.0
 offset_right = 489.0
-offset_bottom = 714.0
+offset_bottom = 614.0
 theme_override_fonts/font = ExtResource("4_cx167")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/QuitButton" unique_id=602236700]
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainButtons/QuitButton" unique_id=602236700]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,3 +251,836 @@ grow_vertical = 2
 text = "Quit"
 label_settings = SubResource("LabelSettings_dolsu")
 vertical_alignment = 1
+
+[node name="Stats" type="Control" parent="CanvasLayer/Control" unique_id=1269891249]
+visible = false
+anchors_preset = 0
+offset_left = -1600.0
+offset_right = -1560.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/Stats" unique_id=1854070233]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 232.0
+offset_right = 1558.0
+offset_bottom = 748.0
+
+[node name="Titles" type="VBoxContainer" parent="CanvasLayer/Control/Stats/HBoxContainer" unique_id=292482463]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=801842280]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Button" unique_id=959048266]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 100.0
+text = "Back"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=67560249]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Time"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Label2" unique_id=12325760]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=617142445]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Damage"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Label3" unique_id=270972323]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=1909605212]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Heals Used"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Label4" unique_id=190509177]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=898005114]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Rating"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Label5" unique_id=1679246167]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles" unique_id=1829303152]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★ Under 15:00"
+label_settings = SubResource("LabelSettings_xucoo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Titles/Label6" unique_id=1065119480]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s1l")
+
+[node name="Fastest" type="VBoxContainer" parent="CanvasLayer/Control/Stats/HBoxContainer" unique_id=760796286]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=199169630]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Fastest"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label" unique_id=1220748966]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=145544694]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "54:32.346"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label2" unique_id=1968160902]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5qkn8")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=493864717]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "445.0"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label3" unique_id=790844750]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=811073094]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "5"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label4" unique_id=2143943284]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=792287157]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★★★★★★"
+label_settings = SubResource("LabelSettings_5qkn8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label5" unique_id=1775329309]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest" unique_id=2115349035]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★ Under 5:00"
+label_settings = SubResource("LabelSettings_xucoo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Fastest/Label6" unique_id=1298771421]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s1l")
+
+[node name="Healthiest" type="VBoxContainer" parent="CanvasLayer/Control/Stats/HBoxContainer" unique_id=1384689800]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=186751870]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Healthiest"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label" unique_id=629022089]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=2091529482]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "54:32.346"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label2" unique_id=1294338671]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=1353597131]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "445.0"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label3" unique_id=263575839]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5qkn8")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=32693471]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "5"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label4" unique_id=1749421027]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=1810569220]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★★★★★★"
+label_settings = SubResource("LabelSettings_5qkn8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label5" unique_id=739278672]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest" unique_id=441130197]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★ ≤3 Heals"
+label_settings = SubResource("LabelSettings_xucoo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Healthiest/Label6" unique_id=593906944]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s1l")
+
+[node name="Purest" type="VBoxContainer" parent="CanvasLayer/Control/Stats/HBoxContainer" unique_id=2042030801]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=1509388004]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Cleanest"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label" unique_id=113887477]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=192696788]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "54:32.346"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label2" unique_id=383132191]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=1970451369]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "445.0"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label3" unique_id=1684684979]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=559176178]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "5"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label4" unique_id=1439304614]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5qkn8")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=1062260232]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★★★★★★"
+label_settings = SubResource("LabelSettings_5qkn8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label5" unique_id=510121052]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest" unique_id=1199711830]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★ 0 Heals"
+label_settings = SubResource("LabelSettings_xucoo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Purest/Label6" unique_id=1613460129]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s1l")
+
+[node name="Rating" type="VBoxContainer" parent="CanvasLayer/Control/Stats/HBoxContainer" unique_id=1730638344]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=213495625]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Best Rating"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label" unique_id=1239856862]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=156510286]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "54:32.346"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label2" unique_id=493279398]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=1367403557]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "445.0"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label3" unique_id=146289695]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=1543296964]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "5"
+label_settings = SubResource("LabelSettings_1igrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label4" unique_id=334800432]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=1800640730]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★★★★★★"
+label_settings = SubResource("LabelSettings_5qkn8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label5" unique_id=1696525533]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5qkn8")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating" unique_id=570141869]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "★ ≤100 Damage"
+label_settings = SubResource("LabelSettings_xucoo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Stats/HBoxContainer/Rating/Label6" unique_id=868307190]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s1l")
+
+[node name="Options" type="Control" parent="CanvasLayer/Control" unique_id=1129806840]
+anchors_preset = 0
+offset_left = -1600.0
+offset_right = -1560.0
+offset_bottom = 40.0
+
+[node name="Titles" type="VBoxContainer" parent="CanvasLayer/Control/Options" unique_id=1192972230]
+custom_minimum_size = Vector2(375, 400)
+layout_mode = 0
+offset_left = 63.0
+offset_top = 232.0
+offset_right = 1200.0
+offset_bottom = 748.0
+theme_override_constants/separation = 18
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Options/Titles" unique_id=52413476]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Options/Titles/Button" unique_id=1946914286]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+label_settings = SubResource("LabelSettings_ktlje")
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/Options/Titles" unique_id=376065904]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer" unique_id=269206343]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_mnkgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Options/Titles/HBoxContainer/Label2" unique_id=407667808]
+z_index = -1
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="MusicVolumeSlider" type="HSlider" parent="CanvasLayer/Control/Options/Titles/HBoxContainer" unique_id=1042279878]
+custom_minimum_size = Vector2(600, 82)
+layout_mode = 2
+value = 100.0
+rounded = true
+tick_count = 11
+ticks_position = 2
+
+[node name="MusicVolumeBox" type="SpinBox" parent="CanvasLayer/Control/Options/Titles/HBoxContainer" unique_id=176015170]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_1igrg")
+value = 100.0
+rounded = true
+alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/Control/Options/Titles" unique_id=688948126]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer4" unique_id=1449526188]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_mnkgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Options/Titles/HBoxContainer4/Label2" unique_id=1444961698]
+z_index = -1
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="SFXVolumeSlider" type="HSlider" parent="CanvasLayer/Control/Options/Titles/HBoxContainer4" unique_id=360887377]
+custom_minimum_size = Vector2(600, 82)
+layout_mode = 2
+value = 100.0
+rounded = true
+tick_count = 11
+ticks_position = 2
+
+[node name="SFXVolumeBox" type="SpinBox" parent="CanvasLayer/Control/Options/Titles/HBoxContainer4" unique_id=515908081]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_1igrg")
+value = 100.0
+rounded = true
+alignment = 1
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="CanvasLayer/Control/Options/Titles" unique_id=862252925]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer6" unique_id=273991989]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+text = "Button Prompts"
+label_settings = SubResource("LabelSettings_mnkgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Options/Titles/HBoxContainer6/Label2" unique_id=522771720]
+z_index = -1
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="ButtonPromptsButton" type="Button" parent="CanvasLayer/Control/Options/Titles/HBoxContainer6" unique_id=291051216]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer6/ButtonPromptsButton" unique_id=1240969110]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "X"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="CanvasLayer/Control/Options/Titles" unique_id=634654806]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer7" unique_id=1213863998]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+text = "Speedrun Timer"
+label_settings = SubResource("LabelSettings_mnkgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Options/Titles/HBoxContainer7/Label2" unique_id=17915349]
+z_index = -1
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="SpeedrunTimerButton" type="Button" parent="CanvasLayer/Control/Options/Titles/HBoxContainer7" unique_id=1540919703]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer7/SpeedrunTimerButton" unique_id=2072589458]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "X"
+label_settings = SubResource("LabelSettings_v0s1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="CanvasLayer/Control/Options/Titles" unique_id=1475520464]
+visible = false
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Options/Titles/HBoxContainer5" unique_id=1487646044]
+custom_minimum_size = Vector2(375, 82)
+layout_mode = 2
+text = "Portal Pool Size"
+label_settings = SubResource("LabelSettings_mnkgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Options/Titles/HBoxContainer5/Label2" unique_id=721926403]
+z_index = -1
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1igrg")
+
+[node name="PoolSlider" type="HSlider" parent="CanvasLayer/Control/Options/Titles/HBoxContainer5" unique_id=1757920687]
+custom_minimum_size = Vector2(600, 82)
+layout_mode = 2
+min_value = 50.0
+max_value = 200.0
+value = 100.0
+rounded = true
+tick_count = 16
+ticks_position = 2
+
+[node name="PoolBox" type="SpinBox" parent="CanvasLayer/Control/Options/Titles/HBoxContainer5" unique_id=1310576800]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_1igrg")
+min_value = 50.0
+max_value = 200.0
+value = 100.0
+rounded = true
+alignment = 1

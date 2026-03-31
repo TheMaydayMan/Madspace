@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://by2jma0v3s1gj"]
 
 [ext_resource type="Script" uid="uid://c4s66c1lo4rml" path="res://Scripts/Enemies/Skirmisher.gd" id="1_d5crc"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_oo0kd"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="2_oo0kd"]
 [ext_resource type="AudioStream" uid="uid://dqrbw2yoat46m" path="res://Audio/Encounter/spawn.wav" id="3_oo0kd"]
 [ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/Robots/robot-hurt-1.wav" id="3_yqiet"]
 [ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/Robots/robot-hurt-2.wav" id="4_xumbo"]

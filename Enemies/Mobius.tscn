@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4irbps4yo5y8" path="res://Scripts/Enemies/Mobius.gd" id="1_bbk20"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_nt4ea"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_qm2pt"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="2_qm2pt"]
 [ext_resource type="AudioStream" uid="uid://bo5a1llg0lkpv" path="res://Audio/Robots/robot-hurt-1.wav" id="3_36dgg"]
 [ext_resource type="AudioStream" uid="uid://dqrbw2yoat46m" path="res://Audio/Encounter/spawn.wav" id="3_lw28a"]
 [ext_resource type="AudioStream" uid="uid://x8ykua6u3lmx" path="res://Audio/Robots/robot-hurt-2.wav" id="4_ecpb0"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_15b6w"]
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="2_bqpyy"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="2_uq3y3"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="2_uq3y3"]
 [ext_resource type="AudioStream" uid="uid://dnqphdpxj2cr5" path="res://Audio/Zapper/zap-attack.wav" id="3_k68aw"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="3_uq3y3"]
 [ext_resource type="AudioStream" uid="uid://cx7hav5lbhl43" path="res://Audio/Zapper/zap-charged.wav" id="4_6prog"]

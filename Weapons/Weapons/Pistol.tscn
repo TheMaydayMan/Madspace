@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="2_kpv88"]
 [ext_resource type="PackedScene" uid="uid://dy2mgvr5dtrp0" path="res://Weapons/Projectiles/Bullet.tscn" id="3_bl48k"]
 [ext_resource type="AudioStream" uid="uid://jedcbeqbit1f" path="res://Audio/Player/pistol-shot.wav" id="3_ce6nd"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_kpv88"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="3_kpv88"]
 [ext_resource type="Script" uid="uid://csmfaqrhopj0f" path="res://Scripts/Weapons/DamageArea.gd" id="4_ce6nd"]
 [ext_resource type="AudioStream" uid="uid://vvlnm3rnxlsn" path="res://Audio/Player/pistol-reload-start.wav" id="4_o8s51"]
 [ext_resource type="AudioStream" uid="uid://d4nu1jumasijr" path="res://Audio/Player/pistol-reload-done.wav" id="5_g74cu"]
@@ -185,7 +185,7 @@ material_override = SubResource("ShaderMaterial_ff4wt")
 mesh = ExtResource("10_sq8kc")
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1853916876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11292772, -0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1486376, -0.279341)
 
 [node name="MeleeHurtbox" type="Area3D" parent="." unique_id=1983038465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.05, 0)

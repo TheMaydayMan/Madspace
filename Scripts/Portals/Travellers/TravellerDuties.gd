@@ -80,8 +80,9 @@ func portal_duties() -> void:
 		for c in node_transformations.keys():
 			node_transformations[c].erase(r)
 		if send_portal_events_this_frame: r.remove_traveller(get_parent())
-		if portals_inside.find(r) == -1: push_warning("Would have corrupted at portal removal in Duties")
-		portals_inside.remove_at(portals_inside.find(r))
+		var idx = portals_inside.find(r)
+		if idx == -1: push_warning("Would have corrupted at portal removal in Duties")
+		else: portals_inside.remove_at(idx)
 
 var slicing_being_overidden = false
 
@@ -173,8 +174,6 @@ func subnode_nominal_to_real(node: Node3D) -> Transform3D:
 	return real_transform
 
 func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
-	print("tpd")
-	
 	portals_inside.erase(from)
 	# Remove the exited portal from every node's active-portal dict
 	for c in node_transformations.keys():
@@ -187,12 +186,9 @@ func teleported(from: Portal, to: Portal, transformation: Transform3D) -> void:
 	transformations.append(transformation) # for use by other classes, like changing knockback direction through portals
 	
 	# Also reset any nested travellers that were physically dragged with this teleport
-	for nested: TravellerDuties in get_parent().find_children("*", "TravellerDuties", true, false):
-		print(nested.name)
+	var nested_list = get_parent().find_children("*", "TravellerDuties", true, false)
+	for nested: TravellerDuties in nested_list:
 		if nested == self: continue
-		print("isn't self")
-		if nested._shape_sweep:
+		if nested._shape_sweep and is_instance_valid(nested):
 			nested._shape_sweep._last_position = nested._shape_sweep.global_position
-			print(nested._shape_sweep.global_position)
-			await get_tree().physics_frame
-			print(nested._shape_sweep.global_position)
+	await get_tree().physics_frame

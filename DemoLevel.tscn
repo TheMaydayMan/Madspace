@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dfdg2tdicggq7" path="res://Enemies/Encourager.tscn" id="7_hrt8h"]
 [ext_resource type="Script" uid="uid://ck31e1r3ujrab" path="res://Scripts/Encounters/EncounterArea.gd" id="7_jc5ww"]
 [ext_resource type="Script" uid="uid://b11b68ckykq24" path="res://Scripts/Encounters/EnemySpawn.gd" id="8_aeib2"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="11_54nhc"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="11_54nhc"]
 [ext_resource type="AudioStream" uid="uid://dq2kgghbua0m7" path="res://Audio/Encounter/encounter-clear.wav" id="12_sgk1h"]
 [ext_resource type="AudioStream" uid="uid://blxb0t606igcq" path="res://Audio/Encounter/door-open.wav" id="13_sgk1h"]
 [ext_resource type="PackedScene" uid="uid://by2jma0v3s1gj" path="res://Enemies/Enforcer.tscn" id="14_qo1m4"]

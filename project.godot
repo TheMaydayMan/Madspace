@@ -22,6 +22,7 @@ buses/default_bus_layout=""
 
 G="*uid://cqs84e71wtq1u"
 MusicPlayer="*uid://c4v6nmp5cx23j"
+SaveLoad="*uid://c3hbx3dtlvq67"
 
 [debug_draw_3d]
 

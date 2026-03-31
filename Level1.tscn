@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://c40fibgowj1jx"]
 
-[ext_resource type="Script" uid="uid://cnc8oapj3fwe8" path="res://PortalRenderingPool.gd" id="1_3brhk"]
 [ext_resource type="Material" uid="uid://boas2k2yintd4" path="res://Materials/BlackTile.tres" id="1_fjxbk"]
 [ext_resource type="Script" uid="uid://cit16qjbyo6d6" path="res://Scripts/Portals/Portal.gd" id="3_jl3d8"]
 [ext_resource type="Script" uid="uid://dbg4qr8hmxvky" path="res://Scripts/Encounters/Door.gd" id="7_0lcl8"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="8_p1166"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="8_p1166"]
 [ext_resource type="AudioStream" uid="uid://blxb0t606igcq" path="res://Audio/Encounter/door-open.wav" id="9_kp6ii"]
 [ext_resource type="AudioStream" uid="uid://wsf7yqcl013d" path="res://Audio/Encounter/door-close.wav" id="10_nqrg8"]
 [ext_resource type="Script" uid="uid://briioihkxilxm" path="res://addons/proto_shape/proto_ramp/proto_ramp.gd" id="11_3brtn"]
@@ -32,10 +31,12 @@
 [ext_resource type="Material" uid="uid://bmchm74auudtv" path="res://Materials/CyanTile.tres" id="27_3brhk"]
 [ext_resource type="Material" uid="uid://bmb7826dcsm0v" path="res://Materials/YellowTile.tres" id="28_7qte5"]
 [ext_resource type="Material" uid="uid://byw6pxhgib7e8" path="res://Materials/PurpleTile.tres" id="29_6ased"]
-[ext_resource type="Script" uid="uid://bm441xnpo3ui1" path="res://SceneArea.gd" id="32_chykk"]
+[ext_resource type="Script" uid="uid://bm441xnpo3ui1" path="res://Scripts/Flow/SceneArea.gd" id="32_chykk"]
 [ext_resource type="AudioStream" uid="uid://oapbgd24yvqj" path="res://Audio/Player/step-1.wav" id="33_vkugn"]
 [ext_resource type="AudioStream" uid="uid://dg4to63264uml" path="res://Audio/Player/step-2.wav" id="34_3brhk"]
 [ext_resource type="AudioStream" uid="uid://ck0tttbdky6rp" path="res://Audio/Player/step-3.wav" id="35_7qte5"]
+[ext_resource type="AudioStream" uid="uid://pma5k2qqbu2j" path="res://Audio/Player/slide-loop.wav" id="36_7qte5"]
+[ext_resource type="AudioStream" uid="uid://c5x8sg15ugbov" path="res://Audio/Player/heal.wav" id="37_7qte5"]
 
 [sub_resource type="Environment" id="Environment_a8dko"]
 ambient_light_source = 2
@@ -205,7 +206,7 @@ size = Vector3(4, 4, 1)
 size = Vector3(32, 32, 32)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kuj8k"]
-size = Vector3(5, 5, 1)
+size = Vector3(5, 14, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_3brhk"]
 material = ExtResource("16_exy8o")
@@ -244,6 +245,7 @@ metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 [sub_resource type="Resource" id="Resource_vkugn"]
 script = ExtResource("8_p1166")
 start = Array[AudioStream]([ExtResource("34_3brhk")])
+start_db = 5.0
 pitch_min = 1.1
 pitch_max = 1.2
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
@@ -264,6 +266,26 @@ pitch_max = 0.9
 speed = 0.7
 metadata/_custom_type_script = "uid://dspa3t3ul4enh"
 
+[sub_resource type="Resource" id="Resource_vnlif"]
+script = ExtResource("8_p1166")
+start = Array[AudioStream]([ExtResource("36_7qte5")])
+start_db = -2.0
+continued = Array[AudioStream]([ExtResource("36_7qte5")])
+loop = Array[AudioStream]([ExtResource("36_7qte5")])
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_5wncp"]
+script = ExtResource("8_p1166")
+start = Array[AudioStream]([ExtResource("37_7qte5")])
+start_db = 13.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
+[sub_resource type="Resource" id="Resource_li71q"]
+script = ExtResource("8_p1166")
+start = Array[AudioStream]([ExtResource("37_7qte5")])
+start_db = 13.0
+metadata/_custom_type_script = "uid://dspa3t3ul4enh"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kuj8k"]
 bg_color = Color(1, 1, 1, 1)
 
@@ -271,9 +293,6 @@ bg_color = Color(1, 1, 1, 1)
 size = Vector3(10000, 100, 5000)
 
 [node name="LevelA1" type="Node3D" unique_id=6848925]
-
-[node name="PortalRenderingPool" type="Node3D" parent="." unique_id=1261496758]
-script = ExtResource("1_3brhk")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1590524575]
 environment = SubResource("Environment_a8dko")
@@ -5126,20 +5145,8 @@ script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
-[node name="Enforcer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave" unique_id=609640292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 16.5, 18)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
 [node name="Enforcer2" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave" unique_id=1046533895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 266, 16.5, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Enforcer4" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave" unique_id=918357521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 16.5, 14)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
@@ -5168,14 +5175,20 @@ delay_before_start = 1.0
 tension = 15
 metadata/_custom_type_script = "uid://c0lo2easx0li1"
 
-[node name="Enforcer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=1674039516]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 246, 15.5, 18)
+[node name="Observer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=1074299235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 9.5, 12)
 script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
+enemy_to_spawn = ExtResource("19_58k54")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
-[node name="Enforcer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=2077576396]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 250, 15.5, 18)
+[node name="Observer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=161305586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 9.5, 20)
+script = ExtResource("15_3fc7d")
+enemy_to_spawn = ExtResource("19_58k54")
+metadata/_custom_type_script = "uid://b11b68ckykq24"
+
+[node name="Enforcer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=1674039516]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 246, 15.5, 18)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
@@ -5184,30 +5197,6 @@ metadata/_custom_type_script = "uid://b11b68ckykq24"
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 266, 15.5, 14)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Enforcer4" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=2019466935]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 263, 15.5, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=556752611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer2" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=1159645342]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 16)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave2" unique_id=641939239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 18)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
 [node name="BossWave3" type="Node" parent="NavigationRegion3D/CubeF/EncounterF" unique_id=314065563]
@@ -5222,20 +5211,8 @@ script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
-[node name="Enforcer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave3" unique_id=2033153307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 16.5, 18)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
 [node name="Enforcer2" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave3" unique_id=1588460455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 266, 16.5, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Enforcer4" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave3" unique_id=1235043829]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 16.5, 14)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
@@ -5264,14 +5241,20 @@ delay_before_start = 1.0
 tension = 15
 metadata/_custom_type_script = "uid://c0lo2easx0li1"
 
-[node name="Enforcer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=2133031609]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 246, 15.5, 18)
+[node name="Observer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=934473186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 9.5, 12)
 script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
+enemy_to_spawn = ExtResource("19_58k54")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
-[node name="Enforcer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=1029667318]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 250, 15.5, 18)
+[node name="Observer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=1781786673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 9.5, 20)
+script = ExtResource("15_3fc7d")
+enemy_to_spawn = ExtResource("19_58k54")
+metadata/_custom_type_script = "uid://b11b68ckykq24"
+
+[node name="Enforcer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=2133031609]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 246, 15.5, 18)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
@@ -5280,30 +5263,6 @@ metadata/_custom_type_script = "uid://b11b68ckykq24"
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 266, 15.5, 14)
 script = ExtResource("15_3fc7d")
 enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Enforcer4" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=1457060455]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 263, 15.5, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("16_3jhf0")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=934473186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 14)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer2" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=1369450190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 16)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
-metadata/_custom_type_script = "uid://b11b68ckykq24"
-
-[node name="Observer3" type="Node3D" parent="NavigationRegion3D/CubeF/EncounterF/BossWave4" unique_id=1781786673]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 6, 18)
-script = ExtResource("15_3fc7d")
-enemy_to_spawn = ExtResource("19_58k54")
 metadata/_custom_type_script = "uid://b11b68ckykq24"
 
 [node name="DeathFloor2" type="Area3D" parent="NavigationRegion3D/CubeF" unique_id=1413057354]
@@ -5512,7 +5471,7 @@ collision_layer = 2048
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CubeF/EnemyBlocker" unique_id=1155684670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -0.5)
 shape = SubResource("BoxShape3D_kuj8k")
 
 [node name="EnemyBlocker2" type="StaticBody3D" parent="NavigationRegion3D/CubeF" unique_id=1439211060]
@@ -5521,7 +5480,7 @@ collision_layer = 2048
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CubeF/EnemyBlocker2" unique_id=832393365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -0.5)
 shape = SubResource("BoxShape3D_kuj8k")
 
 [node name="DoorF" type="StaticBody3D" parent="NavigationRegion3D/CubeF" unique_id=1319498643 node_paths=PackedStringArray("top_mesh", "top_collider", "bottom_mesh", "bottom_collider")]
@@ -5532,7 +5491,7 @@ top_mesh = NodePath("TopMesh")
 top_collider = NodePath("TopShape")
 bottom_mesh = NodePath("BottomMesh")
 bottom_collider = NodePath("BottomShape")
-slide_time = 1.0
+slide_time = 0.3
 open_offset = 2.0
 open_audio = SubResource("Resource_vs6m7")
 close_audio = SubResource("Resource_0ciuv")
@@ -5642,6 +5601,9 @@ step_sound = SubResource("Resource_6ased")
 jump_sound = SubResource("Resource_vkugn")
 land_sound = SubResource("Resource_3brhk")
 hard_land_sound = SubResource("Resource_7qte5")
+slide_sound = SubResource("Resource_vnlif")
+heal_sound = SubResource("Resource_5wncp")
+force_heal_sound = SubResource("Resource_li71q")
 
 [node name="FadePanel" type="Panel" parent="." unique_id=1865253462]
 modulate = Color(1, 1, 1, 0)

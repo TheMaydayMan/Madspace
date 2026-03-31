@@ -6,6 +6,26 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v6287"]
 render_priority = 0
 shader = ExtResource("2_2qrei")
+shader_parameter/albedo = Color(0.99215686, 1, 0.49803922, 1)
+shader_parameter/albedo_texture_size = Vector2i(1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_22iqr"]
+material = SubResource("ShaderMaterial_v6287")
+radius = 0.035
+height = 1.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_22iqr"]
+render_priority = 0
+shader = ExtResource("2_2qrei")
 shader_parameter/albedo = Color(1, 1, 0, 1)
 shader_parameter/albedo_texture_size = Vector2i(1, 1)
 shader_parameter/point_size = 1.0
@@ -18,10 +38,10 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
-[sub_resource type="SphereMesh" id="SphereMesh_u7l6d"]
-material = SubResource("ShaderMaterial_v6287")
-radius = 0.05
-height = 0.1
+[sub_resource type="SphereMesh" id="SphereMesh_4sg06"]
+material = SubResource("ShaderMaterial_22iqr")
+radius = 0.06
+height = 0.12
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ppksn"]
 radius = 0.1
@@ -33,7 +53,12 @@ script = ExtResource("1_77pk5")
 gravity_scale = 0.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1768686835]
-mesh = SubResource("SphereMesh_u7l6d")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.3113416e-08, -0.65)
+mesh = SubResource("CapsuleMesh_22iqr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=154073542]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.3)
+mesh = SubResource("SphereMesh_4sg06")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2062224038]
 shape = SubResource("SphereShape3D_ppksn")

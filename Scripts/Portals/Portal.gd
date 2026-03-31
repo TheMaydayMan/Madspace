@@ -81,7 +81,7 @@ func _ready() -> void:
 	# Get the player
 	player = get_player_from_camera()
 	
-	# Always run lasti'm
+	# Always run last
 	process_physics_priority = 100
 	
 	subviewport.use_hdr_2d = false

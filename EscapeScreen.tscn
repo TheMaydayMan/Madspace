@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvsgopmc2gsx5"]
 
-[ext_resource type="Script" uid="uid://bftuxc1p32lt2" path="res://EscapeScreen.gd" id="1_8nrbd"]
+[ext_resource type="Script" uid="uid://bftuxc1p32lt2" path="res://Scripts/Flow/EscapeScreen.gd" id="1_8nrbd"]
 [ext_resource type="FontFile" uid="uid://dv1vbb3nuqy5m" path="res://IosevkaCharon-Regular.ttf" id="2_wak4l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gc7dd"]
@@ -15,6 +15,26 @@ font_color = Color(0, 0, 0, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_y3nrj"]
+font = ExtResource("2_wak4l")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8nrbd"]
+font = ExtResource("2_wak4l")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wak4l"]
+font = ExtResource("2_wak4l")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gc7dd"]
+font = ExtResource("2_wak4l")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ut8a4"]
 font = ExtResource("2_wak4l")
 font_size = 64
 font_color = Color(0, 0, 0, 1)
@@ -91,7 +111,7 @@ label_settings = SubResource("LabelSettings_y3nrj")
 layout_mode = 2
 size_flags_horizontal = 8
 text = "6:21"
-label_settings = SubResource("LabelSettings_y3nrj")
+label_settings = SubResource("LabelSettings_8nrbd")
 
 [node name="DamageContainer" type="PanelContainer" parent="Stats" unique_id=1326631017]
 layout_mode = 2
@@ -107,7 +127,7 @@ label_settings = SubResource("LabelSettings_y3nrj")
 layout_mode = 2
 size_flags_horizontal = 8
 text = "420"
-label_settings = SubResource("LabelSettings_y3nrj")
+label_settings = SubResource("LabelSettings_wak4l")
 
 [node name="HealContainer" type="PanelContainer" parent="Stats" unique_id=623917712]
 layout_mode = 2
@@ -123,7 +143,7 @@ label_settings = SubResource("LabelSettings_y3nrj")
 layout_mode = 2
 size_flags_horizontal = 8
 text = "5"
-label_settings = SubResource("LabelSettings_y3nrj")
+label_settings = SubResource("LabelSettings_gc7dd")
 
 [node name="RatingContainer" type="PanelContainer" parent="Stats" unique_id=942596784]
 layout_mode = 2
@@ -139,7 +159,7 @@ label_settings = SubResource("LabelSettings_y3nrj")
 layout_mode = 2
 size_flags_horizontal = 8
 text = "★★★★★"
-label_settings = SubResource("LabelSettings_y3nrj")
+label_settings = SubResource("LabelSettings_ut8a4")
 
 [node name="Label2" type="Label" parent="." unique_id=2119409044]
 layout_mode = 1

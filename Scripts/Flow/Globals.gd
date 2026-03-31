@@ -28,3 +28,10 @@ func calculate_rating() -> int:
 	if heals_used < 4: stars += 1
 	if heals_used == 0: stars += 1
 	return stars
+
+func time_string() -> String:
+	@warning_ignore("integer_division")
+	var minutes := int(timer) / 60
+	var secs := int(timer) % 60
+	var millis := int(fmod(timer, 1.0) * 1000)
+	return "%02d:%02d.%03d" % [minutes, secs, millis]

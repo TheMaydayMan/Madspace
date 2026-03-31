@@ -12,11 +12,17 @@ const GAP_TIME = 0.2
 var done = false
 
 func _ready() -> void:
-	time_text.text = seconds_to_mmss(G.timer)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	time_text.text = G.time_string()
 	dmg_text.text = str(G.damage_taken)
 	heal_text.text = str(G.heals_used)
 	rate_text.text = "★".repeat(G.calculate_rating())
-	if rate_text.text == "": rate_text.text = "😂"
+	if rate_text.text == "": rate_text.text = "-"
+	
+	var golds = SaveLoad.submit_run()
+	for i in range(len(golds)):
+		[time_text, dmg_text, heal_text, rate_text][i].label_settings.font_color = Color.DARK_GOLDENROD if golds[i] else Color.BLACK
 	
 	var children = find_children("*")
 	for c in children: if c is Label:
@@ -33,15 +39,11 @@ func _ready() -> void:
 		await get_tree().create_timer(GAP_TIME).timeout
 	done = true
 
-func seconds_to_mmss(seconds: float) -> String:
-	@warning_ignore("integer_division")
-	var minutes := int(seconds) / 60
-	var secs := int(seconds) % 60
-	var millis := int(fmod(seconds, 1.0) * 1000)
-	return "%02d:%02d.%03d" % [minutes, secs, millis]
+
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if not done: return
+	MusicPlayer.apply_tension(1)
 	var loader = preload("res://LoadingScreen.tscn").instantiate()
 	loader.black_time = 0.5
 	loader.fade_time = 2

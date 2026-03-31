@@ -3,7 +3,6 @@ extends Area3D
 @export var scene_path: String
 
 func _ready() -> void:
-	G.start_time()
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(node: Node3D) -> void:

@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://cssdf7bbg5c80" path="res://Portals/Shaders/Slicable.gdshader" id="1_m0os4"]
 [ext_resource type="Script" uid="uid://cuu77mwe31oiw" path="res://Scripts/Weapons/Weapon.gd" id="1_ssx2r"]
-[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/AudioEvent.gd" id="3_t375o"]
+[ext_resource type="Script" uid="uid://dspa3t3ul4enh" path="res://Scripts/Audio/AudioEvent.gd" id="3_t375o"]
 [ext_resource type="PackedScene" uid="uid://re43cxu6lbst" path="res://Weapons/Projectiles/Orb.tscn" id="3_wrkgn"]
 [ext_resource type="AudioStream" uid="uid://bh8rwhc1lp1to" path="res://Audio/Orb/orb-charge-final.wav" id="3_y4vxi"]
 [ext_resource type="AudioStream" uid="uid://cycs6madruo18" path="res://Audio/Orb/orb-release.wav" id="4_3oxst"]
