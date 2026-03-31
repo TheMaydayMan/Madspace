@@ -5637,7 +5637,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
 shape = SubResource("BoxShape3D_li71q")
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("18_vkugn")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 15, 12, 15)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 15, 280, 15)
 step_sound = SubResource("Resource_6ased")
 jump_sound = SubResource("Resource_vkugn")
 land_sound = SubResource("Resource_3brhk")

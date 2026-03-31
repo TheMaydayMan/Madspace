@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cq7tsstaxlb12"]
 
-[ext_resource type="Script" uid="uid://cnc8oapj3fwe8" path="res://PortalRenderingPool.gd" id="1_8bg8d"]
 [ext_resource type="Texture2D" uid="uid://dhh7r340nj4sk" path="res://Prototype Textures/Red/texture_01.png" id="1_cguwc"]
 [ext_resource type="Texture2D" uid="uid://k3itmht5vd5q" path="res://Prototype Textures/Dark/texture_01.png" id="2_go42g"]
 [ext_resource type="Texture2D" uid="uid://dl2q7xpibjird" path="res://Prototype Textures/Green/texture_01.png" id="3_sreuk"]
@@ -107,9 +106,6 @@ size = Vector3(4, 4, 0.25)
 size = Vector3(3, 3.75, 0.25)
 
 [node name="TestScene" type="Node3D" unique_id=679803160]
-
-[node name="PortalRenderingPool" type="Node3D" parent="." unique_id=1234231584]
-script = ExtResource("1_8bg8d")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=918585527]
 environment = SubResource("Environment_qpw16")
