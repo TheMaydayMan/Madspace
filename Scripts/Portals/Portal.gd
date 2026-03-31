@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	# Make portals invisible to portal cameras
 	screen.layers = 1<<16
-
+	
 	# Create textures
 	var img = Image.create(1, 1, false, Image.FORMAT_RGB8)
 	img.fill(Color.WHITE)
@@ -236,10 +236,8 @@ func apply_oblique_projection(cam: Camera3D, clip_offset: float = 0.0) -> void:
 	
 	RenderingServer.camera_set_projections(cam.get_camera_rid(), [proj])
 
-func assign_viewport(tex: ViewportTexture, cam: Camera3D) -> void:
-	screen.material_override.set_shader_parameter("albedo_texture", tex)
-	screen.material_override.set_shader_parameter("camera_view_matrix", cam.get_camera_transform().inverse())
-	screen.material_override.set_shader_parameter("camera_projection_matrix", cam.get_camera_projection())
+func assign_viewport(texture: ViewportTexture) -> void:
+	screen.material_override.set_shader_parameter("albedo_texture", texture)
 
 func clear_viewport() -> void:
 	screen.material_override.set_shader_parameter("albedo_texture", red_texture)

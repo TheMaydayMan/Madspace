@@ -68,7 +68,7 @@ material = ExtResource("3_56ccv")
 [node name="Node3D" type="Node3D" parent="Node3D" unique_id=1308119397]
 
 [node name="Player" parent="." unique_id=1561418126 instance=ExtResource("16_vn32d")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0418148, 1, -12.078644)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0418148, 1, -13.078644)
 knockback_falloff = 15.0
 
 [node name="Portal5A" type="Area3D" parent="." unique_id=1110703895 node_paths=PackedStringArray("linked_portal")]
@@ -100,7 +100,7 @@ size = Vector3(0.5, 0.5, 3.5)
 material = ExtResource("4_jf7kr")
 
 [node name="Portal5B" type="Area3D" parent="." unique_id=1609771045 node_paths=PackedStringArray("linked_portal")]
-transform = Transform3D(-0.2588191, 0, 0.96592593, 0, 1, 0, -0.96592593, 0, -0.2588191, 3, 2.25, -12)
+transform = Transform3D(0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.258819, 3, 2.25, -12)
 collision_layer = 128
 collision_mask = 15
 script = ExtResource("17_7nk0m")
