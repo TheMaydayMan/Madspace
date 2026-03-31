@@ -59,7 +59,7 @@ var slide_jump_buffer = 0.0
 var shoot_buffer = 0.0
 var reload_buffer = 0.0
 
-var available_heals = 2
+var available_heals = 0
 signal healed
 
 func _ready():
