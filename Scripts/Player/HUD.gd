@@ -30,6 +30,11 @@ func _ready() -> void:
 	while not G.player:
 		await get_tree().process_frame
 	
+	damage_texture.modulate = Color.TRANSPARENT
+	damage_gradient.gradient.set_offset(0, 1.0)
+	damage_gradient.gradient.set_color(0, Color(1, 0, 0, 0))
+	damage_gradient.gradient.set_color(1, Color(1, 0, 0, 1))
+	
 	G.player.hurt.connect(func(amt: float) -> void:
 		if dying: return
 		if _hurt_tween:

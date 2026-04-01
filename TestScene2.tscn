@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bsiv26g4a7qt5"]
+[gd_scene format=3 uid="uid://c6sou0f7nnp2i"]
 
 [ext_resource type="Script" uid="uid://cnc8oapj3fwe8" path="res://Scripts/Portals/PortalRenderingPool.gd" id="1_m0t1o"]
 [ext_resource type="Material" uid="uid://bfw0byj0ryk8q" path="res://Materials/OrangeTile.tres" id="3_56ccv"]
